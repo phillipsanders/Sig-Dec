@@ -6,6 +6,7 @@ Run on 9 December 2026, 21:04 to 21:48: V1 × 5 per brief.
 - **Completion:** every run completed on its first try. Brief A gave 6 screens, brief B gave 5.
 - **Clean-up:** every page was deleted, with no stray pages, no outside file access, no instruction files and no undo. The plugin store was restored (99 entries).
 - **Raters' images:** written for every screen, with the overlays taken out.
+- **Claude Code version:** 2.1.340 for these ten runs. Claude Code updated itself to 2.1.341 before the smoke run, and the freeze pins 2.1.341 for the pilot and the main runs. Only the harness changed, not the model (`claude-opus-5-5` throughout).
 
 Earlier calibrations are kept:
 - Amendments 1 to 6 (old instruction: leave unbuilt and ask): `results/calibration-amendments-1-to-6/`.

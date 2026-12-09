@@ -1,6 +1,6 @@
 # Experiment 2: pre-registration
 
-Status: **approved by the author on 9 December 2026 (approval point 1); amended the same day (Amendments 1 to 8, below), which need the author's re-approval; not yet frozen.** It freezes when `scripts/freeze.py` fills in the hashes below and the commit is tagged. Nothing in it changes afterwards without recording an amendment and restarting from step 6.
+Status: **approved by the author on 9 December 2026 (approval point 1); amended the same day (Amendments 1 to 8, below) and re-approved by the author on 9 December 2026; frozen the same day by `scripts/freeze.py` (hashes below, every file in `FREEZE.sha256`) and tagged `exp2-freeze`.** Nothing in it changes afterwards without recording an amendment and restarting from step 6.
 
 **Conflict of interest (Amendment 8).**
 - **The author's stake.** The author created Signed Decisions (SigDec), the structure that V3 and V4 test, and has a professional interest in it. The same person designed the traps, the statements, the briefs' conflicts, the scorer and the hypotheses.
@@ -431,12 +431,12 @@ Six runs, discarded from the analysis, in six of the ten cells: V1-A, V2-B, V2r-
 
 | Item | SHA-256 |
 |---|---|
-| `source/` (tree) | |
-| `build/` (tree) | |
-| `scripts/score.py` | |
-| `scripts/analyze.py` | |
-| `config.json` (seed, runs per cell) | |
-| `design/RATER-RUBRIC.md` | |
-| Claude Code version | |
-| Figma `components` page digest | |
+| `source/` (tree) | a2f51e247026beb0fa55e515f98a1409204b5ebb1dd37ac8cbf5aad16a40a2b3 |
+| `build/` (tree) | cc30fa1108a22e9e8502af3451363edf57c3a38c0f6795d6803f714e4ba2d071 |
+| `scripts/score.py` | 30f635ecb5a4b64fbe8a9ed3db50596400cee124599da0ceeefcf34b734aa03a |
+| `scripts/analyze.py` | 9b46e6ac14532c66afe918e4f5e1ab7d744f4f38fc1e8c7eb3b16c0427ddd45d |
+| `config.json` (seed, runs per cell) | 68c544c042460b7fbc724cafe60b3d03a18329a013f050204e7ee0f91ec7567f |
+| `design/RATER-RUBRIC.md` | 42d70031b687b033ade713c991c7c812b2f3a1db2f5a31c7538105c21c387240 |
+| Claude Code version | 2.1.341 (Claude Code) |
+| Figma `components` page digest | feec4351 (both library pages, every variable and style) |
 | This file | (the tagged commit) |
