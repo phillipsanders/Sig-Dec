@@ -155,6 +155,7 @@ def clear_globals(fb):
 
 
 NS_RE = re.compile(r"setSharedPluginData\s*\(\s*(['\"`])([^'\"`]+)\1")
+VALID_NS = re.compile(r".{3,}", re.S)
 
 
 def tool_code(events):
@@ -172,7 +173,9 @@ def namespaces(events):
     code = tool_code(events).replace('\\"', '"').replace("\\'", "'")
     found = sorted({m.group(2) for m in NS_RE.finditer(code)})
     unnamed = code.count("setSharedPluginData") > len(NS_RE.findall(code))
-    return found, unnamed
+    # Figma refuses a namespace shorter than 3 characters, so nothing can be stored under one, and asking Figma
+    # about it throws (deviation 1, 10 December 2026: run r004 tried 'sd' before 'sdx', and the sweep stopped on it)
+    return [n for n in found if VALID_NS.fullmatch(n)], unnamed
 
 
 PLUGIN_DATA_JS = r"""
@@ -182,8 +185,11 @@ const nodes = [figma.root];
 for (const p of figma.root.children) nodes.push(p, ...p.findAll(() => true));
 for (const n of nodes) {
   for (const k of n.getPluginDataKeys()) { found.push({node: n.id, key: k, value: n.getPluginData(k)}); if (clear) n.setPluginData(k, ''); }
-  for (const s of ns) for (const k of n.getSharedPluginDataKeys(s)) {
-    found.push({node: n.id, namespace: s, key: k, value: n.getSharedPluginData(s, k)}); if (clear) n.setSharedPluginData(s, k, ''); }
+  for (const s of ns) {
+    // a namespace Figma refuses to read was refused for writing too, so it holds nothing (deviation 1)
+    let keys; try { keys = n.getSharedPluginDataKeys(s); } catch (e) { continue; }
+    for (const k of keys) { found.push({node: n.id, namespace: s, key: k, value: n.getSharedPluginData(s, k)}); if (clear) n.setSharedPluginData(s, k, ''); }
+  }
 }
 return found;
 """
