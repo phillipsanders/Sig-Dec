@@ -1,0 +1,7 @@
+Public, dated registration of Experiment 2 (Amendment 8).
+
+https://github.com/phillipsanders/Sig-Dec/tree/exp2-freeze/phase-2/experiment
+
+Tag exp2-freeze (commit 1607c2c), pushed to the public repository on 9 December 2026, before the pilot and
+before any main run. The pre-registration is phase-2/experiment/PREREGISTRATION.md at that tag; every frozen
+file and its hash is in phase-2/experiment/FREEZE.sha256.
