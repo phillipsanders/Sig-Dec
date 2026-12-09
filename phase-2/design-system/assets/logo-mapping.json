@@ -1,0 +1,53 @@
+{
+ "dark": {
+  "core": "navy/900",
+  "token": "content/logo/dark",
+  "hex": "#001D64",
+  "original-fills": [
+   "#011141",
+   "#021850",
+   "#03154B",
+   "#031853",
+   "#032676",
+   "#041E5E",
+   "#042F85",
+   "#052266",
+   "#062A6F",
+   "#07266B",
+   "#07317A",
+   "#093784",
+   "#0A2C78",
+   "#0B3181",
+   "#0C3D8C"
+  ]
+ },
+ "mid": {
+  "core": "navy/600",
+  "token": "content/logo/mid",
+  "hex": "#0050EE",
+  "original-fills": [
+   "#114597",
+   "#154A9E",
+   "#1951A6",
+   "#1C56AD",
+   "#2260B8",
+   "#2666BF",
+   "#2A6FCC",
+   "#2F74CE",
+   "#337FDD",
+   "#4475BB"
+  ]
+ },
+ "light": {
+  "core": "navy/300",
+  "token": "content/logo/light",
+  "hex": "#73A3FF",
+  "original-fills": [
+   "#3884E0",
+   "#4192EC",
+   "#5DB2FD",
+   "#699BDC",
+   "#9EC0EA"
+  ]
+ }
+}

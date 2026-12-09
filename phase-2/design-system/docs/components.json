@@ -1,0 +1,1347 @@
+{
+  "components": [
+    {
+      "group": "Actions",
+      "name": "button",
+      "id": "5:4788",
+      "key": "f80c1a75636ccf8f49d39cec97d67a44ea4f9df5",
+      "variants": 45,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Continue"
+        },
+        {
+          "name": "leading icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "trailing icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "trailing glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "emphasis",
+          "type": "VARIANT",
+          "options": [
+            "filled",
+            "outlined",
+            "ghost"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nStarts an action: moves a flow forward, submits a form, opens a sheet or runs a task.\n\nUSE INSTEAD\nTo go to another screen or page without acting, use link.\nFor an action shown as an icon only, use icon-button.\nTo filter a list, use filter-pill. To switch views, use tab.\n\nCHOOSING VARIANTS\nemphasis=filled for the main action of a screen or sheet. Use one per view.\nemphasis=outlined for secondary actions next to a filled button, or for a stand-alone alternative such as another sign-in method.\nemphasis=ghost for low-emphasis actions in toolbars, cards and rows.\nsize=large for full-width actions at the bottom of a screen, medium in content, small in dense rows and cards.\nstate: idle, hover, pressed, focused, disabled. Each variant pins its semantic/state mode.\nleading icon and trailing icon add a glyph before or after the label.\n\nMODES\nprimitive/expression sets the colour family. ink for the main call to action, brand for compact primary actions, neutral for quiet ones, destructive for actions that remove data or money, income and outgoings where the action is about money in or out.\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nStart the label with a verb and keep it short.\nKeep the button at full width at the bottom of mobile flows.\nUse the disabled state only when the reason is visible nearby.\n\nDON'T\nDo not place two filled buttons side by side.\nDo not change colours by detaching: change the expression mode.\nDo not remove the touch-target container.\n\nCOMPOSITION\nRoot: touch-target container, min width and height bound to action/touch-target.\nfocus-ring: wrapper with an outside stroke in action/focus-ring, width action/focus-width, radius action/radius. Transparent except in the focused state.\nbody: height action/height, padding action/padding-inline, gap action/gap, radius action/radius, fill action/{emphasis}/background, outlined border action/outlined/border at action/border-width.\nicon-leading and icon-trailing: glyph instances sized by action/icon-size, stroke action/{emphasis}/content.\nlabel: text in action/{emphasis}/content.\n\nBUILD NOTES\nActions group tokens only.\nText styles: small body/small/semibold, medium body/medium/semibold, large body/large/semibold.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Actions",
+      "name": "icon-button",
+      "id": "5:5014",
+      "key": "6988bc03f527c5be91349cb0aa7e4f338c080d34",
+      "variants": 45,
+      "props": [
+        {
+          "name": "glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "emphasis",
+          "type": "VARIANT",
+          "options": [
+            "filled",
+            "outlined",
+            "ghost"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nRuns an action shown by an icon alone, such as back, search, edit or notifications.\n\nUSE INSTEAD\nWhen there is room for a label, use button.\nFor the raised centre action of the bottom bar, use navigation-bar.\nFor a tappable row, use list-item.\n\nCHOOSING VARIANTS\nemphasis=filled for a primary action such as next or add.\nemphasis=outlined for header actions on the ground surface, such as back and search.\nemphasis=ghost inside cards and rows.\nsize small, medium or large, square: action/icon-size plus action/padding-icon on each side.\nstate: idle, hover, pressed, focused, disabled, each pinning semantic/state.\n\nMODES\nprimitive/expression sets the colour family (ink, brand, neutral, destructive and the others).\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nGive every icon-button an accessible name that says what it does.\nUse glyphs whose meaning is widely understood.\n\nDON'T\nDo not use an icon-button for an action people may not recognise from the glyph alone.\nDo not remove the touch-target container.\n\nCOMPOSITION\nRoot: touch-target container bound to action/touch-target.\nfocus-ring: outside stroke action/focus-ring at action/focus-width, radius action/radius.\nbody: padding action/padding-icon, radius action/radius, fill action/{emphasis}/background, outlined border action/outlined/border.\nicon: glyph sized by action/icon-size, stroke action/{emphasis}/content (instance-swap property glyph).\n\nBUILD NOTES\nActions group tokens only. Kept as its own set beside button so each set stays at 45 variants.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Actions",
+      "name": "link",
+      "id": "5:5105",
+      "key": "eab6dd04f54ad1b09e2d8c62d5c1b5cdd7be7d2a",
+      "variants": 15,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "See all"
+        },
+        {
+          "name": "trailing icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "trailing glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nTakes people to another screen, section or page. Used in text and as section actions such as See all or Manage.\n\nUSE INSTEAD\nTo run an action or submit, use button.\nFor a whole tappable row, use list-item.\nTo switch between views in place, use tab.\n\nCHOOSING VARIANTS\nsize matches the surrounding text: small next to body/small, medium next to body/medium, large next to body/large.\nstate: idle, hover and pressed (underlined), focused, disabled.\ntrailing icon adds a chevron or arrow after the label.\n\nMODES\nprimitive/expression sets the colour: brand for most links, ink inside dark-on-light headings, neutral for quiet ones.\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nWrite the label as the destination or what people will find there.\nKeep a link on one line.\n\nDON'T\nDo not use a link where a button runs an action.\nDo not use vague labels such as Click here.\n\nCOMPOSITION\nRoot: touch-target container bound to action/touch-target.\nfocus-ring: outside stroke action/focus-ring at action/focus-width, radius action/radius.\nbody: gap action/gap; label in action/link/content with bold text styles (bold-underline on hover and pressed); trailing glyph sized by action/icon-size.\n\nBUILD NOTES\nActions group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Controls",
+      "name": "checkbox",
+      "id": "5:5394",
+      "key": "d0fb2dc11ab1f64f87c2e25e1a8a95a856f5e02a",
+      "variants": 54,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Remember this device"
+        },
+        {
+          "name": "show label",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true",
+            "indeterminate"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled",
+            "invalid"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nLets people turn an option on or off, or pick several options from a list.\n\nUSE INSTEAD\nTo pick exactly one option from a set, use radio.\nTo run an action straight away, use button.\nTo filter a list, use filter-pill.\n\nCHOOSING VARIANTS\nchecked=false or true for an option. checked=indeterminate on a parent whose children are partly selected.\nsize matches the label text: small, medium or large.\nstate: idle, hover, pressed, focused, disabled, invalid (when the option is required and missing).\nshow label off only when a visible label sits elsewhere, such as in a list-item.\n\nMODES\nprimitive/expression sets the selected colour (brand by default).\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nWrite labels as a positive statement.\nLet the label toggle the box too: the whole row is the target.\n\nDON'T\nDo not use a checkbox to start an action.\nDo not pre-select options people did not choose.\n\nCOMPOSITION\nRoot: touch-target container bound to control/touch-target, gap control/gap.\nfocus-ring: outside stroke control/focus-ring at control/focus-width, radius control/radius.\nbox: control/box-size, radius control/radius, fill control/box/background or background-checked, border control/box/border or border-checked at control/border-width.\nindicator: check or minus glyph sized by control/indicator-size, stroke control/indicator.\nlabel: text in control/label (text property label, boolean show label).\n\nBUILD NOTES\nControls group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Controls",
+      "name": "radio",
+      "id": "5:5557",
+      "key": "52181108168e6b767a9c1887f57c49bd5d932e62",
+      "variants": 36,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Monthly"
+        },
+        {
+          "name": "show label",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "checked",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled",
+            "invalid"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nLets people pick exactly one option from a short set that is all visible at once.\n\nUSE INSTEAD\nTo pick several options, or turn one option on or off, use checkbox.\nFor a long list of options, use select.\nTo switch views, use tab.\n\nCHOOSING VARIANTS\nchecked=true for the chosen option, false for the others.\nsize matches the label text: small, medium or large.\nstate: idle, hover, pressed, focused, disabled, invalid.\nshow label off only when a visible label sits elsewhere, such as in a list-item.\n\nMODES\nprimitive/expression sets the selected colour (brand by default).\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nKeep two to six options in a group.\nOrder options in a logical sequence.\n\nDON'T\nDo not use a single radio on its own.\nDo not use radios to start an action.\n\nCOMPOSITION\nRoot: touch-target container bound to control/touch-target, gap control/gap.\nfocus-ring: outside stroke control/focus-ring, radius control/radius-round.\nbox: control/box-size, radius control/radius-round, fill control/box/background, border control/box/border or border-checked.\ndot: control/radio-dot-size, fill control/radio-dot.\nlabel: text in control/label.\n\nBUILD NOTES\nControls group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Fields",
+      "name": "text-input",
+      "id": "5:6026",
+      "key": "015fc4ae1513477646df0fbccf48e389fb937317",
+      "variants": 36,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "First name"
+        },
+        {
+          "name": "value",
+          "type": "TEXT",
+          "default": "Robert"
+        },
+        {
+          "name": "helper",
+          "type": "TEXT",
+          "default": "Helper text"
+        },
+        {
+          "name": "show helper",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "trailing icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "trailing glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "filled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled",
+            "invalid"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nLets people type a short value: a name, an email address, an amount or a reference.\n\nUSE INSTEAD\nTo pick from a fixed list, use select.\nFor a one-time code, use otp-input.\nTo filter a list, use filter-pill.\n\nCHOOSING VARIANTS\nfilled=false shows the placeholder; filled=true shows a value.\nsize=medium for forms on mobile, small in dense layouts, large for a single prominent input.\nstate: idle, hover, pressed, focused, disabled, invalid. The invalid state turns the border and helper text to the destructive colour.\nleading icon for a search or currency glyph, trailing icon for a show or clear control.\nshow helper adds help or error text below.\n\nMODES\nprimitive/theme light and dark.\nsemantic/size and semantic/state are pinned per variant.\nFields do not use primitive/expression: the invalid state carries the error colour.\n\nDO\nKeep the label visible at all times.\nWrite error text that says how to fix the value.\nMatch the keyboard to the value, such as numeric for amounts.\n\nDON'T\nDo not use the placeholder as the label.\nDo not disable a field to show a fixed value: show it as text instead.\n\nCOMPOSITION\nRoot: vertical stack with gap field/label-gap.\nfocus-ring: outside stroke field/focus-ring at field/focus-width, radius field/radius.\nbody: height field/height, padding field/padding-inline, gap field/gap, radius field/radius, fill field/background, border field/border at field/border-width.\ntext: label (field/label) above the value (field/content) or placeholder (field/placeholder); cursor line in field/cursor, visible when focused.\nicons: glyphs sized by field/icon-size in field/icon.\nhelper: text in field/helper.\n\nBUILD NOTES\nFields group tokens only. The label sits inside the field, as in the Harbor app screens.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Fields",
+      "name": "select",
+      "id": "5:6459",
+      "key": "4c2c3ca91101672b1317cc1dd80764e6ac5199ad",
+      "variants": 36,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Account"
+        },
+        {
+          "name": "value",
+          "type": "TEXT",
+          "default": "Everyday account"
+        },
+        {
+          "name": "helper",
+          "type": "TEXT",
+          "default": "Helper text"
+        },
+        {
+          "name": "show helper",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "filled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled",
+            "invalid"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nLets people pick one value from a list that opens in a menu, such as an account, a country or a currency.\n\nUSE INSTEAD\nFor two to six options that fit on screen, use radio.\nTo type a free value, use text-input.\nTo switch views, use tab.\n\nCHOOSING VARIANTS\nfilled=false shows the placeholder; filled=true shows the chosen value.\nsize small, medium or large, matching nearby fields.\nstate: idle, hover, pressed, focused, disabled, invalid.\nleading icon shows a glyph for the kind of value; the chevron is always shown.\n\nMODES\nprimitive/theme light and dark.\nsemantic/size and semantic/state are pinned per variant.\nFields do not use primitive/expression: the invalid state carries the error colour.\n\nDO\nKeep the label visible.\nOrder options in a way people expect: alphabetical, or most used first.\n\nDON'T\nDo not use a select for fewer than three options.\nDo not start an action when a value is picked.\n\nCOMPOSITION\nSame structure as text-input without the cursor: focus-ring, body, label, value or placeholder, helper.\nicon-trailing: chevron-down sized by field/icon-size in field/icon.\nMenu options use field/option/background, field/option/content and field/option/selected.\n\nBUILD NOTES\nFields group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Fields",
+      "name": ".otp-cell",
+      "id": "5:6550",
+      "key": "ea7c2f6b6c9f5a5ee8c0c212aa0a512d1b3d0b2e",
+      "variants": 30,
+      "props": [
+        {
+          "name": "digit",
+          "type": "TEXT",
+          "default": "5"
+        },
+        {
+          "name": "filled",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "focused",
+            "disabled",
+            "invalid"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nOne cell of an otp-input. Hidden building block.\n\nUSE INSTEAD\nUse otp-input.\n\nCHOOSING VARIANTS\nSet by otp-input: filled, size and state per cell.\n\nMODES\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nNo information\n\nDON'T\nNo information\n\nCOMPOSITION\nCell sized by field/otp-cell, radius field/radius, fill field/background, border field/border at field/border-width; digit in field/content or cursor in field/cursor; focus ring in field/focus-ring.\n\nBUILD NOTES\nFields group tokens only. The leading dot keeps it out of the published library.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Fields",
+      "name": "otp-input",
+      "id": "5:6983",
+      "key": "6a22c57ce20ccbfe0927f13b78c1911ba0c8c697",
+      "variants": 24,
+      "props": [
+        {
+          "name": "helper",
+          "type": "TEXT",
+          "default": "Helper text"
+        },
+        {
+          "name": "show helper",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "length",
+          "type": "VARIANT",
+          "options": [
+            "4",
+            "6"
+          ],
+          "default": "4"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "focused",
+            "invalid",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nLets people enter a short one-time code, one digit per cell.\n\nUSE INSTEAD\nFor other short values, use text-input.\nFor a PIN pad with a keypad, compose otp-input with the system keyboard.\n\nCHOOSING VARIANTS\nlength=4 or 6 to match the code that is sent.\nsize=large on a dedicated code screen, medium inside a sheet, small in dense layouts.\nstate: idle, focused (next empty cell active), invalid, disabled.\nEach cell is a .otp-cell instance: change filled and the digit per cell.\nshow helper adds help or error text below.\n\nMODES\nprimitive/theme light and dark.\nsemantic/size and semantic/state are pinned per variant; each cell keeps its own state.\n\nDO\nMove focus to the next cell as each digit is entered.\nAccept a pasted code into all cells at once.\nShow a numeric keyboard.\n\nDON'T\nDo not clear the cells on an error without saying why.\nDo not mix letters and digits unless the code contains both.\n\nCOMPOSITION\ncells: .otp-cell instances with gap field/otp-gap.\nhelper: text in field/helper, gap field/label-gap.\n\nBUILD NOTES\nFields group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Navigation",
+      "name": "tab",
+      "id": "5:8499",
+      "key": "4672bd4c083647850af2002ae19273b787082193",
+      "variants": 30,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Overview"
+        },
+        {
+          "name": "show icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "selected",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nSwitches between views of the same content in place, such as periods of a chart or sections of an account.\n\nUSE INSTEAD\nTo filter a list by one or more values, use filter-pill.\nTo move between the main areas of the app, use navigation-bar.\nTo go to another screen, use link.\n\nCHOOSING VARIANTS\nselected=true for the current view; only one tab in a group is selected.\nsize matches the content below: small in cards, medium on screens, large for top-level views.\nstate: idle, hover, pressed, focused, disabled.\nshow icon adds a glyph before the label.\n\nMODES\nprimitive/expression sets the selected colour and indicator (brand by default, ink for a darker look).\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nKeep tab labels to one or two words.\nKeep the same set of tabs in the same order.\n\nDON'T\nDo not use tabs for steps in a sequence.\nDo not use more than five tabs in a row on mobile.\n\nCOMPOSITION\nRoot: touch-target container bound to navigation/touch-target.\nfocus-ring: outside stroke navigation/focus-ring at navigation/focus-width, radius navigation/item-radius.\nbody: fill navigation/item/background, radius navigation/item-radius; content padding navigation/item-padding, gap navigation/item-gap.\nicon and label in navigation/item/content or content-selected; indicator in navigation/item/indicator-selected at navigation/indicator-height.\n\nBUILD NOTES\nNavigation group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Navigation",
+      "name": "filter-pill",
+      "id": "5:8680",
+      "key": "aba888c6a762218ec98166b7411c18da4e10d348",
+      "variants": 30,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Top-ups"
+        },
+        {
+          "name": "show icon",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "selected",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nNarrows a list to the items that match, such as all, top-ups, withdrawals or returns.\n\nUSE INSTEAD\nTo switch between views, use tab.\nFor a status label that is not tappable, use badge.\nTo run an action, use button.\n\nCHOOSING VARIANTS\nselected=true for active filters. A group can allow one or several selected pills.\nsize small in dense toolbars, medium by default, large on tablet layouts.\nstate: idle, hover, pressed, focused, disabled.\nshow icon adds a glyph, such as a check on selected pills.\n\nMODES\nprimitive/expression sets the selected colours: ink as in the Harbor app, or brand.\nprimitive/theme light and dark.\nprimitive/os sets the touch target: web 32, iOS 44, Android 48.\nsemantic/size and semantic/state are pinned per variant.\n\nDO\nPut an All pill first when filters are exclusive.\nLet the row of pills scroll sideways rather than wrap on mobile.\n\nDON'T\nDo not use filter pills for navigation between screens.\nDo not mix exclusive and multi-select pills in one row.\n\nCOMPOSITION\nRoot: touch-target container bound to navigation/touch-target.\nfocus-ring: outside stroke navigation/focus-ring, radius navigation/pill-radius.\nbody: height navigation/pill-height, padding navigation/pill-padding-inline, gap navigation/pill-gap, radius navigation/pill-radius, fill navigation/pill/background or background-selected, border navigation/pill/border or border-selected at navigation/border-width.\nicon and label in navigation/pill/content or content-selected.\n\nBUILD NOTES\nNavigation group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Navigation",
+      "name": ".bar-item",
+      "id": "5:8891",
+      "key": "1df1a60cbec7c96fd981e7540a213f29bead7785",
+      "variants": 30,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "Home"
+        },
+        {
+          "name": "glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "selected",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused",
+            "disabled"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nOne destination in the bottom tab bar. Hidden building block.\n\nUSE INSTEAD\nUse navigation-bar.\n\nCHOOSING VARIANTS\nSet by navigation-bar: selected, size and state per item.\n\nMODES\nsemantic/size and semantic/state are pinned per variant; primitive/os sets the touch target.\n\nDO\nNo information\n\nDON'T\nNo information\n\nCOMPOSITION\nTouch-target root, focus ring, body with padding navigation/item-padding; icon, label and dot (navigation/dot-size, navigation/item/indicator-selected).\n\nBUILD NOTES\nNavigation group tokens only. The leading dot keeps it out of the published library.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Navigation",
+      "name": "navigation-bar",
+      "id": "5:9054",
+      "key": "66420d6c5c6b41ca8cbe943dce70cc1224498c36",
+      "variants": 6,
+      "props": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Activity"
+        },
+        {
+          "name": "show leading",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show trailing",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show centre action",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "tab-bar",
+            "header"
+          ],
+          "default": "tab-bar"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nFrames every screen: the bottom tab bar moves between the main areas of the app, the top header names the screen and holds its back and screen actions.\n\nUSE INSTEAD\nTo switch views inside a screen, use tab.\nTo filter a list, use filter-pill.\nFor an action inside the content, use button or icon-button.\n\nCHOOSING VARIANTS\ntype=tab-bar at the bottom of top-level screens, with four destinations and the raised centre action.\ntype=header at the top of every screen below the top level.\nsize small, medium or large sets heights, padding and title size.\nshow leading, show trailing and show centre action turn parts on or off. Swap the glyphs and labels of items per product area.\n\nMODES\nprimitive/expression on the root sets the selected item colour and the centre action (brand by default).\nsemantic/elevation is pinned to raised on type=tab-bar.\nprimitive/theme light and dark.\nprimitive/os sets the touch target of every item: web 32, iOS 44, Android 48.\nsemantic/size is pinned per variant.\n\nDO\nKeep the same four destinations in the same order on every top-level screen.\nMark exactly one destination as selected.\nKeep header titles short.\n\nDON'T\nDo not put more than five items in the tab bar.\nDo not hide the tab bar during normal browsing.\n\nCOMPOSITION\ntab-bar: height navigation/bar-height, padding navigation/bar-padding-inline, fill navigation/bar/background, top border navigation/bar/border at navigation/border-width, top radius navigation/bar-radius, effect style elevation; .bar-item instances; centre action: icon-button instance with action/radius-round.\nheader: height navigation/header-height, bottom border; icon-button instances and a title in navigation/bar/content.\n\nBUILD NOTES\nNavigation group tokens; nested .bar-item and icon-button instances keep their own group tokens. Default width 390, stretch to the screen.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Surfaces",
+      "name": "list-item",
+      "id": "5:7538",
+      "key": "22b0fe87d47d6a2ccaacaeead650a27b8f406bb6",
+      "variants": 12,
+      "props": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "New home"
+        },
+        {
+          "name": "meta",
+          "type": "TEXT",
+          "default": "Weekly deposit · 08:00"
+        },
+        {
+          "name": "show meta",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show leading",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show trailing",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "divider",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "leading",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "trailing",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "options": [
+            "idle",
+            "hover",
+            "pressed",
+            "focused"
+          ],
+          "default": "idle"
+        }
+      ],
+      "description": "PURPOSE\nOne row in a list: an account, a transaction, a goal or a setting, with optional leading and trailing content.\n\nUSE INSTEAD\nFor a block of related content with its own heading, use card.\nFor a choice inside a row, put a checkbox or radio in the trailing slot.\nFor a status message, use alert/toast.\n\nCHOOSING VARIANTS\nsize small in dense lists, medium by default, large where rows carry more weight.\nstate: idle, hover, pressed, focused, each pinning semantic/state. Use idle for rows that are not tappable.\nleading: swap for an avatar or icon. trailing: swap for an icon (chevron), badge or amount.\nshow meta adds a second line; divider adds a line under the row.\n\nMODES\nsemantic/elevation follows the surface the row sits on.\nprimitive/theme light and dark.\nsemantic/size and semantic/state are pinned per variant.\nNested avatar, icon, badge and amount keep their own modes and tokens.\n\nDO\nKeep the title to one line and put detail in meta.\nUse a chevron only when the row opens another screen.\nUse the same trailing type for every row in a list.\n\nDON'T\nDo not put more than one action in a row.\nDo not use list-item as a stand-alone card.\n\nCOMPOSITION\nRoot: min height surface/row-min-height, padding surface/padding and surface/row-padding-block, gap surface/row-gap, fill surface/row/background, focus stroke surface/focus-ring at surface/focus-width.\nleading: avatar instance. text: title in surface/content, meta in surface/content-subtle. trailing: icon, badge or amount instance.\ndivider: line in surface/divider at surface/divider-width.\n\nBUILD NOTES\nSurfaces group tokens only; nested instances keep their own group tokens. Default width 360, stretch to the container.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Surfaces",
+      "name": ".slot",
+      "id": "5:7571",
+      "key": "01048808861396420c98c20a7d41a21efe645e3f",
+      "variants": 1,
+      "props": [],
+      "description": "PURPOSE\nPlaceholder for the content of a card, modal or bottom sheet. Hidden building block.\n\nUSE INSTEAD\nSwap it for a component instance (list-item, line-chart, progress, fields) using the content property of the host.\n\nCHOOSING VARIANTS\nNo information\n\nMODES\nNo information\n\nDO\nNo information\n\nDON'T\nNo information\n\nCOMPOSITION\nDashed outline in surface/divider, hint text in surface/content-subtle, padding surface/padding.\n\nBUILD NOTES\nSurfaces group tokens only. The leading dot keeps it out of the published library.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Surfaces",
+      "name": "card",
+      "id": "5:7627",
+      "key": "50ed54622f44566c91c82e2ab307592db3e8ffcd",
+      "variants": 6,
+      "props": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Total earned"
+        },
+        {
+          "name": "subtitle",
+          "type": "TEXT",
+          "default": "Jan – Jun 2026"
+        },
+        {
+          "name": "show subtitle",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "content",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "show action",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "expressive"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nGroups related content on a raised surface: a balance with a chart, a list of funds, a goal, or a featured prompt.\n\nUSE INSTEAD\nFor one row in a list, use list-item.\nFor a status message, use alert/toast.\nFor content that needs focus above the screen, use modal/bottom-sheet.\n\nCHOOSING VARIANTS\ntype=default for most content. Swap content for a list-item, line-chart, progress or amount.\ntype=expressive for one featured prompt per screen, on the expressive gradient, with an action.\nsize small, medium or large sets padding, gap and heading size.\n\nMODES\nsemantic/elevation is pinned to raised: background, border and shadow come from it.\nprimitive/expression changes the gradient family of type=expressive.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nGive each card one clear subject and heading.\nStretch cards to the content width and keep the same width in a column.\n\nDON'T\nDo not nest cards inside cards.\nDo not use more than one expressive card per screen.\n\nCOMPOSITION\nRoot: padding surface/padding, gap surface/gap, radius surface/radius, fill surface/background or gradient/expressive/south-east, border surface/border at surface/border-width, effect style elevation.\nheader: title and subtitle in surface/content and surface/content-subtle (or surface/expressive/content).\ncontent: .slot instance (instance-swap property content). action: button instance on type=expressive.\n\nBUILD NOTES\nSurfaces group tokens, the elevation effect style and the expressive gradient style. Nested instances keep their own group tokens.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Surfaces",
+      "name": "alert-toast",
+      "id": "5:8065",
+      "key": "909f1915b8e3aee893b0d252a5f4d3fc8994dd8b",
+      "variants": 6,
+      "props": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Card added"
+        },
+        {
+          "name": "message",
+          "type": "TEXT",
+          "default": "Your new card is ready to use."
+        },
+        {
+          "name": "show title",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show action",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "show close",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show icon",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "alert",
+            "toast"
+          ],
+          "default": "alert"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nTells people about the result of something or the status of their account: an alert sits in the page, a toast appears briefly above it.\n\nUSE INSTEAD\nFor a status label on an item, use badge.\nFor a message that needs an answer before going on, use modal-bottom-sheet.\nFor help or an error on one field, use the helper text of that field.\n\nCHOOSING VARIANTS\ntype=alert for a message tied to a place on the screen that stays until it no longer applies.\ntype=toast for brief feedback after an action, shown above the content.\nsize small, medium or large, matching the surrounding text.\nshow title, show action, show close and show icon turn parts on or off.\n\nMODES\nprimitive/expression sets the status colour: informative, income (success), pending (caution), destructive (error).\nsemantic/elevation is pinned to overlay on type=toast.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nSay what happened and what people can do next, in one or two short sentences.\nSwap the status glyph to match the expression mode.\n\nDON'T\nDo not stack more than one toast at a time.\nDo not use colour alone to give the status: keep the icon and the words.\n\nCOMPOSITION\nRoot: radius surface/radius, gap surface/row-gap, padding surface/padding.\nalert: fill surface/feedback/background, border surface/feedback/border.\ntoast: fill surface/background, effect style elevation, accent edge surface/feedback/accent at surface/accent-width.\nstatus-icon: icon instance (tone=expressive). text: title in surface/content, message in surface/content-subtle, action as a link instance. close: icon-button instance.\n\nBUILD NOTES\nSurfaces group tokens; nested icon, link and icon-button keep their own group tokens. Default width 360, stretch to the container.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Surfaces",
+      "name": "modal-bottom-sheet",
+      "id": "5:8255",
+      "key": "d0a8c09755a386285b9c878e5ce28de61503c803",
+      "variants": 6,
+      "props": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "default": "Add a goal"
+        },
+        {
+          "name": "body",
+          "type": "TEXT",
+          "default": "Set a target and a date, and we will suggest a weekly amount."
+        },
+        {
+          "name": "scrim",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show close",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show body",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "show content",
+          "type": "BOOLEAN",
+          "default": false
+        },
+        {
+          "name": "show secondary action",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "content",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "modal",
+            "bottom-sheet"
+          ],
+          "default": "modal"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nPuts a short task or a decision above the current screen, so people can finish it and return to where they were.\n\nUSE INSTEAD\nFor feedback that needs no answer, use alert-toast.\nFor a long task with several steps, use a full screen.\nFor extra content that can stay on the page, use card.\n\nCHOOSING VARIANTS\ntype=modal for a short decision or message centred on screen.\ntype=bottom-sheet on mobile for choices, forms and options that rise from the bottom.\nsize small, medium or large sets padding, gap and title size.\nscrim, show close, show body, show content and show secondary action turn parts on or off. Swap content for fields, a list or a chart.\n\nMODES\nsemantic/elevation is pinned: overlay for modal, sheet for bottom-sheet.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\nNested buttons take their own expression mode, such as ink for the main action.\n\nDO\nGive the title as a short statement of the task.\nPut the main action first and keep one main action.\nReturn focus to where people were when it closes.\n\nDON'T\nDo not open one modal from another.\nDo not use a modal for information people may want to keep in view.\n\nCOMPOSITION\nRoot: screen frame with a scrim rectangle in surface/scrim.\ndialog or sheet: padding surface/padding, gap surface/gap, fill surface/background, effect style elevation; radius surface/radius (modal) or surface/radius-sheet on the top corners (sheet).\nhandle (sheet): surface/handle-width, surface/handle-height, surface/handle-radius, fill surface/handle.\nheader: title in surface/content and a close icon-button. body-text: surface/content-subtle. content: .slot instance. actions: button instances.\n\nBUILD NOTES\nSurfaces group tokens; nested buttons and icon-buttons keep their own group tokens. Default frame 390 × 640.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "logo/mark",
+      "id": "4:4234",
+      "key": "abc34f476bcafe8e96579b4895da71eb63bd11c2",
+      "variants": 1,
+      "props": [],
+      "description": "PURPOSE\nThe Harbor mark: a lighthouse in a circle, in three blues bound to tokens. Building block for the logo component.\n\nUSE INSTEAD\nTo place the brand on a screen, use the logo component.\n\nCHOOSING VARIANTS\nNo information\n\nMODES\nThe three blues follow primitive/theme: they mirror in dark. Size follows semantic/size (pinned to large here).\n\nDO\nUse through the logo component.\n\nDON'T\nDo not recolour, stretch or add effects.\n\nCOMPOSITION\nThree vectors, shade-dark, shade-mid and shade-light, bound to content/logo/dark, content/logo/mid and content/logo/light.\n\nBUILD NOTES\nFlattened from the original 30-colour artwork to three shades of the primary ramp (900, 600, 300). Source: phase-2/design-system/assets/harbor-logo-3-shade.svg.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "logo",
+      "id": "4:4268",
+      "key": "176b758a70d6b340472ad6bd89de30f60a193908",
+      "variants": 6,
+      "props": [
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "mark",
+            "lockup"
+          ],
+          "default": "mark"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nShows the Harbor brand: the mark alone, or the mark with the wordmark.\n\nUSE INSTEAD\nFor a product icon inside a list or button, use icon. For a person or merchant, use avatar.\n\nCHOOSING VARIANTS\ntype=mark where space is tight or the brand is already named nearby, such as a tab bar or splash.\ntype=lockup in headers, sign-in and first-run screens.\nsize follows semantic/size: small 32, medium 48, large 96.\n\nMODES\nprimitive/theme light and dark: the three blues mirror in dark, so the mark keeps its contrast.\nsemantic/size is pinned per variant.\n\nDO\nKeep clear space at least equal to content/logo-gap around the logo.\nPlace it on surface/background or surface/raised.\n\nDON'T\nDo not recolour, stretch, rotate, outline or add effects.\nDo not place it on a gradient or a photo.\n\nCOMPOSITION\nmark: instance of logo/mark, width and height bound to content/logo-size.\nwordmark: text \"Harbor\" filled with content/logo/dark.\nGap bound to content/logo-gap.\n\nBUILD NOTES\nContent group tokens only.\nThe three shades are content/logo/dark, mid and light, aliasing primary 900, 600 and 300.\n\nDOCS\nphase-2/design-system/assets/harbor-logo-3-shade.svg"
+    },
+    {
+      "group": "Content",
+      "name": "icon",
+      "id": "4:4296",
+      "key": "1b19dd9f43bf79a0836117359924553ebf668917",
+      "variants": 9,
+      "props": [
+        {
+          "name": "glyph",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "tone",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "subtle",
+            "expressive"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "PURPOSE\nShows a single glyph from the Harbor icon set at a fixed size and colour.\n\nUSE INSTEAD\nInside a button, field, tab or list item, use that component: it carries its own icon slot and colour.\nFor a person or merchant, use avatar.\nFor a status label, use badge.\n\nCHOOSING VARIANTS\nsize: small, medium or large, from semantic/size content/icon-size.\ntone=default for standalone icons, tone=subtle for secondary ones, tone=expressive when the colour carries meaning set by the expression mode (for example income or outgoings).\nglyph: swap to any icon/glyph/* component.\n\nMODES\nsemantic/size is pinned per variant.\nprimitive/expression changes the colour of tone=expressive only.\nprimitive/theme light and dark.\n\nDO\nPair an icon that carries meaning with a visible text label.\nKeep one tone per row of icons.\n\nDON'T\nDo not detach to recolour: use tone or the expression mode.\nDo not mix glyphs from other icon sets.\n\nCOMPOSITION\nA frame sized by content/icon-size containing one glyph instance (INSTANCE_SWAP property glyph).\nThe glyph stroke is bound to content/icon/default, subtle or expressive.\n\nBUILD NOTES\nContent group tokens only.\nGlyphs are Lucide icons drawn on a 24 grid with a 2px stroke bound to content/icon/stroke-width.\n\nDOCS\nhttps://lucide.dev"
+    },
+    {
+      "group": "Content",
+      "name": "text",
+      "id": "5:4352",
+      "key": "89d3d2bd6d7cf6616be64209992d1055175396c2",
+      "variants": 27,
+      "props": [
+        {
+          "name": "text",
+          "type": "TEXT",
+          "default": "Your savings"
+        },
+        {
+          "name": "role",
+          "type": "VARIANT",
+          "options": [
+            "display",
+            "title",
+            "body"
+          ],
+          "default": "display"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "tone",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "expressive",
+            "subtle",
+            "muted"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "PURPOSE\nSets text in one of the Harbor text styles with a colour token: headings, amounts, body copy and captions.\n\nUSE INSTEAD\nFor a money value with muted cents, use amount.\nFor a status label in a pill, use badge.\nInside buttons, fields, tabs and list items, the component sets its own text.\n\nCHOOSING VARIANTS\nrole=display for the single largest figure or greeting on a screen.\nrole=title for screen and section headings.\nrole=body for paragraphs, labels and metadata.\nsize small, medium or large picks the step of the type scale (minor third).\ntone=default for main text, subtle for secondary text, muted for captions and metadata, expressive when the colour carries meaning set by the expression mode.\n\nMODES\nprimitive/expression changes tone=expressive only (for example income or outgoings).\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nUse one display per screen at most.\nSwap the text style on the layer for bold, italic or underline emphasis from the same group.\n\nDON'T\nDo not override the font, size or line height: change the variant instead.\nDo not use tone=expressive for decoration only.\n\nCOMPOSITION\nOne text layer with a text style bound to primitive/type, filled with a content/text token. Text property: text.\n\nBUILD NOTES\nContent group tokens only.\nFont: Source Sans 3. Display uses bold, title semibold, body regular.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "amount",
+      "id": "5:4371",
+      "key": "b019d62f49cfea1f7ec75efa88f78d5ac995012b",
+      "variants": 6,
+      "props": [
+        {
+          "name": "value",
+          "type": "TEXT",
+          "default": "$1,200"
+        },
+        {
+          "name": "cents",
+          "type": "TEXT",
+          "default": ".00"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "tone",
+          "type": "VARIANT",
+          "options": [
+            "default",
+            "expressive"
+          ],
+          "default": "default"
+        }
+      ],
+      "description": "PURPOSE\nShows a money value with the cents set in a quieter colour, so the whole amount reads first.\n\nUSE INSTEAD\nFor a signed change such as +$340 or +12%, use badge.\nFor text without a currency value, use text.\n\nCHOOSING VARIANTS\nsize=large for the headline balance of a screen, medium for card totals, small for values in rows and tiles.\ntone=default for balances and totals. tone=expressive when the colour carries meaning set by the expression mode, such as income or outgoings.\n\nMODES\nprimitive/expression changes the whole part of tone=expressive.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nPut the currency symbol and any sign in value, and the decimal separator with the cents in cents.\nKeep the same size for amounts that are compared side by side.\n\nDON'T\nDo not colour amounts for decoration: use tone=default unless the colour carries meaning.\nDo not round some amounts and not others in the same view.\n\nCOMPOSITION\nTwo text layers on a shared baseline: value (content/text/default or content/text/expressive) and cents (content/text/muted). Text properties: value, cents.\n\nBUILD NOTES\nContent group tokens only. Small uses title/small/semibold, medium title/large/semibold, large display/large/bold.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "avatar",
+      "id": "5:4402",
+      "key": "38c9681f865aa5230cefca3ce56c145e3fabc4ed",
+      "variants": 12,
+      "props": [
+        {
+          "name": "initials",
+          "type": "TEXT",
+          "default": "RW"
+        },
+        {
+          "name": "icon",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "initials",
+            "icon"
+          ],
+          "default": "initials"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "ring",
+          "type": "VARIANT",
+          "options": [
+            "false",
+            "true"
+          ],
+          "default": "false"
+        }
+      ],
+      "description": "PURPOSE\nRepresents a person, account or category with initials or an icon in a tinted circle.\n\nUSE INSTEAD\nFor the Harbor brand, use logo.\nFor a standalone icon without a background, use icon.\n\nCHOOSING VARIANTS\ntype=initials for people, type=icon for categories, goals and accounts.\nsize small in dense rows, medium in list items, large in a profile header.\nring=true when avatars overlap or sit on a gradient or image.\n\nMODES\nprimitive/expression picks the tint (for example brand, secondary or accent).\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nUse two letters at most for initials.\nKeep one expression per kind of thing, such as one tint per goal category.\n\nDON'T\nDo not put more than one glyph inside.\nDo not resize by hand: change size.\n\nCOMPOSITION\nA circle sized by content/avatar-size, filled with content/avatar/background, radius content/avatar/radius.\ninitials: text in content/avatar/content (text property initials).\nicon: glyph instance sized by content/icon-size, stroke content/avatar/content (instance-swap property icon).\nring: outside stroke content/avatar/ring, width content/avatar/ring-width.\n\nBUILD NOTES\nContent group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "badge",
+      "id": "5:4427",
+      "key": "4a55ad90c2ee810d9c8223eeaf6e40d813a1fabe",
+      "variants": 6,
+      "props": [
+        {
+          "name": "label",
+          "type": "TEXT",
+          "default": "+$340"
+        },
+        {
+          "name": "show icon",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "icon",
+          "type": "INSTANCE_SWAP"
+        },
+        {
+          "name": "emphasis",
+          "type": "VARIANT",
+          "options": [
+            "subtle",
+            "strong"
+          ],
+          "default": "subtle"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nA short status or change label in a pill, such as +$120, +12%, Default or Pending.\n\nUSE INSTEAD\nFor a money value without a pill, use amount.\nFor a selectable filter, use filter-pill.\nFor a message that needs reading, use alert/toast.\n\nCHOOSING VARIANTS\nemphasis=subtle in lists, tiles and cards. emphasis=strong only where the badge must stand out from other subtle badges.\nsize small next to body/small text, medium next to body/medium, large next to body/large.\nshow icon off when the label is clear without it.\n\nMODES\nprimitive/expression sets the colour: income for money in, outgoings for money out, informative for neutral changes, pending for in progress, brand or neutral for labels.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nKeep labels to one or two words or a signed value.\nUse the same expression for the same meaning across the app.\n\nDON'T\nDo not rely on colour alone: include the sign or a word.\nDo not make a badge tappable: use filter-pill or button.\n\nCOMPOSITION\nA pill: height content/badge-height, padding content/badge-padding-inline, gap content/badge-gap, radius content/badge/radius.\nicon: glyph sized by content/badge-icon-size (instance-swap property icon, boolean show icon).\nlabel: text (text property label).\nSubtle colours content/badge/background and content/badge/content; strong colours content/badge/background-strong and content/badge/content-strong.\n\nBUILD NOTES\nContent group tokens only.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "progress",
+      "id": "5:7328",
+      "key": "b3b2f62f284401d9287e15ef79fe1f5f185ccbba",
+      "variants": 30,
+      "props": [
+        {
+          "name": "type",
+          "type": "VARIANT",
+          "options": [
+            "bar",
+            "segmented"
+          ],
+          "default": "bar"
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        },
+        {
+          "name": "value",
+          "type": "VARIANT",
+          "options": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ],
+          "default": "0"
+        }
+      ],
+      "description": "PURPOSE\nShows how far something has got: a savings goal, a step in a flow, or a task that is running.\n\nUSE INSTEAD\nFor a value over time, use line-chart.\nFor a status word, use badge.\n\nCHOOSING VARIANTS\ntype=bar for a continuous value such as money saved towards a goal.\ntype=segmented for counted steps or blocks, such as steps in a sign-up flow or a goal shown in 20 blocks.\nsize small, medium or large sets the thickness.\nvalue 0, 25, 50, 75 or 100. For other values, resize the indicator (bar) or recolour segments (segmented).\n\nMODES\nprimitive/expression sets the indicator colour: brand by default, income for money in, pending for in progress.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nPair progress with a text label that gives the value, such as 14% or Step 3 of 6.\nStretch the bar to the width of its container.\n\nDON'T\nDo not rely on the bar alone to give the value.\nDo not use the destructive mode for progress.\n\nCOMPOSITION\nbar: track in content/progress/track with an indicator in content/progress/indicator, height content/progress-thickness, radius content/progress/radius.\nsegmented: 20 segments with gap content/progress-gap and radius content/progress/segment-radius, filled segments in content/progress/indicator.\n\nBUILD NOTES\nContent group tokens only. Default widths 240 (bar) and 320 (segmented) are resizable.\n\nDOCS\nNo information"
+    },
+    {
+      "group": "Content",
+      "name": "line-chart",
+      "id": "5:7387",
+      "key": "fe80eea9dbfb7539c5de9752e01c92cbc8acacd8",
+      "variants": 3,
+      "props": [
+        {
+          "name": "area",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "tooltip",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "point",
+          "type": "BOOLEAN",
+          "default": true
+        },
+        {
+          "name": "size",
+          "type": "VARIANT",
+          "options": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "small"
+        }
+      ],
+      "description": "PURPOSE\nShows how a value changes over time, such as a balance, earnings or spending by month.\n\nUSE INSTEAD\nFor progress towards a single target, use progress.\nFor one value, use amount.\n\nCHOOSING VARIANTS\nsize small in tiles, medium in cards, large on a dedicated screen.\narea shows a soft fill under the line.\npoint and tooltip highlight one value, such as the selected month.\n\nMODES\nprimitive/expression sets the line, point and area colours: brand by default, income for money in, outgoings for money out.\nprimitive/theme light and dark.\nsemantic/size is pinned per variant.\n\nDO\nLabel the time axis and start it at a sensible zero or show the scale.\nGive the chart a text summary nearby, such as the total for the period.\n\nDON'T\nDo not show more than one line per chart in this component.\nDo not use colour alone to show whether the trend is good or bad.\n\nCOMPOSITION\nplot: height content/chart-height; grid lines in content/chart/grid at content/chart/grid-width; line in content/chart/line at content/chart/line-width; area filled with the gradient/chart/area style (content/chart/area-start to area-end).\npoint: content/chart-point-size, fill content/chart/point, ring content/chart/point-ring.\ntooltip: content/chart/tooltip-background, text content/chart/tooltip-content, radius content/chart/radius.\naxis: labels in content/chart/axis, gap content/gap.\n\nBUILD NOTES\nContent group tokens and the gradient/chart/area paint style only. Default width 320, resizable; replace the line and area paths with real data.\n\nDOCS\nNo information"
+    }
+  ],
+  "glyphs": [
+    "arrow-down-left",
+    "arrow-left",
+    "arrow-right",
+    "arrow-up-right",
+    "bell",
+    "calendar",
+    "check",
+    "chevron-down",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up",
+    "circle-check",
+    "circle-x",
+    "copy",
+    "credit-card",
+    "download",
+    "ellipsis",
+    "eye-off",
+    "eye",
+    "globe",
+    "house",
+    "info",
+    "landmark",
+    "lock",
+    "log-out",
+    "minus",
+    "pencil",
+    "piggy-bank",
+    "plus",
+    "receipt",
+    "search",
+    "send",
+    "settings",
+    "share-2",
+    "sliders-horizontal",
+    "trash-2",
+    "trending-down",
+    "trending-up",
+    "triangle-alert",
+    "user",
+    "wallet",
+    "x"
+  ]
+}

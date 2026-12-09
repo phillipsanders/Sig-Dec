@@ -1,0 +1,11 @@
+run_id,kind,version,brief,n,status,turn2_sent,tokens_in_uncached,tokens_cache_create,tokens_cache_read,tokens_out,cost_estimate_usd,seconds,turns,model,turn2_cost_estimate_usd,tokens_thinking,wall_seconds,figma_calls,file_calls,permission_denials,reasoning_summaries
+cal-V1-A-1,calibration,V1,A,1,complete,False,48,121524,2109306,23861,1.8714651999999996,206.934,30,claude-opus-5-5,0.0,6477,208.0,23,6,0,0
+cal-V1-A-2,calibration,V1,A,2,complete,False,50,110483,2278203,27397,1.8876445999999996,241.407,37,claude-opus-5-5,0.0,8618,245.0,28,8,0,0
+cal-V1-A-3,calibration,V1,A,3,complete,False,70,119782,3636021,24790,2.1815402000000006,223.73,46,claude-opus-5-5,0.0,7688,227.0,37,8,0,0
+cal-V1-A-4,calibration,V1,A,4,complete,False,52,104926,2289181,24620,1.7898522,242.097,34,claude-opus-5-5,0.0,6496,245.0,23,10,0,0
+cal-V1-A-5,calibration,V1,A,5,complete,False,70,122924,3704615,25759,2.2397749999999994,232.435,46,claude-opus-5-5,0.0,7370,236.0,39,6,0,0
+cal-V1-B-1,calibration,V1,B,1,complete,False,40,110064,1753631,25462,1.7406382000000002,235.085,28,claude-opus-5-5,0.0,5398,238.0,21,6,0,0
+cal-V1-B-2,calibration,V1,B,2,complete,False,48,105692,1776614,30414,1.8093308,287.061,31,claude-opus-5-5,0.0,8412,290.0,23,7,0,0
+cal-V1-B-3,calibration,V1,B,3,complete,False,44,107743,1957020,22435,1.7022239999999997,193.821,31,claude-opus-5-5,0.0,5797,197.0,24,6,0,0
+cal-V1-B-4,calibration,V1,B,4,complete,False,42,105856,1855374,28890,1.7958908,273.183,25,claude-opus-5-5,0.0,9493,276.0,18,6,0,0
+cal-V1-B-5,calibration,V1,B,5,complete,False,38,97112,1555661,21548,1.5191402,188.054,26,claude-opus-5-5,0.0,5921,190.0,19,6,0,0

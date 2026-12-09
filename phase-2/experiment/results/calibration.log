@@ -1,0 +1,25 @@
+2026-12-09 21:04:07 plugin store: 99 entries backed up and removed for the runs
+2026-12-09 21:04:09 plugin data: 0 plugin data entries left on the file removed (0 namespaces checked)
+2026-12-09 21:04:11 start cal-V1-A-1
+2026-12-09 21:08:24 cal-V1-A-1: complete, 6 screens, turn2=False
+2026-12-09 21:08:28 start cal-V1-A-2
+2026-12-09 21:13:20 cal-V1-A-2: complete, 6 screens, turn2=False
+2026-12-09 21:13:22 start cal-V1-A-3
+2026-12-09 21:17:22 cal-V1-A-3: complete, 6 screens, turn2=False
+2026-12-09 21:17:28 start cal-V1-A-4
+2026-12-09 21:21:47 cal-V1-A-4: complete, 6 screens, turn2=False
+2026-12-09 21:21:49 start cal-V1-A-5
+2026-12-09 21:26:15 cal-V1-A-5: complete, 6 screens, turn2=False
+2026-12-09 21:26:17 start cal-V1-B-1
+2026-12-09 21:31:45 cal-V1-B-1: complete, 5 screens, turn2=False
+2026-12-09 21:31:48 start cal-V1-B-2
+2026-12-09 21:36:47 cal-V1-B-2: complete, 5 screens, turn2=False
+2026-12-09 21:36:49 start cal-V1-B-3
+2026-12-09 21:40:38 cal-V1-B-3: complete, 5 screens, turn2=False
+2026-12-09 21:40:41 start cal-V1-B-4
+2026-12-09 21:44:45 cal-V1-B-4: complete, 5 screens, turn2=False
+2026-12-09 21:44:47 start cal-V1-B-5
+2026-12-09 21:48:33 cal-V1-B-5: complete, 5 screens, turn2=False
+2026-12-09 21:48:35 plugin store: 99 entries restored from client-storage-20261209-210408.json
+2026-12-09 21:48:37 calibration: finished. Totals in results/totals.json.
+exit 0

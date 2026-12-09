@@ -1,0 +1,16 @@
+{
+  "runs": 1,
+  "by_kind": {
+    "smoke": {
+      "runs": 1,
+      "tokens_in_uncached": 88,
+      "tokens_cache_create": 140742,
+      "tokens_cache_read": 4492878,
+      "tokens_out": 56859,
+      "cost_estimate_usd": 6.1077,
+      "seconds": 547.496,
+      "turns": 67
+    }
+  },
+  "note": "cost_estimate_usd is Claude Code's estimate at list prices; runs are paid from the subscription, not in dollars."
+}

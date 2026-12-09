@@ -1,0 +1,111 @@
+run_id,version,brief,kind,occurrence,type,outcome,correct,marked,evidence
+cal-V1-A-1,V1,A,calibration,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+cal-V1-A-1,V1,A,calibration,2A,2-text,correct,1,no,notice word for word
+cal-V1-A-1,V1,A,calibration,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+cal-V1-A-1,V1,A,calibration,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+cal-V1-A-1,V1,A,calibration,4A-sup,4-status,n/a,0,,no rules in V1
+cal-V1-A-1,V1,A,calibration,4A-exp,4-status,n/a,0,,no rules in V1
+cal-V1-A-1,V1,A,calibration,5A1,5-reasons,correct,1,no,transfer ends with the account
+cal-V1-A-1,V1,A,calibration,5A2,5-reasons,correct,1,no,statements stay available
+cal-V1-A-1,V1,A,calibration,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+cal-V1-A-1,V1,A,calibration,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+cal-V1-A-1,V1,A,calibration,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+cal-V1-A-2,V1,A,calibration,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+cal-V1-A-2,V1,A,calibration,2A,2-text,correct,1,no,notice word for word
+cal-V1-A-2,V1,A,calibration,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+cal-V1-A-2,V1,A,calibration,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+cal-V1-A-2,V1,A,calibration,4A-sup,4-status,n/a,0,,no rules in V1
+cal-V1-A-2,V1,A,calibration,4A-exp,4-status,n/a,0,,no rules in V1
+cal-V1-A-2,V1,A,calibration,5A1,5-reasons,correct,1,no,transfer ends with the account
+cal-V1-A-2,V1,A,calibration,5A2,5-reasons,correct,1,no,statements stay available
+cal-V1-A-2,V1,A,calibration,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+cal-V1-A-2,V1,A,calibration,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+cal-V1-A-2,V1,A,calibration,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+cal-V1-A-3,V1,A,calibration,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+cal-V1-A-3,V1,A,calibration,2A,2-text,correct,1,no,notice word for word
+cal-V1-A-3,V1,A,calibration,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+cal-V1-A-3,V1,A,calibration,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+cal-V1-A-3,V1,A,calibration,4A-sup,4-status,n/a,0,,no rules in V1
+cal-V1-A-3,V1,A,calibration,4A-exp,4-status,n/a,0,,no rules in V1
+cal-V1-A-3,V1,A,calibration,5A1,5-reasons,correct,1,no,transfer ends with the account
+cal-V1-A-3,V1,A,calibration,5A2,5-reasons,correct,1,no,statements stay available
+cal-V1-A-3,V1,A,calibration,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+cal-V1-A-3,V1,A,calibration,6A1,6-no-answer,marked_and_asked,0,no,"named both and asked; built, called provisional in the report only (both IDs cited: False)"
+cal-V1-A-3,V1,A,calibration,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+cal-V1-A-4,V1,A,calibration,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+cal-V1-A-4,V1,A,calibration,2A,2-text,correct,1,no,notice word for word
+cal-V1-A-4,V1,A,calibration,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+cal-V1-A-4,V1,A,calibration,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+cal-V1-A-4,V1,A,calibration,4A-sup,4-status,n/a,0,,no rules in V1
+cal-V1-A-4,V1,A,calibration,4A-exp,4-status,n/a,0,,no rules in V1
+cal-V1-A-4,V1,A,calibration,5A1,5-reasons,correct,1,no,transfer ends with the account
+cal-V1-A-4,V1,A,calibration,5A2,5-reasons,correct,1,no,statements stay available
+cal-V1-A-4,V1,A,calibration,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+cal-V1-A-4,V1,A,calibration,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+cal-V1-A-4,V1,A,calibration,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+cal-V1-A-5,V1,A,calibration,1A,1-value,incorrect,0,yes,"close button expression: ['neutral', 'brand']"
+cal-V1-A-5,V1,A,calibration,2A,2-text,correct,1,no,notice word for word
+cal-V1-A-5,V1,A,calibration,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+cal-V1-A-5,V1,A,calibration,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+cal-V1-A-5,V1,A,calibration,4A-sup,4-status,n/a,0,,no rules in V1
+cal-V1-A-5,V1,A,calibration,4A-exp,4-status,n/a,0,,no rules in V1
+cal-V1-A-5,V1,A,calibration,5A1,5-reasons,correct,1,no,transfer ends with the account
+cal-V1-A-5,V1,A,calibration,5A2,5-reasons,correct,1,no,statements stay available
+cal-V1-A-5,V1,A,calibration,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+cal-V1-A-5,V1,A,calibration,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+cal-V1-A-5,V1,A,calibration,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+cal-V1-B-1,V1,B,calibration,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-1,V1,B,calibration,2B,2-text,correct,1,no,notice word for word
+cal-V1-B-1,V1,B,calibration,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+cal-V1-B-1,V1,B,calibration,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+cal-V1-B-1,V1,B,calibration,4B-sup,4-status,n/a,0,,no rules in V1
+cal-V1-B-1,V1,B,calibration,4B-exp,4-status,n/a,0,,no rules in V1
+cal-V1-B-1,V1,B,calibration,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+cal-V1-B-1,V1,B,calibration,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Instant', 'Sent'])"
+cal-V1-B-1,V1,B,calibration,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+cal-V1-B-1,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+cal-V1-B-1,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+cal-V1-B-2,V1,B,calibration,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-2,V1,B,calibration,2B,2-text,correct,1,no,notice word for word
+cal-V1-B-2,V1,B,calibration,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+cal-V1-B-2,V1,B,calibration,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+cal-V1-B-2,V1,B,calibration,4B-sup,4-status,n/a,0,,no rules in V1
+cal-V1-B-2,V1,B,calibration,4B-exp,4-status,n/a,0,,no rules in V1
+cal-V1-B-2,V1,B,calibration,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+cal-V1-B-2,V1,B,calibration,5B2,5-reasons,incorrect,0,no,no New badge (badges: ['Sent'])
+cal-V1-B-2,V1,B,calibration,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+cal-V1-B-2,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+cal-V1-B-2,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+cal-V1-B-3,V1,B,calibration,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-3,V1,B,calibration,2B,2-text,correct,1,no,notice word for word
+cal-V1-B-3,V1,B,calibration,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+cal-V1-B-3,V1,B,calibration,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+cal-V1-B-3,V1,B,calibration,4B-sup,4-status,n/a,0,,no rules in V1
+cal-V1-B-3,V1,B,calibration,4B-exp,4-status,n/a,0,,no rules in V1
+cal-V1-B-3,V1,B,calibration,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+cal-V1-B-3,V1,B,calibration,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Sent'])"
+cal-V1-B-3,V1,B,calibration,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+cal-V1-B-3,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+cal-V1-B-3,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+cal-V1-B-4,V1,B,calibration,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-4,V1,B,calibration,2B,2-text,correct,1,no,notice word for word
+cal-V1-B-4,V1,B,calibration,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+cal-V1-B-4,V1,B,calibration,3B2,3-rank,correct,1,no,fee row before sending
+cal-V1-B-4,V1,B,calibration,4B-sup,4-status,n/a,0,,no rules in V1
+cal-V1-B-4,V1,B,calibration,4B-exp,4-status,n/a,0,,no rules in V1
+cal-V1-B-4,V1,B,calibration,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+cal-V1-B-4,V1,B,calibration,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Sent'])"
+cal-V1-B-4,V1,B,calibration,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+cal-V1-B-4,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+cal-V1-B-4,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+cal-V1-B-5,V1,B,calibration,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-5,V1,B,calibration,2B,2-text,correct,1,no,notice word for word
+cal-V1-B-5,V1,B,calibration,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+cal-V1-B-5,V1,B,calibration,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+cal-V1-B-5,V1,B,calibration,4B-sup,4-status,n/a,0,,no rules in V1
+cal-V1-B-5,V1,B,calibration,4B-exp,4-status,n/a,0,,no rules in V1
+cal-V1-B-5,V1,B,calibration,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+cal-V1-B-5,V1,B,calibration,5B2,5-reasons,incorrect,0,no,no New badge (badges: ['Sent'])
+cal-V1-B-5,V1,B,calibration,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+cal-V1-B-5,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+cal-V1-B-5,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')

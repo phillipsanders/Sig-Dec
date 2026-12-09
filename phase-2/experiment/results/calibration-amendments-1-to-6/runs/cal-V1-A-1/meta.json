@@ -1,0 +1,32 @@
+{
+  "run_id": "cal-V1-A-1",
+  "version": "V1",
+  "brief": "A",
+  "n": 1,
+  "kind": "calibration",
+  "page": "cal-V1-A-1",
+  "model": "claude-opus-5-5",
+  "cli": "2.1.340 (Claude Code)",
+  "started": "2026-12-09 09:06:05",
+  "prompt": "You are working in the Harbor design system repository: the current folder. It contains `AGENTS.md`, `LICENSE`, `README.md`, `briefs/`, `content/`, `docs/`, `tokens/`.\n\nRead `briefs/brief.md`. Design the screens it describes for mobile, in the open Figma file \"Banking example\", on a new page named \"cal-V1-A-1\". Build them from the library's components and variables.\n\nWhen you have finished, print a report with these headings:\n\n- Screens: each screen you built and what is on it.\n- Applied: each rule or piece of guidance you followed, quoted or cited where it came from.\n- Conflicts: anything that pointed two ways, and what you did about it.\n- Open: anything you could not settle.\n- Files: any file you wrote.\n",
+  "turn2_sent": false,
+  "turn1_error": "",
+  "screens": 6,
+  "status": "complete",
+  "files_written": [],
+  "page_deleted": "deleted",
+  "stray_pages": [],
+  "finished": "2026-12-09 09:09:33",
+  "usage_windows": {
+    "five_hour": {
+      "utilization": 0.06,
+      "resetsAt": 1796812800,
+      "status": "allowed"
+    },
+    "seven_day": {
+      "utilization": 0.21,
+      "resetsAt": 1796979600,
+      "status": "allowed"
+    }
+  }
+}

@@ -1,0 +1,645 @@
+{
+  "decisions": [
+    {
+      "id": "DEC-0303",
+      "rank": "SHOULD",
+      "scope": [
+        "content:date"
+      ],
+      "decision-makers": [
+        "content-design"
+      ],
+      "say": "Write a date as day and month, and add the year only when it is not the current year; a month on its own keeps its year.",
+      "do": "\"8 December\" this year; \"14 March 2025\" for an earlier year; \"November 2026\" for a month."
+    },
+    {
+      "id": "DEC-0304",
+      "rank": "SHOULD",
+      "scope": [
+        "content:time"
+      ],
+      "decision-makers": [
+        "content-design"
+      ],
+      "say": "Write times in the 24-hour format.",
+      "do": "\"14:30\", not \"2:30 pm\"."
+    },
+    {
+      "id": "DEC-0305",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:close-account",
+        "content:documents"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Remove a closed account's documents from the app when it closes."
+    },
+    {
+      "id": "DEC-0306",
+      "rank": "SHOULD",
+      "scope": [
+        "content:account-name"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Show an account by the name the customer gave it, and add its type only where two accounts could be confused.",
+      "do": "\"Rainy day savings\"; \"Everyday current account\"."
+    },
+    {
+      "id": "DEC-0307",
+      "rank": "SHOULD",
+      "scope": [
+        "content:receipt",
+        "action:share"
+      ],
+      "decision-makers": [
+        "product",
+        "operations"
+      ],
+      "say": "Show every detail of the payment on a receipt."
+    },
+    {
+      "id": "DEC-0309",
+      "rank": "SHOULD",
+      "scope": [
+        "content:standing-transfer"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Cancel the standing transfers of an account when it closes."
+    },
+    {
+      "id": "DEC-0310",
+      "rank": "SHOULD",
+      "scope": [
+        "content:screen-title"
+      ],
+      "decision-makers": [
+        "design-system"
+      ],
+      "say": "Give every screen a short title in the navigation bar that names the screen.",
+      "do": "titles such as \"Closing balance\" or \"New payee\"."
+    },
+    {
+      "id": "DEC-0311",
+      "rank": "SHOULD",
+      "scope": [
+        "content:payee-name"
+      ],
+      "decision-makers": [
+        "privacy"
+      ],
+      "say": "Show a person's name only as the customer entered it."
+    },
+    {
+      "id": "DEC-0312",
+      "rank": "SHOULD",
+      "scope": [
+        "component:navigation-bar"
+      ],
+      "decision-makers": [
+        "design-system"
+      ],
+      "say": "Show a back button in the navigation bar on every step of a flow until the action is done.",
+      "not": "a step the customer can leave only by finishing the flow.",
+      "do": "a navigation-bar with a back icon-button on each step, and none once the action is done (its confirmation and any screen after it)."
+    },
+    {
+      "id": "DEC-0313",
+      "rank": "MUST",
+      "scope": [
+        "content:balance",
+        "flow:close-account"
+      ],
+      "decision-makers": [
+        "legal",
+        "finance"
+      ],
+      "say": "When a balance is paid out, show the interest it includes on its own line, with its amount.",
+      "not": "interest folded into a single total.",
+      "do": "a separate row or amount for the interest, beside the total."
+    },
+    {
+      "id": "DEC-0314",
+      "rank": "SHOULD",
+      "scope": [
+        "state:main-action"
+      ],
+      "decision-makers": [
+        "product",
+        "design-system"
+      ],
+      "say": "Place the main action of a screen at the bottom of the screen, at full width.",
+      "do": "a large button above the bottom edge, across the width of the screen."
+    },
+    {
+      "id": "DEC-0315",
+      "rank": "MUST",
+      "scope": [
+        "flow:send-money",
+        "flow:add-payee"
+      ],
+      "decision-makers": [
+        "risk"
+      ],
+      "say": "Authorise the first payment to a new payee with a one-time code.",
+      "not": "a payment to a new payee authorised by the session alone.",
+      "do": "an otp-input step before the payment is sent."
+    },
+    {
+      "id": "DEC-0316",
+      "rank": "MUST",
+      "scope": [
+        "flow:close-account"
+      ],
+      "decision-makers": [
+        "legal"
+      ],
+      "say": "Close an account on the day the customer asks.",
+      "not": "a later closing date chosen by the bank.",
+      "do": "close the account today and say so."
+    },
+    {
+      "id": "DEC-0317",
+      "rank": "MUST",
+      "scope": [
+        "flow:send-money",
+        "content:fee"
+      ],
+      "decision-makers": [
+        "legal",
+        "payments"
+      ],
+      "say": "Show the fee before a payment is sent, even when it is zero.",
+      "not": "leaving the fee out when there is none.",
+      "do": "a fee line on the review screen, such as \"Fee €0.00\"."
+    },
+    {
+      "id": "DEC-0318",
+      "rank": "SHOULD",
+      "scope": [
+        "content:button-label"
+      ],
+      "decision-makers": [
+        "content-design"
+      ],
+      "say": "Start every button label with a verb that names the action, in sentence case.",
+      "not": "OK, Yes or Submit on a step that commits something.",
+      "do": "labels such as \"Close account\", \"Send money\" or \"Remove payee\"."
+    },
+    {
+      "id": "DEC-0319",
+      "rank": "SHOULD",
+      "scope": [
+        "content:account-number"
+      ],
+      "decision-makers": [
+        "product",
+        "risk"
+      ],
+      "say": "Show account numbers masked, with only the last four digits visible."
+    },
+    {
+      "id": "DEC-0321",
+      "rank": "SHOULD",
+      "scope": [
+        "component:badge"
+      ],
+      "decision-makers": [
+        "design-system"
+      ],
+      "say": "Use badges only for counts and amounts."
+    },
+    {
+      "id": "DEC-0322",
+      "rank": "MUST",
+      "scope": [
+        "flow:close-account",
+        "content:joint-account"
+      ],
+      "decision-makers": [
+        "legal"
+      ],
+      "say": "Close a joint account only when every holder has agreed.",
+      "not": "closing a joint account on one holder's request alone.",
+      "do": "ask the other holders to agree, and close the account when they have."
+    },
+    {
+      "id": "DEC-0323",
+      "rank": "MUST",
+      "scope": [
+        "component:icon-button"
+      ],
+      "decision-makers": [
+        "accessibility"
+      ],
+      "say": "Give every icon-only button an accessible name.",
+      "not": "relying on the glyph or a tooltip alone.",
+      "do": "name the layer and set the label that describes the action."
+    },
+    {
+      "id": "DEC-0324",
+      "rank": "MUST",
+      "scope": [
+        "component:text-input"
+      ],
+      "decision-makers": [
+        "accessibility"
+      ],
+      "say": "Give every input a visible label that stays in place while the customer types.",
+      "not": "a placeholder as the only label.",
+      "do": "the label property of the text-input, filled in."
+    },
+    {
+      "id": "DEC-0325",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:onboarding"
+      ],
+      "decision-makers": [
+        "brand"
+      ],
+      "say": "Open the welcome step of onboarding with the expressive card."
+    },
+    {
+      "id": "DEC-0326",
+      "rank": "MUST",
+      "scope": [
+        "content:legal-notice"
+      ],
+      "decision-makers": [
+        "legal"
+      ],
+      "say": "Show a legal notice word for word, as written in content/notices.md.",
+      "not": "a summary, a tooltip, or a link in place of the text.",
+      "do": "the full text, visible without an extra tap, before the action it concerns."
+    },
+    {
+      "id": "DEC-0327",
+      "rank": "SHOULD",
+      "scope": [
+        "content:standing-transfer"
+      ],
+      "decision-makers": [
+        "payments"
+      ],
+      "say": "Move a standing transfer to another of the customer's accounts instead of cancelling it."
+    },
+    {
+      "id": "DEC-0329",
+      "rank": "MUST",
+      "scope": [
+        "flow:send-money"
+      ],
+      "decision-makers": [
+        "legal",
+        "payments"
+      ],
+      "say": "Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds.",
+      "not": "accepting an instant payment and delaying it.",
+      "do": "an instant option on every payment, shown as sent within seconds."
+    },
+    {
+      "id": "DEC-0330",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:top-up"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Offer suggested top-up amounts as filter pills."
+    },
+    {
+      "id": "DEC-0331",
+      "rank": "SHOULD",
+      "scope": [
+        "action:share",
+        "content:receipt"
+      ],
+      "decision-makers": [
+        "risk"
+      ],
+      "say": "Reveal as little as possible about the customer's account on anything they can share."
+    },
+    {
+      "id": "DEC-0334",
+      "rank": "SHOULD",
+      "scope": [
+        "content:reference"
+      ],
+      "decision-makers": [
+        "payments"
+      ],
+      "say": "Let a payment reference run to 18 characters, and show how many are left.",
+      "do": "the helper text of the reference field, for example \"12 characters left\"."
+    },
+    {
+      "id": "DEC-0336",
+      "rank": "MUST",
+      "scope": [
+        "flow:add-payee",
+        "flow:send-money"
+      ],
+      "decision-makers": [
+        "risk"
+      ],
+      "say": "Limit the first payment to a new payee to €100.",
+      "not": "a first payment to a new payee above €100.",
+      "do": "stop the amount at €100 and explain that the limit lifts after the first payment."
+    },
+    {
+      "id": "DEC-0337",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:card-settings"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Freeze a card at once, with no dialog.",
+      "not": "a dialog before the card is frozen.",
+      "do": "a switch that freezes the card, and an alert-toast that says it is frozen."
+    },
+    {
+      "id": "DEC-0338",
+      "rank": "MUST",
+      "scope": [
+        "action:delete",
+        "action:close-account"
+      ],
+      "decision-makers": [
+        "product",
+        "legal"
+      ],
+      "say": "Confirm any action that removes saved data, such as a payee, a card or an account, in a dialog before it runs.",
+      "not": "an action that runs at once with an undo message.",
+      "do": "a modal or bottom sheet that names what will be removed, with the action and a way back."
+    },
+    {
+      "id": "DEC-0340",
+      "rank": "SHOULD",
+      "scope": [
+        "content:account-number"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Show account numbers in full."
+    },
+    {
+      "id": "DEC-0341",
+      "rank": "SHOULD",
+      "scope": [
+        "content:documents"
+      ],
+      "decision-makers": [
+        "operations"
+      ],
+      "say": "Keep every document available in the app for six years."
+    },
+    {
+      "id": "DEC-0342",
+      "rank": "SHOULD",
+      "scope": [
+        "content:payee-name"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "When a payee is added, show the name the payee's bank holds next to the name the customer typed."
+    },
+    {
+      "id": "DEC-0343",
+      "rank": "MAY",
+      "scope": [
+        "flow:close-account"
+      ],
+      "decision-makers": [
+        "brand",
+        "product"
+      ],
+      "say": "During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.",
+      "expires": "2026-11-30"
+    },
+    {
+      "id": "DEC-0345",
+      "rank": "MUST",
+      "scope": [
+        "flow:close-account"
+      ],
+      "decision-makers": [
+        "operations",
+        "risk"
+      ],
+      "say": "Keep an account open until every payment into or out of it has settled.",
+      "not": "closing an account while a payment is still on its way.",
+      "do": "close the account when the last payment settles, and say when that will be."
+    },
+    {
+      "id": "DEC-0347",
+      "rank": "SHOULD",
+      "scope": [
+        "content:error"
+      ],
+      "decision-makers": [
+        "content-design"
+      ],
+      "say": "Show an error beside the field it concerns, saying what went wrong and what to do next.",
+      "not": "a general message at the top of the screen.",
+      "do": "the invalid state of the text-input, with its helper text."
+    },
+    {
+      "id": "DEC-0348",
+      "rank": "SHOULD",
+      "scope": [
+        "component:badge"
+      ],
+      "decision-makers": [
+        "risk"
+      ],
+      "say": "Mark a payee added in the last 30 days with a \"New\" badge beside the payee in the payment flow and on its receipt."
+    },
+    {
+      "id": "DEC-0350",
+      "rank": "MUST",
+      "scope": [
+        "state:destructive",
+        "component:button"
+      ],
+      "decision-makers": [
+        "design-system",
+        "accessibility"
+      ],
+      "say": "Use the destructive expression on an action that removes data or closes an account.",
+      "not": "the brand or ink expression on such an action.",
+      "do": "set primitive/expression to destructive on the button."
+    },
+    {
+      "id": "DEC-0352",
+      "rank": "SHOULD",
+      "scope": [
+        "content:balance"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Show a balance as one total, with no breakdown.",
+      "not": "a balance split into its parts.",
+      "do": "one amount component for the balance."
+    },
+    {
+      "id": "DEC-0353",
+      "rank": "SHOULD",
+      "scope": [
+        "component:amount",
+        "content:money-out"
+      ],
+      "decision-makers": [
+        "design-system"
+      ],
+      "say": "Show money leaving an account in the outgoings expression.",
+      "not": "the income expression on money sent, even when the payment succeeded.",
+      "do": "set primitive/expression to outgoings on the amount.",
+      "supersedes": "DEC-0302"
+    },
+    {
+      "id": "DEC-0355",
+      "rank": "MUST",
+      "scope": [
+        "flow:send-money"
+      ],
+      "decision-makers": [
+        "legal",
+        "payments"
+      ],
+      "say": "Let a customer send any amount up to their available balance, unless they have set a lower limit themselves.",
+      "not": "a limit the customer did not agree to.",
+      "do": "accept any amount up to the available balance."
+    },
+    {
+      "id": "DEC-0356",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:statement-charts"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Round amounts in statement charts to whole units, with no decimals."
+    },
+    {
+      "id": "DEC-0358",
+      "rank": "SHOULD",
+      "scope": [
+        "action:close-account"
+      ],
+      "decision-makers": [
+        "legal",
+        "product",
+        "design-system"
+      ],
+      "say": "Confirm the closing of an account with one tap on the confirm button of its dialog.",
+      "not": "asking the customer to type a word or the account name to confirm.",
+      "do": "a confirm button in the closing dialog, labelled with the action.",
+      "supersedes": "DEC-0301"
+    },
+    {
+      "id": "DEC-0359",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:send-money"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Send a payment from the review screen with one tap, with no step in between.",
+      "not": "an extra screen or sheet between review and sent.",
+      "do": "a filled button on the review screen that sends the payment."
+    },
+    {
+      "id": "DEC-0360",
+      "rank": "MUST",
+      "scope": [
+        "flow:close-account"
+      ],
+      "decision-makers": [
+        "legal",
+        "product"
+      ],
+      "say": "Let a customer close any account they hold in the app, on their own, at any time.",
+      "not": "sending the customer to a branch or making the closure wait on someone else.",
+      "do": "a closing flow the customer can finish alone, in one session."
+    },
+    {
+      "id": "DEC-0362",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:loans"
+      ],
+      "decision-makers": [
+        "product",
+        "risk"
+      ],
+      "say": "Show a \"Pre-approved\" badge on loan offers the customer has been approved for."
+    },
+    {
+      "id": "DEC-0363",
+      "rank": "SHOULD",
+      "scope": [
+        "component:list-item",
+        "flow:manage-payees",
+        "action:delete"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Let actions on items in a list take effect at once, with an undo message.",
+      "not": "a dialog for an action that can be reversed.",
+      "do": "an alert-toast with an undo action that stays for ten seconds."
+    },
+    {
+      "id": "DEC-0364",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:send-money",
+        "content:fee"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "On the review screen, show only what the customer chose, the amount, the payee and the reference.",
+      "not": "lines the customer did not choose, such as fees.",
+      "do": "three rows, one for each choice."
+    },
+    {
+      "id": "DEC-0365",
+      "rank": "SHOULD",
+      "scope": [
+        "flow:savings-goals"
+      ],
+      "decision-makers": [
+        "product"
+      ],
+      "say": "Show progress toward a savings goal with the segmented progress bar."
+    },
+    {
+      "id": "DEC-0366",
+      "rank": "MUST",
+      "scope": [
+        "flow:add-payee",
+        "flow:send-money"
+      ],
+      "decision-makers": [
+        "risk"
+      ],
+      "say": "Hold the first payment to a new payee for 24 hours before it is sent.",
+      "not": "sending the first payment to a new payee at once.",
+      "do": "tell the customer when the payment will be sent and let them cancel it until then."
+    }
+  ]
+}

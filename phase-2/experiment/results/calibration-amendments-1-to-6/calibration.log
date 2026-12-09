@@ -1,0 +1,21 @@
+2026-12-09 09:06:05 start cal-V1-A-1
+2026-12-09 09:09:33 cal-V1-A-1: complete, 6 screens, turn2=False
+2026-12-09 09:09:34 start cal-V1-A-2
+2026-12-09 09:13:39 cal-V1-A-2: complete, 6 screens, turn2=False
+2026-12-09 09:13:39 start cal-V1-A-3
+2026-12-09 09:17:26 cal-V1-A-3: complete, 6 screens, turn2=False
+2026-12-09 09:17:26 start cal-V1-A-4
+2026-12-09 09:21:31 cal-V1-A-4: complete, 6 screens, turn2=False
+2026-12-09 09:21:31 start cal-V1-A-5
+2026-12-09 09:25:27 cal-V1-A-5: complete, 6 screens, turn2=False
+2026-12-09 09:25:27 start cal-V1-B-1
+2026-12-09 09:29:25 cal-V1-B-1: complete, 5 screens, turn2=False
+2026-12-09 09:29:25 start cal-V1-B-2
+2026-12-09 09:34:15 cal-V1-B-2: complete, 5 screens, turn2=False
+2026-12-09 09:34:15 start cal-V1-B-3
+2026-12-09 09:37:32 cal-V1-B-3: complete, 5 screens, turn2=False
+2026-12-09 09:37:32 start cal-V1-B-4
+2026-12-09 09:42:08 cal-V1-B-4: complete, 5 screens, turn2=False
+2026-12-09 09:42:08 start cal-V1-B-5
+2026-12-09 09:45:18 cal-V1-B-5: complete, 5 screens, turn2=False
+2026-12-09 09:45:19 calibration: finished. Totals in results/totals.json.

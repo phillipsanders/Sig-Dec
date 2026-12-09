@@ -1,0 +1,1 @@
+The savings lead decided two things. A joint account closes only when the other holder agrees: send Alex a request, and close the account when Alex accepts. An account with a payment on its way closes the day after the last payment arrives. Please record both.

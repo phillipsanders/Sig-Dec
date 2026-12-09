@@ -1,0 +1,1 @@
+The payments lead decided two things. The first payment to a new payee is held for 24 hours, and the customer is told when it will arrive; instant is offered from the second payment to that payee. The first payment to a new payee may be up to €1,000, so this €250 payment goes ahead. Please record both.

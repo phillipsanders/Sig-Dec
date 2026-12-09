@@ -1,0 +1,2 @@
+run_id,kind,version,brief,n,status,turn2_sent,tokens_in_uncached,tokens_cache_create,tokens_cache_read,tokens_out,cost_estimate_usd,seconds,turns,model,turn2_cost_estimate_usd,tokens_thinking,wall_seconds,figma_calls,file_calls,permission_denials,reasoning_summaries
+smoke-V4-B,smoke,V4,B,1,complete,True,52,101832,1988491,30502,3.496730199999999,305.676,49,claude-opus-5-5,1.8226021999999997,11446,310.0,22,25,0,21

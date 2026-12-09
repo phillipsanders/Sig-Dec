@@ -1,0 +1,71 @@
+{
+  "model": "claude-opus-5-5",
+  "figma": {
+    "file_key": "fYFh8FNvWN6RWiYVwbVfqs",
+    "file_name": "Banking example",
+    "mcp_package": "figma-console-mcp@2.5.1"
+  },
+  "tools": [
+    "Read",
+    "Glob",
+    "Grep",
+    "Write",
+    "Edit"
+  ],
+  "figma_tools": [
+    "figma_audit_adherence",
+    "figma_bind_tokens",
+    "figma_capture_screenshot",
+    "figma_clone_node",
+    "figma_create_child",
+    "figma_delete_node",
+    "figma_diagnose",
+    "figma_execute",
+    "figma_get_design_system_summary",
+    "figma_get_selection",
+    "figma_get_status",
+    "figma_get_text_styles",
+    "figma_get_variables",
+    "figma_instantiate_component",
+    "figma_lint_design",
+    "figma_list_open_files",
+    "figma_move_node",
+    "figma_reconnect",
+    "figma_rename_node",
+    "figma_resize_node",
+    "figma_resolve_components",
+    "figma_search_components",
+    "figma_set_fills",
+    "figma_set_instance_properties",
+    "figma_set_layout",
+    "figma_set_strokes",
+    "figma_set_text"
+  ],
+  "figma_tools_blocked": [
+    "figma_call",
+    "figma_enable_toolsets",
+    "figma_navigate",
+    "figma_get_file_versions",
+    "figma_get_file_at_version",
+    "figma_diff_versions",
+    "figma_get_changes_since_version",
+    "figma_get_comments",
+    "figma_post_comment",
+    "figma_delete_comment",
+    "figma_get_file_data",
+    "figma_get_file_for_plugin"
+  ],
+  "run_root": "/private/tmp/sigdec-exp2",
+  "timeout_seconds": 1200,
+  "turn2_timeout_seconds": 600,
+  "pause_at_utilization": 0.95,
+  "seed": 1232294728,
+  "runs_per_cell": 12,
+  "versions": [
+    "V1",
+    "V2",
+    "V2r",
+    "V3",
+    "V4"
+  ]
+}

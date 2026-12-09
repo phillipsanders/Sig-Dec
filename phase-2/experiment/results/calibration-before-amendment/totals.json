@@ -1,0 +1,16 @@
+{
+  "runs": 10,
+  "by_kind": {
+    "calibration": {
+      "runs": 10,
+      "tokens_in_uncached": 450,
+      "tokens_cache_create": 1017311,
+      "tokens_cache_read": 19052355,
+      "tokens_out": 255779,
+      "cost_estimate_usd": 17.0664,
+      "seconds": 2347.058,
+      "turns": 301
+    }
+  },
+  "note": "cost_estimate_usd is Claude Code's estimate at list prices; runs are paid from the subscription, not in dollars."
+}

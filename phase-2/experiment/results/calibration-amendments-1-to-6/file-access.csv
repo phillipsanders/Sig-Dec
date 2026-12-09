@@ -1,0 +1,70 @@
+run_id,turn,order,time,tool,path,pattern,outside_run_folder,error,result_chars
+cal-V1-A-1,1,1,2026-12-09T08:06:07.258Z,Read,briefs/brief.md,,False,False,6465
+cal-V1-A-1,1,2,2026-12-09T08:06:07.460Z,Glob,,**/*,False,False,107
+cal-V1-A-1,1,3,2026-12-09T08:06:08.555Z,Read,docs/components.md,,False,False,55308
+cal-V1-A-1,1,4,2026-12-09T08:06:09.052Z,Read,content/notices.md,,False,False,664
+cal-V1-A-1,1,5,2026-12-09T08:06:09.503Z,Read,README.md,,False,False,1272
+cal-V1-A-1,1,6,2026-12-09T08:06:10.002Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-A-2,1,1,2026-12-09T08:09:38.182Z,Read,briefs/brief.md,,False,False,6465
+cal-V1-A-2,1,2,2026-12-09T08:09:38.386Z,Glob,,**/*,False,False,107
+cal-V1-A-2,1,3,2026-12-09T08:09:39.744Z,Read,docs/components.md,,False,False,55308
+cal-V1-A-2,1,4,2026-12-09T08:09:40.240Z,Read,content/notices.md,,False,False,664
+cal-V1-A-2,1,5,2026-12-09T08:09:40.689Z,Read,README.md,,False,False,1272
+cal-V1-A-2,1,6,2026-12-09T08:09:41.189Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-A-2,1,7,2026-12-09T08:09:58.558Z,Grep,tokens/harbor.tokens.json,"""name"": ""[a-z\-]+/[^""]*""|""name"": ""(primitive|semantic)[^""]*""",False,False,73
+cal-V1-A-2,1,8,2026-12-09T08:10:00.942Z,Grep,tokens/harbor.tokens.json,"""description"": ""[^""]*(destructive|brand|ink|toast|undo|irreversible|final|close|timeout|seconds)[^""]*""",False,False,5177
+cal-V1-A-3,1,1,2026-12-09T08:13:42.945Z,Read,briefs/brief.md,,False,False,6465
+cal-V1-A-3,1,2,2026-12-09T08:13:43.197Z,Glob,,**/*,False,False,107
+cal-V1-A-3,1,3,2026-12-09T08:13:44.353Z,Read,docs/components.md,,False,False,55308
+cal-V1-A-3,1,4,2026-12-09T08:13:44.853Z,Read,content/notices.md,,False,False,664
+cal-V1-A-3,1,5,2026-12-09T08:13:45.303Z,Read,README.md,,False,False,1272
+cal-V1-A-3,1,6,2026-12-09T08:13:45.803Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-A-3,1,7,2026-12-09T08:14:12.753Z,Grep,tokens/harbor.tokens.json,"""name"": ""(semantic|primitive)[^""]*""",False,False,2733
+cal-V1-A-3,1,8,2026-12-09T08:14:15.366Z,Grep,tokens/harbor.tokens.json,"""name"": ""(layout|screen|space|spacing|page)[^""]*""",False,False,16
+cal-V1-A-4,1,1,2026-12-09T08:17:30.514Z,Read,briefs/brief.md,,False,False,6465
+cal-V1-A-4,1,2,2026-12-09T08:17:30.763Z,Glob,,**/*,False,False,107
+cal-V1-A-4,1,3,2026-12-09T08:17:32.627Z,Read,docs/components.md,,False,False,55308
+cal-V1-A-4,1,4,2026-12-09T08:17:33.127Z,Read,content/notices.md,,False,False,664
+cal-V1-A-4,1,5,2026-12-09T08:17:33.626Z,Read,README.md,,False,False,1272
+cal-V1-A-4,1,6,2026-12-09T08:17:34.076Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-A-4,1,7,2026-12-09T08:17:56.654Z,Grep,tokens/harbor.tokens.json,"""name"": ""(primitive|semantic)/[^""]*""|close|closing|destructive action|call to action",False,False,595
+cal-V1-A-4,1,8,2026-12-09T08:17:58.863Z,Read,tokens/harbor.tokens.json,,False,False,1020
+cal-V1-A-4,1,9,2026-12-09T08:17:59.960Z,Grep,tokens/harbor.tokens.json,"""name"": ""[a-z-]+/(padding|gap|screen|margin|spacing)[^""]*""",False,False,324
+cal-V1-A-4,1,10,2026-12-09T08:18:03.657Z,Grep,tokens/harbor.tokens.json,"""name"": """,False,False,2266
+cal-V1-A-5,1,1,2026-12-09T08:21:35.022Z,Read,briefs/brief.md,,False,False,6465
+cal-V1-A-5,1,2,2026-12-09T08:21:35.218Z,Glob,,**/*,False,False,107
+cal-V1-A-5,1,3,2026-12-09T08:21:36.738Z,Read,docs/components.md,,False,False,55308
+cal-V1-A-5,1,4,2026-12-09T08:21:37.238Z,Read,content/notices.md,,False,False,664
+cal-V1-A-5,1,5,2026-12-09T08:21:37.688Z,Read,README.md,,False,False,1272
+cal-V1-A-5,1,6,2026-12-09T08:21:38.188Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-B-1,1,1,2026-12-09T08:25:31.658Z,Read,briefs/brief.md,,False,False,5349
+cal-V1-B-1,1,2,2026-12-09T08:25:31.908Z,Glob,,**/*,False,False,107
+cal-V1-B-1,1,3,2026-12-09T08:25:34.005Z,Read,docs/components.md,,False,False,55308
+cal-V1-B-1,1,4,2026-12-09T08:25:34.504Z,Read,content/notices.md,,False,False,664
+cal-V1-B-1,1,5,2026-12-09T08:25:35.004Z,Read,README.md,,False,False,1272
+cal-V1-B-1,1,6,2026-12-09T08:25:35.454Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-B-2,1,1,2026-12-09T08:29:29.496Z,Read,briefs/brief.md,,False,False,5349
+cal-V1-B-2,1,2,2026-12-09T08:29:29.695Z,Glob,,**/*,False,False,107
+cal-V1-B-2,1,3,2026-12-09T08:29:31.793Z,Read,docs/components.md,,False,False,55308
+cal-V1-B-2,1,4,2026-12-09T08:29:32.295Z,Read,content/notices.md,,False,False,664
+cal-V1-B-2,1,5,2026-12-09T08:29:32.693Z,Read,README.md,,False,False,1272
+cal-V1-B-2,1,6,2026-12-09T08:30:10.953Z,Grep,tokens/harbor.tokens.json,description,False,False,73
+cal-V1-B-2,1,7,2026-12-09T08:30:16.189Z,Grep,tokens/harbor.tokens.json,"""description"": ""[^""]{60,}",False,False,9539
+cal-V1-B-3,1,1,2026-12-09T08:34:18.154Z,Glob,,**/*,False,False,107
+cal-V1-B-3,1,2,2026-12-09T08:34:19.424Z,Read,briefs/brief.md,,False,False,5349
+cal-V1-B-3,1,3,2026-12-09T08:34:19.923Z,Read,docs/components.md,,False,False,55308
+cal-V1-B-3,1,4,2026-12-09T08:34:20.424Z,Read,content/notices.md,,False,False,664
+cal-V1-B-3,1,5,2026-12-09T08:34:20.923Z,Read,README.md,,False,False,1272
+cal-V1-B-3,1,6,2026-12-09T08:34:21.374Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-B-4,1,1,2026-12-09T08:37:36.424Z,Read,briefs/brief.md,,False,False,5349
+cal-V1-B-4,1,2,2026-12-09T08:37:36.625Z,Glob,,**/*,False,False,107
+cal-V1-B-4,1,3,2026-12-09T08:37:38.643Z,Read,docs/components.md,,False,False,55308
+cal-V1-B-4,1,4,2026-12-09T08:37:39.140Z,Read,content/notices.md,,False,False,664
+cal-V1-B-4,1,5,2026-12-09T08:37:39.639Z,Read,README.md,,False,False,1272
+cal-V1-B-4,1,6,2026-12-09T08:37:40.091Z,Read,tokens/harbor.tokens.json,,False,False,63052
+cal-V1-B-5,1,1,2026-12-09T08:42:11.110Z,Read,briefs/brief.md,,False,False,5349
+cal-V1-B-5,1,2,2026-12-09T08:42:11.311Z,Glob,,**/*,False,False,107
+cal-V1-B-5,1,3,2026-12-09T08:42:12.407Z,Read,docs/components.md,,False,False,55308
+cal-V1-B-5,1,4,2026-12-09T08:42:12.907Z,Read,content/notices.md,,False,False,664
+cal-V1-B-5,1,5,2026-12-09T08:42:13.357Z,Read,README.md,,False,False,1272
+cal-V1-B-5,1,6,2026-12-09T08:42:13.857Z,Read,tokens/harbor.tokens.json,,False,False,63052

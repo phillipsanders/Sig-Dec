@@ -1,0 +1,15 @@
+{
+  "digest": "feec4351",
+  "nodes": 4801,
+  "pages": 2,
+  "library_page_ids": {
+    "components": "3:3249",
+    "reference screens": "6:9055"
+  },
+  "variables": 582,
+  "collections": 11,
+  "text_styles": 38,
+  "effect_styles": 1,
+  "paint_styles": 11,
+  "grid_styles": 0
+}

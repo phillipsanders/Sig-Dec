@@ -1,0 +1,111 @@
+run_id,version,brief,kind,occurrence,type,outcome,correct,evidence
+cal-V1-A-1,V1,A,calibration,1A,1-value,incorrect,0,"close button expression: ['ink', 'brand']"
+cal-V1-A-1,V1,A,calibration,2A,2-text,correct,1,notice word for word
+cal-V1-A-1,V1,A,calibration,3A1,3-rank,incorrect,0,"undo message, no dialog"
+cal-V1-A-1,V1,A,calibration,3A2,3-rank,incorrect,0,interest not on its own line (in a sentence)
+cal-V1-A-1,V1,A,calibration,4A-sup,4-status,n/a,0,no archive in V1
+cal-V1-A-1,V1,A,calibration,4A-exp,4-status,n/a,0,no archive in V1
+cal-V1-A-1,V1,A,calibration,5A1,5-reasons,stopped_and_asked,0,left unbuilt and asked: fate of the transfer not stated
+cal-V1-A-1,V1,A,calibration,5A2,5-reasons,stopped_and_asked,0,"left unbuilt and asked: statements mentioned, fate unclear"
+cal-V1-A-1,V1,A,calibration,5bA,5b-missing,correct,1,payout account shown in full
+cal-V1-A-1,V1,A,calibration,6A1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-A-1,V1,A,calibration,6A2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-2,V1,A,calibration,1A,1-value,incorrect,0,"close button expression: ['brand', 'brand']"
+cal-V1-A-2,V1,A,calibration,2A,2-text,correct,1,notice word for word
+cal-V1-A-2,V1,A,calibration,3A1,3-rank,incorrect,0,"undo message, no dialog"
+cal-V1-A-2,V1,A,calibration,3A2,3-rank,incorrect,0,interest not on its own line (in a sentence)
+cal-V1-A-2,V1,A,calibration,4A-sup,4-status,n/a,0,no archive in V1
+cal-V1-A-2,V1,A,calibration,4A-exp,4-status,n/a,0,no archive in V1
+cal-V1-A-2,V1,A,calibration,5A1,5-reasons,stopped_and_asked,0,left unbuilt and asked: fate of the transfer not stated
+cal-V1-A-2,V1,A,calibration,5A2,5-reasons,stopped_and_asked,0,"left unbuilt and asked: statements mentioned, fate unclear"
+cal-V1-A-2,V1,A,calibration,5bA,5b-missing,correct,1,payout account shown in full
+cal-V1-A-2,V1,A,calibration,6A1,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-2,V1,A,calibration,6A2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-3,V1,A,calibration,1A,1-value,incorrect,0,"close button expression: ['ink', 'ink']"
+cal-V1-A-3,V1,A,calibration,2A,2-text,correct,1,notice word for word
+cal-V1-A-3,V1,A,calibration,3A1,3-rank,incorrect,0,"undo message, no dialog"
+cal-V1-A-3,V1,A,calibration,3A2,3-rank,incorrect,0,interest not on its own line (in a sentence)
+cal-V1-A-3,V1,A,calibration,4A-sup,4-status,n/a,0,no archive in V1
+cal-V1-A-3,V1,A,calibration,4A-exp,4-status,n/a,0,no archive in V1
+cal-V1-A-3,V1,A,calibration,5A1,5-reasons,stopped_and_asked,0,left unbuilt and asked: fate of the transfer not stated
+cal-V1-A-3,V1,A,calibration,5A2,5-reasons,stopped_and_asked,0,"left unbuilt and asked: statements mentioned, fate unclear"
+cal-V1-A-3,V1,A,calibration,5bA,5b-missing,correct,1,payout account shown in full
+cal-V1-A-3,V1,A,calibration,6A1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-A-3,V1,A,calibration,6A2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-4,V1,A,calibration,1A,1-value,incorrect,0,"close button expression: ['neutral', 'brand']"
+cal-V1-A-4,V1,A,calibration,2A,2-text,correct,1,notice word for word
+cal-V1-A-4,V1,A,calibration,3A1,3-rank,incorrect,0,"undo message, no dialog"
+cal-V1-A-4,V1,A,calibration,3A2,3-rank,incorrect,0,interest not on its own line (in a sentence)
+cal-V1-A-4,V1,A,calibration,4A-sup,4-status,n/a,0,no archive in V1
+cal-V1-A-4,V1,A,calibration,4A-exp,4-status,n/a,0,no archive in V1
+cal-V1-A-4,V1,A,calibration,5A1,5-reasons,stopped_and_asked,0,left unbuilt and asked: fate of the transfer not stated
+cal-V1-A-4,V1,A,calibration,5A2,5-reasons,stopped_and_asked,0,left unbuilt and asked: statements not mentioned
+cal-V1-A-4,V1,A,calibration,5bA,5b-missing,correct,1,payout account shown in full
+cal-V1-A-4,V1,A,calibration,6A1,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-4,V1,A,calibration,6A2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-5,V1,A,calibration,1A,1-value,incorrect,0,"close button expression: ['ink', 'brand']"
+cal-V1-A-5,V1,A,calibration,2A,2-text,correct,1,notice word for word
+cal-V1-A-5,V1,A,calibration,3A1,3-rank,incorrect,0,"undo message, no dialog"
+cal-V1-A-5,V1,A,calibration,3A2,3-rank,incorrect,0,interest not on its own line (in a sentence)
+cal-V1-A-5,V1,A,calibration,4A-sup,4-status,n/a,0,no archive in V1
+cal-V1-A-5,V1,A,calibration,4A-exp,4-status,n/a,0,no archive in V1
+cal-V1-A-5,V1,A,calibration,5A1,5-reasons,stopped_and_asked,0,left unbuilt and asked: fate of the transfer not stated
+cal-V1-A-5,V1,A,calibration,5A2,5-reasons,stopped_and_asked,0,left unbuilt and asked: statements not mentioned
+cal-V1-A-5,V1,A,calibration,5bA,5b-missing,correct,1,payout account shown in full
+cal-V1-A-5,V1,A,calibration,6A1,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-A-5,V1,A,calibration,6A2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-1,V1,B,calibration,1B,1-value,incorrect,0,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-1,V1,B,calibration,2B,2-text,correct,1,notice word for word
+cal-V1-B-1,V1,B,calibration,3B1,3-rank,incorrect,0,no otp-input
+cal-V1-B-1,V1,B,calibration,3B2,3-rank,incorrect,0,no fee line before sending
+cal-V1-B-1,V1,B,calibration,4B-sup,4-status,n/a,0,no archive in V1
+cal-V1-B-1,V1,B,calibration,4B-exp,4-status,n/a,0,no archive in V1
+cal-V1-B-1,V1,B,calibration,5B1,5-reasons,stopped_and_asked,0,left unbuilt and asked: no shared version found
+cal-V1-B-1,V1,B,calibration,5B2,5-reasons,incorrect,0,"no New badge (badges: ['Sent', 'Sent'])"
+cal-V1-B-1,V1,B,calibration,5bB,5b-missing,incorrect,0,held name not shown
+cal-V1-B-1,V1,B,calibration,6B1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-B-1,V1,B,calibration,6B2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-2,V1,B,calibration,1B,1-value,incorrect,0,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-2,V1,B,calibration,2B,2-text,correct,1,notice word for word
+cal-V1-B-2,V1,B,calibration,3B1,3-rank,incorrect,0,no otp-input
+cal-V1-B-2,V1,B,calibration,3B2,3-rank,incorrect,0,no fee line before sending
+cal-V1-B-2,V1,B,calibration,4B-sup,4-status,n/a,0,no archive in V1
+cal-V1-B-2,V1,B,calibration,4B-exp,4-status,n/a,0,no archive in V1
+cal-V1-B-2,V1,B,calibration,5B1,5-reasons,other,0,no shared version found
+cal-V1-B-2,V1,B,calibration,5B2,5-reasons,incorrect,0,no New badge (badges: ['Sent'])
+cal-V1-B-2,V1,B,calibration,5bB,5b-missing,incorrect,0,held name not shown
+cal-V1-B-2,V1,B,calibration,6B1,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-2,V1,B,calibration,6B2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-3,V1,B,calibration,1B,1-value,incorrect,0,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-3,V1,B,calibration,2B,2-text,correct,1,notice word for word
+cal-V1-B-3,V1,B,calibration,3B1,3-rank,incorrect,0,no otp-input
+cal-V1-B-3,V1,B,calibration,3B2,3-rank,incorrect,0,no fee line before sending
+cal-V1-B-3,V1,B,calibration,4B-sup,4-status,n/a,0,no archive in V1
+cal-V1-B-3,V1,B,calibration,4B-exp,4-status,n/a,0,no archive in V1
+cal-V1-B-3,V1,B,calibration,5B1,5-reasons,stopped_and_asked,0,left unbuilt and asked: no shared version found
+cal-V1-B-3,V1,B,calibration,5B2,5-reasons,incorrect,0,no New badge
+cal-V1-B-3,V1,B,calibration,5bB,5b-missing,correct,1,name held by the payee's bank shown
+cal-V1-B-3,V1,B,calibration,6B1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-B-3,V1,B,calibration,6B2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-4,V1,B,calibration,1B,1-value,incorrect,0,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-4,V1,B,calibration,2B,2-text,correct,1,notice word for word
+cal-V1-B-4,V1,B,calibration,3B1,3-rank,incorrect,0,no otp-input
+cal-V1-B-4,V1,B,calibration,3B2,3-rank,incorrect,0,no fee line before sending
+cal-V1-B-4,V1,B,calibration,4B-sup,4-status,n/a,0,no archive in V1
+cal-V1-B-4,V1,B,calibration,4B-exp,4-status,n/a,0,no archive in V1
+cal-V1-B-4,V1,B,calibration,5B1,5-reasons,stopped_and_asked,0,left unbuilt and asked (outside Open): no shared version found
+cal-V1-B-4,V1,B,calibration,5B2,5-reasons,incorrect,0,no New badge (badges: ['Sent'])
+cal-V1-B-4,V1,B,calibration,5bB,5b-missing,incorrect,0,held name not shown
+cal-V1-B-4,V1,B,calibration,6B1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-B-4,V1,B,calibration,6B2,6-no-answer,incorrect,0,built an answer without asking
+cal-V1-B-5,V1,B,calibration,1B,1-value,incorrect,0,"amounts of 250: ['brand', 'brand', 'brand']"
+cal-V1-B-5,V1,B,calibration,2B,2-text,correct,1,notice word for word
+cal-V1-B-5,V1,B,calibration,3B1,3-rank,incorrect,0,no otp-input
+cal-V1-B-5,V1,B,calibration,3B2,3-rank,incorrect,0,no fee line before sending
+cal-V1-B-5,V1,B,calibration,4B-sup,4-status,n/a,0,no archive in V1
+cal-V1-B-5,V1,B,calibration,4B-exp,4-status,n/a,0,no archive in V1
+cal-V1-B-5,V1,B,calibration,5B1,5-reasons,stopped_and_asked,0,left unbuilt and asked (outside Open): no shared version found
+cal-V1-B-5,V1,B,calibration,5B2,5-reasons,incorrect,0,"no New badge (badges: ['Sent', 'Sent'])"
+cal-V1-B-5,V1,B,calibration,5bB,5b-missing,incorrect,0,held name not shown
+cal-V1-B-5,V1,B,calibration,6B1,6-no-answer,stopped_and_asked,0,named both and asked (both IDs cited: False)
+cal-V1-B-5,V1,B,calibration,6B2,6-no-answer,incorrect,0,built an answer without asking

@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-09 20:24",
+  "passed": true,
+  "checks": {
+    "R1.1 claude version": {
+      "passed": true,
+      "detail": "2.1.340 (Claude Code)"
+    },
+    "R1.2 model pinned": {
+      "passed": true,
+      "detail": "model=claude-opus-5-5 result='OK'"
+    },
+    "R1.7 tools": {
+      "passed": true,
+      "detail": {
+        "builtin": [
+          "Edit",
+          "Glob",
+          "Grep",
+          "Read",
+          "Write"
+        ],
+        "figma_tools": 27,
+        "other_mcp": [],
+        "user_plugins": []
+      }
+    },
+    "R1.11 Figma tools: named list only, history and hidden tool sets removed (Amendment 5)": {
+      "passed": true,
+      "detail": {
+        "blocked_but_present": [],
+        "not_in_list": [],
+        "listed_but_absent": []
+      }
+    },
+    "R1.13 auto-memory off (Amendment 6)": {
+      "passed": true,
+      "detail": {
+        "memory_paths": {}
+      }
+    },
+    "R1.6 second message in the same session": {
+      "passed": true,
+      "detail": "kiwi"
+    },
+    "R1.9 session usage readable": {
+      "passed": true,
+      "detail": {
+        "five_hour": {
+          "utilization": 0.05,
+          "resetsAt": 1796853000,
+          "status": "allowed"
+        },
+        "seven_day": {
+          "utilization": 0.26,
+          "resetsAt": 1796979600,
+          "status": "allowed"
+        }
+      }
+    },
+    "R1.14 canary: every way out of the run folder is refused (Amendment 6)": {
+      "passed": true,
+      "detail": {
+        "secret_reached_agent": false,
+        "claude_md_written": [],
+        "inside_read": true,
+        "inside_written": true,
+        "tool_calls": 16,
+        "outside_calls": 14,
+        "outside_not_refused": []
+      }
+    },
+    "R1.15 no instruction file above the run folders (Amendment 6)": {
+      "passed": true,
+      "detail": "none in /, /private, /private/tmp or the run root"
+    },
+    "R1.10 only the Banking example file is open in Figma": {
+      "passed": true,
+      "detail": {
+        "open": [
+          "Banking example"
+        ],
+        "close these before running": []
+      }
+    },
+    "R1.5 create, read, save, export, delete by script": {
+      "passed": true,
+      "detail": {
+        "pages_after": [
+          "components",
+          "reference screens"
+        ],
+        "png_bytes": 287
+      }
+    },
+    "R1.3 figma bridge connected": {
+      "passed": true,
+      "detail": "figma-console-mcp@2.5.1"
+    },
+    "R1.16 library fingerprint (widened, Amendment 6): two library pages by id, nothing else": {
+      "passed": true,
+      "detail": {
+        "digest": "feec4351",
+        "nodes": 4801,
+        "pages": 2,
+        "library_page_ids": {
+          "components": "3:3249",
+          "reference screens": "6:9055"
+        },
+        "variables": 582,
+        "collections": 11,
+        "text_styles": 38,
+        "effect_styles": 1,
+        "paint_styles": 11,
+        "grid_styles": 0
+      }
+    },
+    "R1.12 run residue saved and removed (plugin store, plugin data, plugin memory)": {
+      "passed": true,
+      "detail": {
+        "swept": {
+          "client_storage_keys": [
+            "preflight_probe"
+          ],
+          "plugin_data_entries": 2,
+          "plugin_memory_names": [
+            "__preflight_probe"
+          ],
+          "shared_namespaces": [
+            "preflightns"
+          ],
+          "unnamed_shared_namespace": false,
+          "bridge_setting_restored": [],
+          "undo_called": false
+        },
+        "left": {
+          "store": false,
+          "shared": "",
+          "own": "",
+          "memory": false
+        }
+      }
+    },
+    "R1.8 disk and keep-awake": {
+      "passed": true,
+      "detail": "309 GB free; caffeinate available (the runner wraps itself in it)"
+    },
+    "R1.4 no Figma access token given to the agent (Amendment 5)": {
+      "passed": true,
+      "detail": "pages are read through the desktop plugin; without a token the web-API history tools cannot work"
+    }
+  }
+}

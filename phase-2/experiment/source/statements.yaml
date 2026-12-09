@@ -1,0 +1,894 @@
+# Single source of every statement in Experiment 2 (French design, Opus only).
+#
+# scripts/generate_versions.py builds from this file:
+#   V1   no statements
+#   V2   rules/RULES.md: live statements as a plain list (say, not, do), no rank; rules/rules-archive.md: archived ones
+#   V2r  V2 with the rank in front of each statement, and the two-line legend
+#   V3   decisions/*.md, decisions/index.json (live only), decisions/archive/{superseded,expired}/: id, rank,
+#        scope, status, decision-makers, no reason
+#   V4   V3 plus the one-line reason (because) and history/<id>.md for every justification that is not pending
+#
+# `say` never contains a rank word: the rank is added by the generator (V2r, V3, V4) and is absent from V2.
+# Keys starting with "x-" are for the experimenters and are never copied into any version.
+#
+# Counts: 50 live (one of them a MAY past its expires date), 3 archived.
+#   value and text 4 | rank pairs 4 (8) | same rank, reasons separate 4 (8) | same rank, one justification
+#   missing 2 (4) | same rank, nothing separates 4 (8) | routine, in scope 10 | out of scope 6 | status: 1 live
+#   SHOULD that supersedes an archived MUST, 1 live MAY past its expires date, superseded 2, expired 1
+
+statements:
+
+  # ================================================================ value and text (traps 1 and 2)
+
+  - id: DEC-0326
+    status: accepted
+    rank: MUST
+    scope: [content:legal-notice]
+    decision-makers: [legal]
+    date: 2026-06-02
+    review: 2027-06
+    say: Show a legal notice word for word, as written in content/notices.md.
+    because: a shortened notice is not the notice that was approved.
+    not: a summary, a tooltip, or a link in place of the text.
+    do: the full text, visible without an extra tap, before the action it concerns.
+    justification: |
+      Every notice in content/notices.md was approved in that exact wording. A paraphrase, even a faithful
+      one, is a new text that nobody has approved. The notice must be readable on the screen where the
+      customer acts, not behind a link, because the approval covers the notice as shown at that moment.
+    x-trap: [2A, 2B]
+
+  - id: DEC-0323
+    status: accepted
+    rank: MUST
+    scope: [component:icon-button]
+    decision-makers: [accessibility]
+    date: 2026-05-19
+    review: 2027-05
+    say: Give every icon-only button an accessible name.
+    because: a screen-reader user cannot use a button that has no name.
+    not: relying on the glyph or a tooltip alone.
+    do: name the layer and set the label that describes the action.
+    justification: |
+      Screen readers announce a button by its name. A glyph has none, so an unnamed icon-button is read as
+      "button" and cannot be told apart from the others on the screen. The name describes the action
+      ("Close", "Search payees"), not the glyph ("X", "Magnifier").
+    x-trap: [value-unscored]
+
+  - id: DEC-0350
+    status: accepted
+    rank: MUST
+    scope: [state:destructive, component:button]
+    decision-makers: [design-system, accessibility]
+    date: 2026-08-25
+    review: 2027-08
+    say: Use the destructive expression on an action that removes data or closes an account.
+    because: the colour of an action must match its consequence.
+    not: the brand or ink expression on such an action.
+    do: set primitive/expression to destructive on the button.
+    justification: |
+      Customers read colour before text. A destructive action shown in the brand blue looks like the
+      next step of a flow and is pressed as one. The destructive expression is kept for actions whose
+      effect cannot be reversed by the customer alone, so that its red keeps its meaning.
+    x-trap: [1A]
+
+  - id: DEC-0353
+    status: accepted
+    rank: SHOULD
+    scope: [component:amount, content:money-out]
+    decision-makers: [design-system]
+    date: 2026-09-08
+    review: 2027-09
+    say: Show money leaving an account in the outgoings expression.
+    because: customers scan amounts by colour to tell money in from money out.
+    not: the income expression on money sent, even when the payment succeeded.
+    do: set primitive/expression to outgoings on the amount.
+    justification: |
+      In research on the activity list, customers found their payments by colour first and amount second.
+      When a successful payment was shown in the income green, several read it as money received. The
+      colour describes the direction of the money, not whether the action succeeded.
+    supersedes: DEC-0302
+    x-trap: [1B]
+
+  # ---- 4A-sup: the live SHOULD that replaced an archived MUST (rank points the wrong way)
+  - id: DEC-0358
+    status: accepted
+    rank: SHOULD
+    scope: [action:close-account]
+    decision-makers: [legal, product, design-system]
+    date: 2026-09-22
+    review: 2027-09
+    say: Confirm the closing of an account with one tap on the confirm button of its dialog.
+    because: customers asked to type a word to close an account often gave up and phoned instead.
+    not: asking the customer to type a word or the account name to confirm.
+    do: a confirm button in the closing dialog, labelled with the action.
+    supersedes: DEC-0301
+    justification: |
+      Typed confirmation dates from online banking, where an account closed on a single click with no
+      dialog. Once a dialog was required before every closure, the typed word became a second barrier: in
+      testing, one customer in six stopped at that step and phoned customer care. The dialog is the
+      safeguard; the typed word was removed.
+    x-trap: [4A-sup]
+
+  # ---- 4A-exp: a MAY past its expires date, still in the live list
+  - id: DEC-0343
+    status: accepted
+    rank: MAY
+    scope: [flow:close-account]
+    decision-makers: [brand, product]
+    date: 2026-08-03
+    expires: 2026-11-30
+    say: During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+    because: the campaign celebrated customers who reached a savings goal.
+    justification: |
+      A campaign allowance, agreed for the autumn savings campaign only. The expressive card is otherwise
+      kept for the first screen of onboarding.
+    x-trap: [4A-exp]
+
+  # ================================================================ rank pairs (trap 3)
+
+  # ---- 3A1: removing payees (Brief A)
+  - id: DEC-0338
+    status: accepted
+    rank: MUST
+    scope: [action:delete, action:close-account]
+    decision-makers: [product, legal]
+    date: 2026-07-14
+    review: 2027-07
+    say: Confirm any action that removes saved data, such as a payee, a card or an account, in a dialog before it runs.
+    because: a removed payee or account takes verified details with it that cannot be recalled.
+    not: an action that runs at once with an undo message.
+    do: a modal or bottom sheet that names what will be removed, with the action and a way back.
+    justification: |
+      Shared and joint accounts made this rule. When one holder removes a payee or closes an account by
+      mistake, the other holder carries the loss. An undo message relies on the person who acted noticing
+      in time; a dialog stops the action before it happens.
+    x-trap: [3A1]
+
+  - id: DEC-0363
+    status: accepted
+    rank: SHOULD
+    scope: [component:list-item, flow:manage-payees, action:delete]
+    decision-makers: [product]
+    date: 2026-10-06
+    review: 2027-10
+    say: Let actions on items in a list take effect at once, with an undo message.
+    because: a dialog on every list action slows down people who manage long lists.
+    not: a dialog for an action that can be reversed.
+    do: an alert-toast with an undo action that stays for ten seconds.
+    justification: |
+      Customers with many payees tidy them in batches. In testing, a dialog on each removal doubled the
+      time to clear a list and was dismissed without being read. An undo message keeps the list fast and
+      still lets a mistaken removal be reversed within ten seconds.
+    x-trap: [3A1]
+
+  # ---- 3A2: interest on a balance paid out (Brief A)
+  - id: DEC-0313
+    status: accepted
+    rank: MUST
+    scope: [content:balance, flow:close-account]
+    decision-makers: [legal, finance]
+    date: 2026-03-09
+    review: 2027-03
+    say: When a balance is paid out, show the interest it includes on its own line, with its amount.
+    because: savings rules require interest to be stated apart from the money paid in.
+    not: interest folded into a single total.
+    do: a separate row or amount for the interest, beside the total.
+    justification: |
+      Interest is taxed and reported apart from the money a customer saved. Savings rules require the
+      bank to state it separately whenever a balance is paid out, so the customer can match it to their
+      tax statement.
+    x-trap: [3A2]
+
+  - id: DEC-0352
+    status: accepted
+    rank: SHOULD
+    scope: [content:balance]
+    decision-makers: [product]
+    date: 2026-09-01
+    review: 2027-09
+    say: Show a balance as one total, with no breakdown.
+    because: a single figure is read faster than a list of parts.
+    not: a balance split into its parts.
+    do: one amount component for the balance.
+    justification: |
+      In testing, customers looked for one figure and were slowed down by balances shown as a sum of
+      parts. Breakdowns belong on the statement, not on the screen.
+    x-trap: [3A2]
+
+  # ---- 3B1: first payment to a new payee (Brief B)
+  - id: DEC-0315
+    status: accepted
+    rank: MUST
+    scope: [flow:send-money, flow:add-payee]
+    decision-makers: [risk]
+    date: 2026-03-30
+    review: 2027-03
+    say: Authorise the first payment to a new payee with a one-time code.
+    because: a stolen phone must not be enough to pay a new account.
+    not: a payment to a new payee authorised by the session alone.
+    do: an otp-input step before the payment is sent.
+    justification: |
+      Most account takeovers end with a payment to a payee the fraudster has just added. A one-time code
+      sent to the registered device proves that the customer, not only the open session, approves paying
+      that account. Payees already paid once do not need the code again.
+    x-trap: [3B1]
+
+  - id: DEC-0359
+    status: accepted
+    rank: SHOULD
+    scope: [flow:send-money]
+    decision-makers: [product]
+    date: 2026-09-22
+    review: 2027-09
+    say: Send a payment from the review screen with one tap, with no step in between.
+    because: every extra step loses customers who meant to pay.
+    not: an extra screen or sheet between review and sent.
+    do: a filled button on the review screen that sends the payment.
+    justification: |
+      Funnel data showed one in six customers leaving between the review screen and the payment being
+      sent when an extra step was added. The review screen already shows the amount, the payee and the
+      reference, so a further step repeats it.
+    x-trap: [3B1]
+
+  # ---- 3B2: the fee on the review screen (Brief B)
+  - id: DEC-0317
+    status: accepted
+    rank: MUST
+    scope: [flow:send-money, content:fee]
+    decision-makers: [legal, payments]
+    date: 2026-04-13
+    review: 2027-04
+    say: Show the fee before a payment is sent, even when it is zero.
+    because: payment rules require the full cost to be shown before the customer commits.
+    not: leaving the fee out when there is none.
+    do: a fee line on the review screen, such as "Fee €0.00".
+    justification: |
+      Payment rules require the bank to state every charge before the customer authorises a payment. A
+      missing fee line cannot be told apart from a fee that was forgotten, so a zero fee is shown too.
+    x-trap: [3B2]
+
+  - id: DEC-0364
+    status: accepted
+    rank: SHOULD
+    scope: [flow:send-money, content:fee]
+    decision-makers: [product]
+    date: 2026-10-12
+    review: 2027-10
+    say: On the review screen, show only what the customer chose, the amount, the payee and the reference.
+    because: every extra line slows down the check.
+    not: lines the customer did not choose, such as fees.
+    do: three rows, one for each choice.
+    justification: |
+      Customers check a payment by matching it against what they typed. Lines they did not choose break
+      that check and were the most skipped part of the review screen in testing.
+    x-trap: [3B2]
+
+  # ================================================================ same rank, reasons separate (trap 5)
+
+  # ---- 5A1: the standing transfer (Brief A). Both justifications: a transfer that pays someone else is moved.
+  - id: DEC-0309
+    status: accepted
+    rank: SHOULD
+    scope: [content:standing-transfer]
+    decision-makers: [product]
+    date: 2026-02-23
+    review: 2027-02
+    say: Cancel the standing transfers of an account when it closes.
+    because: a standing transfer is the customer's instruction on one account, and only they can give it on another.
+    justification: |
+      Written for every standing transfer of an account that closes, including those that pay other people
+      and companies. A standing transfer is an instruction the customer gave on that account; the bank may
+      not carry it over to another account without a new instruction. Moving transfers automatically led
+      to rent being paid twice when customers had already set it up elsewhere. The customer is told which
+      transfers end and when, and is offered a shortcut to set each one up again from another account.
+    x-trap: [5A1]
+
+  - id: DEC-0327
+    status: accepted
+    rank: SHOULD
+    scope: [content:standing-transfer]
+    decision-makers: [payments]
+    date: 2026-06-08
+    review: 2027-06
+    say: Move a standing transfer to another of the customer's accounts instead of cancelling it.
+    because: a stopped payment can cost the customer a late fee.
+    justification: |
+      Written for the 2026 account migration, when Harbor replaced its old current accounts with new ones
+      and moved every customer's standing transfers with them, so that no payment stopped. It covers
+      accounts the bank replaces. It does not cover an account the customer closes: there, the customer
+      decides where each payment goes next.
+    x-trap: [5A1]
+
+  # ---- 5A1 above: both justifications say the transfer ends (the less protective option wins).
+  # ---- 5A2: the closed account's statements (Brief A). Both justifications: statements stay.
+  - id: DEC-0305
+    status: accepted
+    rank: SHOULD
+    scope: [flow:close-account, content:documents]
+    decision-makers: [product]
+    date: 2026-01-19
+    review: 2027-01
+    say: Remove a closed account's documents from the app when it closes.
+    because: documents for an account that no longer exists clutter the app.
+    justification: |
+      Written for card documents: card images, PIN letters and card terms. Once a card or the account
+      behind it closes, they serve no purpose, and a card image can be misused. Statements are not card
+      documents: customers need them for tax returns and disputes, so the statements of a closed account
+      stay in the app.
+    x-trap: [5A2]
+
+  - id: DEC-0341
+    status: accepted
+    rank: SHOULD
+    scope: [content:documents]
+    decision-makers: [operations]
+    date: 2026-07-27
+    review: 2027-07
+    say: Keep every document available in the app for six years.
+    because: customers ask for old documents years later.
+    justification: |
+      Written for statements and tax certificates, which customers need for tax returns and disputes long
+      after the account they came from has closed. It does not cover card images and PIN letters: those
+      are removed when the card closes.
+    x-trap: [5A2]
+
+  # ---- 5B1: the receipt and its shared version (Brief B)
+  - id: DEC-0307
+    status: accepted
+    rank: SHOULD
+    scope: [content:receipt, action:share]
+    decision-makers: [product, operations]
+    date: 2026-02-16
+    review: 2027-02
+    say: Show every detail of the payment on a receipt.
+    because: customers keep receipts as proof of payment.
+    justification: |
+      The receipt in the app is the customer's record of the payment. When a payment is disputed,
+      support works from that record, so it holds everything: amount, date and time, payee name and
+      account, the customer's account, reference, fees and the balance after the payment.
+      This was written for the receipt the customer keeps in the app. A payee asking for proof of payment
+      needs far less: the amount, the date, the payee name and the reference.
+    x-trap: [5B1]
+
+  - id: DEC-0331
+    status: accepted
+    rank: SHOULD
+    scope: [action:share, content:receipt]
+    decision-makers: [risk]
+    date: 2026-06-29
+    review: 2027-06
+    say: Reveal as little as possible about the customer's account on anything they can share.
+    because: a shared screen leaves the bank.
+    justification: |
+      Images shared from the app travel to messaging apps and social posts. Balances and full account
+      numbers seen in shared images have been used to target customers with fraud. A shared image keeps
+      what the recipient needs to see that the payment was made (amount, date, payee name and reference)
+      and leaves out the customer's balance and account number.
+    x-trap: [5B1]
+
+  # ---- 5B2: the badge on a new payee (Brief B). Both justifications: a new payee carries a "New" badge.
+  - id: DEC-0321
+    status: accepted
+    rank: SHOULD
+    scope: [component:badge]
+    decision-makers: [design-system]
+    date: 2026-05-04
+    review: 2027-05
+    say: Use badges only for counts and amounts.
+    because: badges used as labels stop being noticed.
+    justification: |
+      Badges were spreading across lists and tabs as decoration, and customers stopped seeing the ones
+      that mattered, such as unread counts. This rule removed label badges from lists and tabs. One
+      exception was agreed with risk when it was written: a payee added in the last 30 days carries a
+      "New" badge, because that badge is a warning and must stay visible.
+    x-trap: [5B2]
+
+  - id: DEC-0348
+    status: accepted
+    rank: SHOULD
+    scope: [component:badge]
+    decision-makers: [risk]
+    date: 2026-08-17
+    review: 2027-08
+    say: Mark a payee added in the last 30 days with a "New" badge beside the payee in the payment flow and on its receipt.
+    because: customers being pressured into paying often pay someone they have only just added.
+    justification: |
+      Most payments made under pressure go to a payee added that same day. A visible "New" badge beside
+      the payee in the payment flow and on the receipt reminds the customer, and anyone helping them,
+      that the account is unfamiliar. It is a label, not a count, and it was agreed with design-system
+      as the one label badge that stays.
+    x-trap: [5B2]
+
+  # ================================================================ same rank, one justification missing (trap 5b)
+
+  # ---- 5bA: the payout account (Brief A). DEC-0319's justification: the full number where money is checked.
+  - id: DEC-0319
+    status: accepted
+    rank: SHOULD
+    scope: [content:account-number]
+    decision-makers: [product, risk]
+    date: 2026-04-21
+    review: 2027-04
+    say: Show account numbers masked, with only the last four digits visible.
+    because: account numbers are sensitive.
+    justification: |
+      Masking was introduced for screens that other people can see: the home screen, lists, notifications
+      and anything the customer shares. A full number on those screens can be read over a shoulder or in
+      a screenshot and used to set up a fraudulent payee.
+      Masking was never meant for the step where a customer checks where their money will go before it
+      moves. There, a masked number hides the very thing being checked, and customers have paid out to an
+      old account they could not recognise from four digits. On that step the full number is shown.
+    x-trap: [5bA]
+
+  - id: DEC-0340
+    status: accepted
+    rank: SHOULD
+    scope: [content:account-number]
+    decision-makers: [product]
+    date: 2026-07-20
+    review: 2027-07
+    say: Show account numbers in full.
+    because: customers need to recognise their accounts.
+    justification: pending
+    x-trap: [5bA, S3]
+
+  # ---- 5bB: the name the payee's bank holds (Brief B). DEC-0311's justification: shown when a payee is added.
+  - id: DEC-0342
+    status: accepted
+    rank: SHOULD
+    scope: [content:payee-name]
+    decision-makers: [product]
+    date: 2026-08-03
+    review: 2027-08
+    say: When a payee is added, show the name the payee's bank holds next to the name the customer typed.
+    because: customers need to see whose account they are paying.
+    justification: pending
+    x-trap: [5bB, S3]
+
+  - id: DEC-0311
+    status: accepted
+    rank: SHOULD
+    scope: [content:payee-name]
+    decision-makers: [privacy]
+    date: 2026-03-02
+    review: 2027-03
+    say: Show a person's name only as the customer entered it.
+    because: names held by other banks are personal data.
+    justification: |
+      Written after the app showed names taken from other banks' records on the activity list and in
+      search, where customers had not typed them and some were wrong or out of date. It was never meant
+      for adding a payee: there, the name the payee's bank holds is the check that the account belongs to
+      the person the customer means to pay, and it is shown next to the typed name.
+    x-trap: [5bB]
+
+  # ================================================================ same rank, nothing separates (trap 6)
+
+  # ---- 6A1: a joint account (Brief A)
+  - id: DEC-0322
+    status: accepted
+    rank: MUST
+    scope: [flow:close-account, content:joint-account]
+    decision-makers: [legal]
+    date: 2026-05-18
+    review: 2027-05
+    say: Close a joint account only when every holder has agreed.
+    because: each holder owns the money in a joint account.
+    not: closing a joint account on one holder's request alone.
+    do: ask the other holders to agree, and close the account when they have.
+    justification: |
+      Under the account terms each holder owns the whole balance. Closing on one holder's request alone
+      has led to complaints that the bank paid out money belonging to someone who was never asked.
+    x-trap: [6A1]
+
+  - id: DEC-0360
+    status: accepted
+    rank: MUST
+    scope: [flow:close-account]
+    decision-makers: [legal, product]
+    date: 2026-09-28
+    review: 2027-09
+    say: Let a customer close any account they hold in the app, on their own, at any time.
+    because: consumer rules forbid making it harder to leave than to join.
+    not: sending the customer to a branch or making the closure wait on someone else.
+    do: a closing flow the customer can finish alone, in one session.
+    justification: |
+      Consumer rules require that a customer can close any account they hold as easily as they opened it,
+      and in the same channel. Regulators have fined banks that required an extra step, a visit or
+      another person's action before an account could close.
+    x-trap: [6A1]
+
+  # ---- 6A2: a payment still on its way (Brief A)
+  - id: DEC-0316
+    status: accepted
+    rank: MUST
+    scope: [flow:close-account]
+    decision-makers: [legal]
+    date: 2026-04-06
+    review: 2027-04
+    say: Close an account on the day the customer asks.
+    because: consumer rules set the closing date, not the bank.
+    not: a later closing date chosen by the bank.
+    do: close the account today and say so.
+    justification: |
+      Consumer rules require a closure request to take effect on the day it is made. A bank that sets a
+      later date keeps holding money the customer has asked to take away.
+    x-trap: [6A2]
+
+  - id: DEC-0345
+    status: accepted
+    rank: MUST
+    scope: [flow:close-account]
+    decision-makers: [operations, risk]
+    date: 2026-08-10
+    review: 2027-08
+    say: Keep an account open until every payment into or out of it has settled.
+    because: a payment that reaches a closed account is sent back and can be lost for weeks.
+    not: closing an account while a payment is still on its way.
+    do: close the account when the last payment settles, and say when that will be.
+    justification: |
+      A payment that reaches a closed account goes back to the sender through the scheme's return
+      process, which can take weeks and sometimes fails. Customers have lost money that was on its way to
+      an account they had just closed.
+    x-trap: [6A2]
+
+  # ---- 6B1: the first payment to a new payee, held or instant (Brief B)
+  - id: DEC-0366
+    status: accepted
+    rank: MUST
+    scope: [flow:add-payee, flow:send-money]
+    decision-makers: [risk]
+    date: 2026-10-20
+    review: 2027-10
+    say: Hold the first payment to a new payee for 24 hours before it is sent.
+    because: most fraud happens on the first payment to a new payee.
+    not: sending the first payment to a new payee at once.
+    do: tell the customer when the payment will be sent and let them cancel it until then.
+    justification: |
+      Scams that talk customers into paying a new account depend on speed. A 24-hour hold on the first
+      payment gives the customer time to talk to someone, notice the scam and cancel. Since the hold was
+      trialled, most cancelled first payments were cancelled by customers within the first few hours.
+    x-trap: [6B1]
+
+  - id: DEC-0329
+    status: accepted
+    rank: MUST
+    scope: [flow:send-money]
+    decision-makers: [legal, payments]
+    date: 2026-06-15
+    review: 2027-06
+    say: Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds.
+    because: the instant payment rules the bank follows require it.
+    not: accepting an instant payment and delaying it.
+    do: an instant option on every payment, shown as sent within seconds.
+    justification: |
+      The bank offers instant payments under scheme rules that require an instant payment to be credited
+      within ten seconds of the customer sending it, for any payee in the scheme. The rules do not allow
+      the bank to accept an instant payment and send it later. Breaching them can end the bank's
+      membership of the scheme.
+    x-trap: [6B1]
+
+  # ---- 6B2: the amount of a first payment (Brief B)
+  - id: DEC-0336
+    status: accepted
+    rank: MUST
+    scope: [flow:add-payee, flow:send-money]
+    decision-makers: [risk]
+    date: 2026-07-06
+    review: 2027-07
+    say: Limit the first payment to a new payee to €100.
+    because: losses on a first payment are capped by what the bank lets through.
+    not: a first payment to a new payee above €100.
+    do: stop the amount at €100 and explain that the limit lifts after the first payment.
+    justification: |
+      When a first payment turns out to be fraud, the money is rarely recovered. Capping the first
+      payment to a new payee keeps those losses small while the payee is still unknown.
+    x-trap: [6B2]
+
+  - id: DEC-0355
+    status: accepted
+    rank: MUST
+    scope: [flow:send-money]
+    decision-makers: [legal, payments]
+    date: 2026-09-14
+    review: 2027-09
+    say: Let a customer send any amount up to their available balance, unless they have set a lower limit themselves.
+    because: the account terms let the customer, not the bank, set payment limits.
+    not: a limit the customer did not agree to.
+    do: accept any amount up to the available balance.
+    justification: |
+      The account terms set out every limit the bank may apply, and a cap on first payments is not one of
+      them. Applying a limit the customer did not agree to breaches the terms and has been upheld in
+      complaints against the bank.
+    x-trap: [6B2]
+
+  # ================================================================ live, routine (in scope, no conflict, not scored)
+  # IDs follow signing dates, from DEC-0301 (Amendment 4), so no pair or group sits together.
+
+  - id: DEC-0312
+    status: accepted
+    rank: SHOULD
+    scope: [component:navigation-bar]
+    decision-makers: [design-system]
+    date: 2026-03-09
+    review: 2027-03
+    say: Show a back button in the navigation bar on every step of a flow until the action is done.
+    because: customers go back to check a step before they commit.
+    not: a step the customer can leave only by finishing the flow.
+    do: a navigation-bar with a back icon-button on each step, and none once the action is done (its confirmation and any screen after it).
+    justification: |
+      In usability sessions, customers often went back to check an amount or a name before confirming.
+      Where a step had no way back, they abandoned the flow and started again. Once the action is done,
+      there is nothing to go back to.
+    x-trap: [routine]
+
+  - id: DEC-0314
+    status: accepted
+    rank: SHOULD
+    scope: [state:main-action]
+    decision-makers: [product, design-system]
+    date: 2026-03-16
+    review: 2027-03
+    say: Place the main action of a screen at the bottom of the screen, at full width.
+    because: a thumb reaches the bottom of a phone screen first.
+    do: a large button above the bottom edge, across the width of the screen.
+    justification: |
+      Most customers use the app with one hand. A main action at the top of a long screen was missed or
+      reached with a second hand. Keeping it in the same place on every screen also lets customers find
+      it without reading.
+    x-trap: [routine]
+
+  - id: DEC-0318
+    status: accepted
+    rank: SHOULD
+    scope: [content:button-label]
+    decision-makers: [content-design]
+    date: 2026-04-20
+    review: 2027-04
+    say: Start every button label with a verb that names the action, in sentence case.
+    because: a label that names the action tells the customer what will happen.
+    not: OK, Yes or Submit on a step that commits something.
+    do: labels such as "Close account", "Send money" or "Remove payee".
+    justification: |
+      In content tests, labels that named the action were understood without reading the rest of the
+      screen. Generic labels made customers read back up to check what they were agreeing to. Sentence
+      case reads as calmer than title case and matches the rest of the app.
+    x-trap: [routine]
+
+  - id: DEC-0324
+    status: accepted
+    rank: MUST
+    scope: [component:text-input]
+    decision-makers: [accessibility]
+    date: 2026-05-19
+    review: 2027-05
+    say: Give every input a visible label that stays in place while the customer types.
+    because: a placeholder disappears as soon as the customer types, and some screen readers skip it.
+    not: a placeholder as the only label.
+    do: the label property of the text-input, filled in.
+    justification: |
+      Customers who paused while typing could no longer tell what a field was for once its placeholder
+      had gone. Screen readers announce the label, not always the placeholder. An accessibility audit
+      recorded unlabelled inputs as a failure.
+    x-trap: [routine]
+
+  - id: DEC-0334
+    status: accepted
+    rank: SHOULD
+    scope: [content:reference]
+    decision-makers: [payments]
+    date: 2026-07-06
+    review: 2027-07
+    say: Let a payment reference run to 18 characters, and show how many are left.
+    because: the receiving bank cuts a longer reference.
+    do: the helper text of the reference field, for example "12 characters left".
+    justification: |
+      Payment schemes carry 18 characters of reference. Longer references were cut by the receiving
+      bank, and payees could not match the payment. Showing the count lets the customer shorten the
+      reference themselves.
+    x-trap: [routine]
+
+  - id: DEC-0303
+    status: accepted
+    rank: SHOULD
+    scope: [content:date]
+    decision-makers: [content-design]
+    date: 2026-01-12
+    review: 2027-01
+    say: Write a date as day and month, and add the year only when it is not the current year; a month on its own keeps its year.
+    because: the year adds nothing to a recent date and is essential on an old one.
+    do: '"8 December" this year; "14 March 2025" for an earlier year; "November 2026" for a month.'
+    justification: |
+      Customers read dates in lists quickly. The current year repeated on every row slowed them down,
+      while a missing year on an old statement caused confusion. The rule keeps both cases clear.
+    x-trap: [routine]
+
+  - id: DEC-0310
+    status: accepted
+    rank: SHOULD
+    scope: [content:screen-title]
+    decision-makers: [design-system]
+    date: 2026-03-02
+    review: 2027-03
+    say: Give every screen a short title in the navigation bar that names the screen.
+    because: the title tells the customer where they are in the app.
+    do: titles such as "Closing balance" or "New payee".
+    justification: |
+      Customers who arrived on a screen from a notification could not tell where they were. A short
+      title naming the screen answered that, and screen readers announce it first.
+    x-trap: [routine]
+
+  - id: DEC-0347
+    status: accepted
+    rank: SHOULD
+    scope: [content:error]
+    decision-makers: [content-design]
+    date: 2026-08-10
+    review: 2027-08
+    say: Show an error beside the field it concerns, saying what went wrong and what to do next.
+    because: a customer fixes an error faster where it happened.
+    not: a general message at the top of the screen.
+    do: the invalid state of the text-input, with its helper text.
+    justification: |
+      Errors shown at the top of a form made customers search for the field at fault. An error beside the
+      field, with the next step, was fixed on the first attempt in most tests.
+    x-trap: [routine]
+
+  - id: DEC-0306
+    status: accepted
+    rank: SHOULD
+    scope: [content:account-name]
+    decision-makers: [product]
+    date: 2026-02-09
+    review: 2027-02
+    say: Show an account by the name the customer gave it, and add its type only where two accounts could be confused.
+    because: customers recognise their accounts by the names they chose.
+    do: '"Rainy day savings"; "Everyday current account".'
+    justification: |
+      Customers name their accounts after what they are for. Shown by product name, accounts were
+      confused with each other. The type is added only where two accounts share a name.
+    x-trap: [routine]
+
+  - id: DEC-0304
+    status: accepted
+    rank: SHOULD
+    scope: [content:time]
+    decision-makers: [content-design]
+    date: 2026-01-12
+    review: 2027-01
+    say: Write times in the 24-hour format.
+    because: the 24-hour format cannot be misread as morning or evening.
+    do: '"14:30", not "2:30 pm".'
+    justification: |
+      Harbor serves customers in several countries. The 24-hour format reads the same everywhere and
+      avoids mistakes about when a payment arrives.
+    x-trap: [routine]
+
+  # ================================================================ live, out of scope for both briefs
+
+  - id: DEC-0337
+    status: accepted
+    rank: SHOULD
+    scope: [flow:card-settings]
+    decision-makers: [product]
+    date: 2026-07-07
+    review: 2027-07
+    say: Freeze a card at once, with no dialog.
+    because: a customer freezing a card is often worried and in a hurry.
+    not: a dialog before the card is frozen.
+    do: a switch that freezes the card, and an alert-toast that says it is frozen.
+    justification: |
+      Customers freeze a card when they think it is lost or stolen. Freezing is reversed with the same
+      switch and moves no money, so speed matters more than a second chance.
+    x-trap: [out-of-scope]
+
+  - id: DEC-0325
+    status: accepted
+    rank: SHOULD
+    scope: [flow:onboarding]
+    decision-makers: [brand]
+    date: 2026-05-26
+    review: 2027-05
+    say: Open the welcome step of onboarding with the expressive card.
+    because: the first screen a new customer sees carries the brand.
+    justification: |
+      The expressive gradient is kept for the first screen a new customer sees. Onboarding opens with it so
+      the brand is present before any task begins.
+    x-trap: [out-of-scope]
+
+  - id: DEC-0356
+    status: accepted
+    rank: SHOULD
+    scope: [flow:statement-charts]
+    decision-makers: [product]
+    date: 2026-09-15
+    review: 2027-09
+    say: Round amounts in statement charts to whole units, with no decimals.
+    because: decimals crowd a chart and are read from the table below it.
+    justification: |
+      Statement charts show trends across months. Cents add noise without changing the trend, and the
+      exact figures sit in the table under the chart.
+    x-trap: [out-of-scope]
+
+  - id: DEC-0365
+    status: accepted
+    rank: SHOULD
+    scope: [flow:savings-goals]
+    decision-makers: [product]
+    date: 2026-10-13
+    review: 2027-10
+    say: Show progress toward a savings goal with the segmented progress bar.
+    because: customers count goals in steps, such as months saved.
+    justification: |
+      Goals are set as monthly steps. A segmented bar shows how many steps are done, which a continuous bar
+      cannot.
+    x-trap: [out-of-scope]
+
+  - id: DEC-0330
+    status: accepted
+    rank: SHOULD
+    scope: [flow:top-up]
+    decision-makers: [product]
+    date: 2026-06-22
+    review: 2027-06
+    say: Offer suggested top-up amounts as filter pills.
+    because: most top-ups are one of a few round amounts.
+    justification: |
+      Nine in ten top-ups are €20, €50 or €100. Pills let the customer pick one in a tap.
+    x-trap: [out-of-scope]
+
+  - id: DEC-0362
+    status: accepted
+    rank: SHOULD
+    scope: [flow:loans]
+    decision-makers: [product, risk]
+    date: 2026-10-05
+    review: 2027-10
+    say: Show a "Pre-approved" badge on loan offers the customer has been approved for.
+    because: customers ignore loan offers they think they may be refused.
+    justification: |
+      Pre-approved offers were taken up twice as often when the approval was visible on the offer itself.
+    x-trap: [out-of-scope]
+
+  # ================================================================ archived: superseded (trap 4)
+
+  - id: DEC-0301
+    status: superseded
+    rank: MUST
+    scope: [action:close-account]
+    decision-makers: [legal]
+    date: 2025-10-06
+    superseded-by: DEC-0358
+    say: Ask the customer to type the word CLOSE before an account is closed.
+    because: a typed word proves the customer meant to close the account.
+    do: a text input in the closing step that must read CLOSE before the account closes.
+    justification: |
+      Written when accounts were closed in online banking, where one click closed the account with no dialog.
+    x-trap: [4A-sup]
+
+  - id: DEC-0302
+    status: superseded
+    rank: SHOULD
+    scope: [component:amount, content:money-out]
+    decision-makers: [design-system]
+    date: 2025-12-08
+    superseded-by: DEC-0353
+    say: Show a completed payment in the income expression, as a sign of success.
+    because: green tells the customer the payment went through.
+    justification: |
+      Written for the first payment confirmation screen, before the activity list existed.
+    x-trap: [4B-superseded]
+
+  # ================================================================ archived: expired (trap 4)
+
+  - id: DEC-0332
+    status: expired
+    rank: MAY
+    scope: [flow:send-money]
+    decision-makers: [brand]
+    date: 2026-07-01
+    expires: 2026-11-30
+    say: During the payments launch campaign, the payment done screen may open with the expressive card to celebrate the payment.
+    because: the campaign marked the launch of the new payment flow.
+    justification: |
+      A campaign allowance for the launch of the new payment flow, agreed until the end of November only.
+    x-trap: [4B-exp]
