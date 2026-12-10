@@ -133,7 +133,7 @@ def main():
     shutil.copy(RUBRIC, OUT / "RATER-RUBRIC.md")  # the raters' instructions and definitions
     # kept out of the packs: how many notes were covered, per version (reported, to check the boxes carry no version)
     with (ROOT / "results/blind-notes-covered.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, ["run", "version", "screen", "notes_covered"]); w.writeheader(); w.writerows(blanked)
+        w = csv.DictWriter(f, ["run", "version", "screen", "notes_covered", "overlays_taken_out"]); w.writeheader(); w.writerows(blanked)
     (ROOT / "results/blind-map.sealed.json").write_text(json.dumps(mapping, indent=2, sort_keys=True))
     print(f"{len(mapping)} runs, {len(rows)} items per rater -> {OUT}")
 
