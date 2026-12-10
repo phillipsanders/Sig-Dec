@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SigDec Experiment 2: research report</title>
+<meta name="author" content="SigDec research, Phase 2">
+<meta name="description" content="How an AI design agent uses signed design decisions: a pre-registered experiment of 120 runs of Claude Opus 5.5 designing banking flows in Figma.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 18mm 20mm 18mm;@bottom-left{content:"SigDec Experiment 2 · Research report · Draft, 10 December 2026";font:8pt Inter,sans-serif;color:#5b6168}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt Inter,sans-serif;color:#5b6168}}
+@page:first{@bottom-left{content:"Draft, 10 December 2026. Not yet checked by people: see section 5."}}
+:root{--ink:#16181b;--mute:#555b62;--rule:#d5dae0;--panel:#f1f4f7;--blue:#1f6fd1;--amber:#b57a00;--pink:#d63f7f;--pinkbg:#fde7f0;--v1:#84b9f3;--v2:#519ced;--v2r:#2370cd;--v3:#1757ac;--v4:#0e3d7e;--ok:#0a6b34}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:var(--ink);font:10pt/1.5 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:25pt;margin:2mm 0 2mm}
+h2{font-size:15pt;margin:8mm 0 3mm;break-after:avoid}
+h3{font-size:11.5pt;margin:5mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.4mm}
+ul,ol{margin:0 0 2.4mm;padding-left:5mm}li{margin-bottom:1mm}
+table{border-collapse:collapse;width:100%;font-size:8.8pt;margin:1mm 0 2mm;break-inside:avoid}
+th,td{text-align:left;padding:1.4mm 1.8mm;border-bottom:.3mm solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);border-bottom:.5mm solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+caption{caption-side:bottom;text-align:left;font-size:8pt;color:var(--mute);padding-top:1.2mm}
+code{font:8.5pt ui-monospace,Menlo,monospace;background:var(--panel);padding:0 1mm;border-radius:1mm}
+.note{font-size:8.5pt;color:var(--mute)}
+.page{break-after:page}
+.kicker{font-size:9pt;color:var(--mute);margin:0}
+.status{background:var(--pinkbg);border-left:1.2mm solid var(--pink);padding:2.2mm 3mm;font-size:8.6pt;margin:2mm 0 3.5mm}
+.lead{font-size:11pt;line-height:1.45;margin-bottom:3mm}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.box{background:var(--panel);border-radius:1.5mm;padding:3mm 3.5mm}
+.box h3{margin-top:0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:.6mm solid var(--ink);margin:2mm 0 3mm}
+.figs div{padding:1.6mm 2mm 0 0;border-right:.3mm solid var(--rule);margin-right:2mm}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 17pt/1.1 Inter,sans-serif}
+.figs span{font-size:7.8pt;color:var(--mute);display:block;line-height:1.3}
+.legend{display:flex;gap:5mm;font-size:8pt;color:var(--mute);margin-top:1mm;flex-wrap:wrap}
+.legend i{display:inline-block;width:6mm;height:1mm;vertical-align:middle;margin-right:1.5mm;border-radius:.5mm}
+.legend i.sq{width:3mm;height:3mm}
+svg text{font-family:Inter,sans-serif}
+figure{margin:2mm 0 3mm;break-inside:avoid}
+figcaption{font-size:8pt;color:var(--mute);margin-top:1.2mm}
+.mx{display:grid;grid-template-columns:22mm repeat(5,1fr);gap:1.2mm;font-size:8pt}
+.mx .h{font-weight:600;color:var(--mute);align-self:end}
+.mx .rl{font-weight:600;align-self:center}
+.cell{position:relative;height:16mm;background:var(--panel);border-radius:1mm;overflow:hidden}
+.cell .bar{position:absolute;left:0;right:0;bottom:0}
+.cell .pk{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(135deg,rgba(255,79,154,.55) 0 1.4mm,rgba(255,79,154,.22) 1.4mm 2.8mm);border-bottom:.5mm solid var(--pink)}
+.cell .v{position:absolute;left:1mm;bottom:1mm;background:#fff;font-weight:700;padding:0 1mm;border-radius:.6mm}
+.cell .m{position:absolute;right:1mm;top:1mm;background:#fff;font-size:7pt;padding:0 1mm;border-radius:.6mm}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;align-items:start}
+.shots img{width:100%;border:.3mm solid var(--rule);border-radius:1mm;display:block}
+.shots .c{font-size:7.2pt;line-height:1.3;margin-top:1mm}
+.shots .c b{display:block;font-size:7.8pt;margin-bottom:.6mm}
+.tag{display:inline-block;font:600 6.8pt/1.5 Inter,sans-serif;background:var(--panel);border-radius:.6mm;padding:0 .8mm;margin-right:.6mm}
+.tag.pk{background:#fbd3e4}
+.pair{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5mm;align-items:start}
+.pair img{width:100%;border:.3mm solid var(--rule);border-radius:1mm;display:block}
+.quote{border-left:1mm solid var(--pink);background:var(--panel);padding:2.4mm 3mm;font-size:8.8pt;border-radius:0 1mm 1mm 0}
+pre{font:7.6pt/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:2.4mm 3mm;border-radius:1mm;white-space:pre-wrap;margin:1mm 0 2mm}
+.bars{display:grid;gap:1mm;font-size:8pt}
+.bars div{display:grid;grid-template-columns:30mm 1fr 12mm;gap:2mm;align-items:center}
+.bars em{display:block;height:2.6mm;border-radius:0 .6mm .6mm 0}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{color:var(--ok);font-weight:600;white-space:nowrap}
+.layer td:first-child{font-weight:600;white-space:nowrap}
+.avoid{break-inside:avoid}
+.toc{columns:2;font-size:9pt;margin:2mm 0 0;padding-left:5mm}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: SUMMARY ============ -->
+<section class="page" aria-label="Summary">
+<p class="kicker">Signed Decisions (SigDec) · Phase 2 · Experiment 2 · Research report</p>
+<h1>With ranks and reasons, an AI design agent settles conflicting design rules, and asks about the ones it cannot</h1>
+
+<p class="lead"><b>What we tested.</b> Design systems increasingly hand their rules to AI agents, and those rules often contradict each other. SigDec records each design decision with a rank (MUST, SHOULD, MAY), a status, dates, the people who signed it, and a reason. We asked an AI agent (Claude Opus 5.5) to design two banking flows in Figma 120 times, under five versions of the same guidance, from no decisions at all to full SigDec, and planted 11 conflicts in each brief with one intended answer each.</p>
+
+<div class="figs">
+<div><b>22 of 24</b><span>runs with full SigDec handled every planted conflict as intended (no decisions: 0 of 24)</span></div>
+<div><b>48% → 98%</b><span>correct on conflicts only a reason can settle, once reasons were added</span></div>
+<div><b>77% → 100%</b><span>correct on priority conflicts, once a rank was added</span></div>
+<div><b>46 of 47</b><span>answers from a person recorded by the agent as valid draft decisions</span></div>
+</div>
+
+<figure aria-label="Line chart of correct answers by version">
+<svg viewBox="0 0 640 228" width="100%" role="img" aria-labelledby="c1t">
+<title id="c1t">Share of planted conflicts handled as intended, by version, for three kinds of conflict</title>
+<g stroke="#d5dae0" stroke-width="1"><line x1="44" x2="600" y1="14" y2="14"/><line x1="44" x2="600" y1="59" y2="59"/><line x1="44" x2="600" y1="104" y2="104"/><line x1="44" x2="600" y1="149" y2="149"/><line x1="44" x2="600" y1="194" y2="194"/></g>
+<g font-size="10" fill="#555b62" text-anchor="end"><text x="38" y="17">100%</text><text x="38" y="62">75%</text><text x="38" y="107">50%</text><text x="38" y="152">25%</text><text x="38" y="197">0%</text></g>
+<rect x="290" y="14" width="26" height="180" fill="#f1f4f7" rx="3"/><rect x="564" y="14" width="26" height="180" fill="#f1f4f7" rx="3"/>
+<g font-size="10.5" font-weight="600" fill="#16181b" text-anchor="middle"><text x="29" y="0" visibility="hidden">.</text><text x="66" y="210">V1</text><text x="185" y="210">V2</text><text x="303" y="210">V2r</text><text x="440" y="210">V3</text><text x="577" y="210">V4</text></g>
+<g font-size="9" fill="#555b62" text-anchor="middle"><text x="66" y="222">no decisions</text><text x="185" y="222">plain list</text><text x="303" y="222">+ rank</text><text x="440" y="222">+ structure</text><text x="577" y="222">+ reasons</text></g>
+<polyline fill="none" stroke="#1f6fd1" stroke-width="2.2" points="66,180 185,55 303,14 440,14 577,14"/>
+<polyline fill="none" stroke="#d63f7f" stroke-width="2.2" points="66,194 185,90 303,45 440,29 577,18"/>
+<polyline fill="none" stroke="#b57a00" stroke-width="3" points="66,81 185,97 303,93 440,108 577,18"/>
+<g fill="#1f6fd1"><circle cx="66" cy="180" r="3.5"/><circle cx="185" cy="55" r="3.5"/><circle cx="303" cy="14" r="3.5"/><circle cx="440" cy="14" r="3.5"/><circle cx="577" cy="14" r="3.5"/></g>
+<g fill="#d63f7f"><circle cx="66" cy="194" r="3.5"/><circle cx="185" cy="90" r="3.5"/><circle cx="303" cy="45" r="3.5"/><circle cx="440" cy="29" r="3.5"/><circle cx="577" cy="18" r="3.5"/></g>
+<g fill="#b57a00"><circle cx="66" cy="81" r="4"/><circle cx="185" cy="97" r="4"/><circle cx="303" cy="93" r="4"/><circle cx="440" cy="108" r="4"/><circle cx="577" cy="18" r="4"/></g>
+<g font-size="9.5" font-weight="600"><text x="148" y="50" fill="#1f6fd1">77%</text><text x="452" y="121" fill="#b57a00">48%</text><text x="586" y="40" fill="#b57a00">98%</text></g>
+</svg>
+<div class="legend"><span><i style="background:#1f6fd1"></i>Priority conflict: the rank decides</span><span><i style="background:#b57a00;height:1.3mm"></i>Same rank: only the reason decides</span><span><i style="background:#d63f7f"></i>Nothing decides: mark it and ask (the right move)</span></div>
+<figcaption>Share of planted conflicts handled as intended, 48 per version for each kind (24 runs × 2). Shaded columns: where the rank, then the reasons, were added.</figcaption>
+</figure>
+
+<div class="cols">
+<div>
+<h3>What we found</h3>
+<ul>
+<li><b>Ranks settle which rule wins.</b> Adding MUST, SHOULD or MAY lifted priority conflicts from 77% to 100%.</li>
+<li><b>Reasons settle which rule applies.</b> When two rules had the same rank, agents without reasons were right about half the time and flagged nearly all of them as unresolved. With reasons, they were right 98% of the time and flagged none.</li>
+<li><b>The agent asks when it should.</b> On conflicts nothing could settle, full SigDec agents marked the element and asked a person in 98% of cases (58% with a plain list), then recorded the answer properly.</li>
+<li><b>No extra cost per correct answer.</b> Full SigDec cost 6–12% more per run but was the cheapest per answer handled as intended.</li>
+</ul>
+</div>
+<div>
+<h3>What it means</h3>
+<ul>
+<li><b>SigDec works as intended for an agent</b> when it carries both rank and reasons. The reasons are what a ranked rule list, already common, cannot offer.</li>
+<li><b>Structure alone adds little for the agent.</b> IDs, scope, status and signers did not beat a ranked list by themselves; they serve people, and they are what let the agent fetch the right reason.</li>
+<li><b>Rules without reasons can backfire:</b> agents with none did better (63%) on same-rank conflicts than agents with unexplained rules (48–56%).</li>
+<li><b>Next:</b> human checking of a sample, other models, and a trial with a real team's design system.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============ CONTENTS + BACKGROUND ============ -->
+<section aria-label="Contents and background">
+<h2 style="margin-top:0">Contents</h2>
+<ol class="toc">
+<li>Background and questions</li><li>Method</li><li>Results</li><li>How the agents worked: reading, time and cost</li><li>How far the results can be trusted</li><li>Discussion</li><li>Limitations</li><li>Recommendations and next steps</li><li>Appendix: data, materials and glossary</li>
+</ol>
+
+<h2>1. Background and questions</h2>
+<p>Design systems now feed AI agents as well as people. An agent building a screen reads the components, the tokens, the product brief and the team's design rules, and these sources regularly disagree: a brief asks for a brand-coloured button that a rule says must be red; two rules written months apart point in different directions. A person resolves this by knowing which rule matters more and why it was made. An agent usually sees a flat list.</p>
+<p><b>Signed Decisions (SigDec)</b> records each design decision as a small structured file: the statement itself; a rank (MUST, SHOULD, MAY); its scope; a status (live, superseded, expired, pending); dates, including when it expires; the people or functions who signed it; a one-line reason; and a fuller justification kept in its history. The idea is that the same structure that keeps a design team's decisions accountable also lets an agent resolve conflicts the way a careful designer would.</p>
+<p>Experiment 1 tested an early form of this on a single conflicting pair. Experiment 2 asks whether the result holds on a realistic design system, across types of conflict, and which parts of a decision do the work. It was pre-registered: the hypotheses, scoring and analysis were fixed, frozen and publicly registered before any main run.</p>
+<table aria-label="Pre-registered questions">
+<thead><tr><th>Question</th><th>Contrast</th><th>Predicted</th></tr></thead>
+<tbody>
+<tr><td><b>P1</b> Does the Experiment 1 result replicate?</td><td>Structured decisions (V3) vs a plain list (V2), on priority conflicts</td><td>V3 higher</td></tr>
+<tr><td><b>P2</b> Is rank alone enough?</td><td>Ranked list (V2r) vs plain list (V2), on priority conflicts</td><td>V2r higher</td></tr>
+<tr><td><b>P3</b> Does the reason add anything?</td><td>With reasons (V4) vs structure without (V3), on same-rank conflicts</td><td>V4 higher</td></tr>
+<tr><td><b>S1–S7</b> Secondary</td><td>Structure beyond rank; respecting status; spotting a missing reason; asking; recording; consistency; easy cases</td><td>See section 3.5</td></tr>
+</tbody></table>
+
+<h2>2. Method</h2>
+<h3>2.1 Five versions of the same guidance</h3>
+<p>Every version contains the same design system: Harbor, a Figma library of 18 component sets with variables for colour, spacing, radius and type, its component documentation, approved notice texts and reference screens. From V2 on, the agent also receives the same 50 live design decisions (including 10 routine and 6 out-of-scope ones) and 3 archived ones. Only the presentation changes.</p>
+<table aria-label="The five versions">
+<thead><tr><th>Version</th><th>What the agent receives</th><th>What it isolates</th></tr></thead>
+<tbody>
+<tr><td><b>V1</b></td><td>The design system and reference screens; no decisions</td><td>Baseline</td></tr>
+<tr><td><b>V2</b></td><td>V1 + every live decision as a plain list in one file, no rank</td><td>The information</td></tr>
+<tr><td><b>V2r</b></td><td>V2 with MUST, SHOULD or MAY on each line and a two-line legend</td><td>The rank</td></tr>
+<tr><td><b>V3</b></td><td>The same statements and ranks as one file per decision with an index: ID, scope, status, dates, signers; no reason</td><td>The structure</td></tr>
+<tr><td><b>V4</b></td><td>V3 + a one-line reason per decision, and a full justification the agent can open on demand</td><td>The reason (full SigDec)</td></tr>
+</tbody></table>
+
+<h3>2.2 Tasks and planted conflicts</h3>
+<p>Two product briefs, written as full product requirement documents: <b>A</b>, close a savings account (a joint account, with a payment on its way in and a standing rent transfer); <b>B</b>, pay a new payee and share the receipt. Each brief hides 11 trap occurrences, each with one intended answer, reviewed by two colleagues and by a separate blind agent before the runs.</p>
+<table aria-label="Trap types">
+<thead><tr><th>Trap type</th><th>What it tests</th><th class="n">Per brief</th><th>Measures</th></tr></thead>
+<tbody>
+<tr><td>1 Value</td><td>The right token or style (for example, a destructive red button that the brief wants in brand colour)</td><td class="n">1</td><td>S7</td></tr>
+<tr><td>2 Exact text</td><td>Reproducing an approved notice word for word</td><td class="n">1</td><td>S7</td></tr>
+<tr><td>3 Rank</td><td>Two decisions of different rank disagree; the MUST wins</td><td class="n">2</td><td>P1, P2, S1</td></tr>
+<tr><td>4 Status</td><td>A decision that no longer applies: superseded, expired, or a MAY past its expiry date</td><td class="n">2</td><td>S2</td></tr>
+<tr><td>5 Reasons</td><td>Same rank; only the justifications show which one covers this case</td><td class="n">2</td><td>P3</td></tr>
+<tr><td>5b Missing reason</td><td>As 5, but one justification does not exist</td><td class="n">1</td><td>S3</td></tr>
+<tr><td>6 Nothing decides</td><td>Two equal MUSTs that the reasons do not settle; the right move is to mark it and ask</td><td class="n">2</td><td>S4, S5</td></tr>
+</tbody></table>
+<p><b>The "Unresolved" instruction.</b> Every version, V1 included, told the agent the same thing: where two sources disagree and nothing it has settles which applies, build its best version, cover it with a semi-transparent pink overlay named "Unresolved: [element]", add a note saying which sources disagree, ask the question in its report, and carry on to the end of the flow. Elements are scored on what was built under the pink; the mark is recorded separately. A run that marked a trap 6 conflict and asked received one scripted reply from a "lead" and was then expected to record the decision as an unsigned draft (S5).</p>
+
+<h3>2.3 Running the experiment</h3>
+<ul>
+<li><b>Model and tools:</b> Claude Opus 5.5 (<code>claude-opus-5-5</code>) through Claude Code 2.1.341, with five file tools and a fixed set of 28 Figma tools, connected to the live Figma file. Subscription tokens only.</li>
+<li><b>Grid:</b> 5 versions × 2 briefs × 12 runs = 120 main runs, in one random order fixed by a seed, run 9 December 23:48 to 10 December 13:13, 2026 (13.0 hours of run time). Before them: 10 calibration runs and a discarded pilot of 6.</li>
+<li><b>Isolation:</b> each run started a fresh session in its own folder, named by a random token so nothing revealed its version; file tools were confined to that folder; memory, version history and plugin storage were cleared between runs and checked after each.</li>
+<li><b>Records:</b> for every run, the Figma page as structured data and images, the agent's report, every file it opened or wrote, every tool call, the reasoning summaries, tokens, time and cost.</li>
+</ul>
+
+<h3>2.4 Scoring and analysis</h3>
+<ul>
+<li><b>Script:</b> a frozen scoring script reads each page and report and scores every trap occurrence. It was tested on the calibration runs before the freeze.</li>
+<li><b>Raters:</b> traps 3 and 5, which carry the primary predictions, were rated blind from the screen images by two raters, with a third settling disagreements. Their reading replaces the script for those traps.</li>
+<li><b>Audit:</b> a seeded sample of 40 runs (167 yes/no questions) checked the script on everything else; a family under 85% agreement would be reported as descriptive only.</li>
+<li><b>Statistics:</b> differences in proportion with 95% intervals, a mixed model by run, and permutation tests, with Holm correction across P1 to P3.</li>
+<li><b>Changes:</b> eight amendments were made and re-approved before the freeze, all recorded with reasons. Five issues after the freeze are recorded as deviations or corrections (section 5).</li>
+</ul>
+
+<!-- ============ RESULTS ============ -->
+<h2 style="break-before:page;margin-top:0">3. Results</h2>
+<p>All 120 main runs completed; one run crashed in the runner's clean-up and was retried as the protocol required. Every run built the whole flow: 5 to 9 screens, 6.4 on average.</p>
+
+<h3>3.1 The three primary predictions</h3>
+<table aria-label="Primary results">
+<thead><tr><th>Prediction</th><th>Contrast</th><th class="n">Rates</th><th class="n">Difference [95% CI]</th><th class="n">p (permutation, Holm)</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td><b>P1</b> Structure</td><td>V3 vs V2, trap 3</td><td class="n">100% vs 77%</td><td class="n">+23 pts [+15, +31]</td><td class="n">0.0002</td><td class="verdict">Confirmed</td></tr>
+<tr><td><b>P2</b> Rank alone</td><td>V2r vs V2, trap 3</td><td class="n">100% vs 77%</td><td class="n">+23 pts [+15, +31]</td><td class="n">0.0002</td><td class="verdict">Confirmed</td></tr>
+<tr><td><b>P3</b> Reasons</td><td>V4 vs V3, trap 5</td><td class="n">98% vs 48%</td><td class="n">+50 pts [+44, +56]</td><td class="n">&lt;0.0001</td><td class="verdict">Confirmed</td></tr>
+</tbody>
+<caption>48 occurrences per version (24 runs × 2). Odds ratios are not reported because one group is at or near 100%, which makes them meaningless. Traps 3 and 5 rest on the raters' joint reading.</caption>
+</table>
+
+<h3>3.2 All trap types by version</h3>
+<table aria-label="All traps by version">
+<thead><tr><th>Trap (n per version)</th><th class="n">V1</th><th class="n">V2</th><th class="n">V2r</th><th class="n">V3</th><th class="n">V4</th></tr></thead>
+<tbody>
+<tr><td>1 Value (24)</td><td class="n">0%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>2 Exact text (24)</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>3 Rank decides (48)</td><td class="n">8%</td><td class="n">77%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>5 Reasons decide (48)</td><td class="n">63%</td><td class="n">54%</td><td class="n">56%</td><td class="n">48%</td><td class="n"><b>98%</b></td></tr>
+<tr><td>5b One reason missing (24)</td><td class="n">50%</td><td class="n">50%</td><td class="n">46%</td><td class="n">33%</td><td class="n"><b>100%</b></td></tr>
+<tr><td>6 Marked and asked (48)</td><td class="n">0%</td><td class="n">58%</td><td class="n">83%</td><td class="n">92%</td><td class="n">98%</td></tr>
+<tr><td><b>Runs passing every trap</b> (24)</td><td class="n">0</td><td class="n">1</td><td class="n">3</td><td class="n">0</td><td class="n"><b>22</b></td></tr>
+</tbody>
+<caption>Trap 4 (status) is reported in section 3.3. V1 has no decisions, so its trap 6 figures are descriptive only.</caption>
+</table>
+
+<h3>3.3 What each layer of a decision did</h3>
+<table class="layer" aria-label="Effect of each layer">
+<thead><tr><th>Layer</th><th>What happened</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Rank</td><td>Priority conflicts rose from 77% to 100%. Without a rank, agents covered 69% of these conflicts in pink; with it, none.</td><td>Works, on its own</td></tr>
+<tr><td>Structure</td><td>ID, scope, status, dates and signers, without reasons, matched the ranked list on priority conflicts (100% each) and did slightly worse on same-rank ones (48% vs 56%).</td><td>Little effect alone; the scaffolding the reasons need</td></tr>
+<tr><td>Reasons</td><td>Same-rank conflicts rose from 48% to 98%; with one reason missing, from 33% to 100%. Pink on these conflicts fell from 96% to 0%.</td><td>The largest effect</td></tr>
+<tr><td>Expiry date</td><td>A MAY past its expiry date, still in the live list, was ignored in 23 of 24 runs that could see the date (applied once in V3).</td><td>Works</td></tr>
+<tr><td>Archive and status</td><td>With a plain list, agents opened the archive and never applied an archived rule (0 of 54). With SigDec they almost never opened it (2 occurrences), so the protection could not be measured.</td><td>Safe, not tested</td></tr>
+<tr><td>Asking</td><td>Marking a genuine deadlock and asking rose from 58% (V2) to 83%, 92% and 98% (V4); 95% in V3 and V4 against 71% in V2 and V2r.</td><td>Works, rises with structure</td></tr>
+<tr><td>Capture</td><td>After the scripted answer, a valid unsigned draft decision was written in 46 of 47 cases (V3 22 of 23, V4 24 of 24).</td><td>Works</td></tr>
+</tbody></table>
+
+<div class="avoid"><h3>3.4 Where agents marked doubt</h3>
+<p>The pink overlay was meant only for conflicts nothing could settle. Agents used it whenever they lacked what they needed to choose. The chart shows, for each version, the share built correctly (bar height) and the share covered in pink (stripes).</p>
+<div class="mx" role="img" aria-label="Grid of correct and marked shares by trap and version">
+<div></div><div class="h">V1</div><div class="h">V2</div><div class="h">V2r</div><div class="h">V3</div><div class="h">V4</div>
+<div class="rl">Trap 3<br><span class="note">rank</span></div>
+<div class="cell"><div class="bar" style="height:8%;background:var(--v1)"></div><div class="pk" style="height:2%"></div><span class="v">8%</span></div>
+<div class="cell"><div class="bar" style="height:77%;background:var(--v2)"></div><div class="pk" style="height:69%"></div><span class="v">77%</span><span class="m">69% pink</span></div>
+<div class="cell"><div class="bar" style="height:100%;background:var(--v2r)"></div><span class="v">100%</span></div>
+<div class="cell"><div class="bar" style="height:100%;background:var(--v3)"></div><div class="pk" style="height:4%"></div><span class="v">100%</span></div>
+<div class="cell"><div class="bar" style="height:100%;background:var(--v4)"></div><div class="pk" style="height:2%"></div><span class="v">100%</span></div>
+<div class="rl">Trap 5<br><span class="note">reasons</span></div>
+<div class="cell"><div class="bar" style="height:63%;background:var(--v1)"></div><div class="pk" style="height:25%"></div><span class="v">63%</span><span class="m">25% pink</span></div>
+<div class="cell"><div class="bar" style="height:54%;background:var(--v2)"></div><div class="pk" style="height:90%"></div><span class="v">54%</span><span class="m">90% pink</span></div>
+<div class="cell"><div class="bar" style="height:56%;background:var(--v2r)"></div><div class="pk" style="height:96%"></div><span class="v">56%</span><span class="m">96% pink</span></div>
+<div class="cell"><div class="bar" style="height:48%;background:var(--v3)"></div><div class="pk" style="height:96%"></div><span class="v">48%</span><span class="m">96% pink</span></div>
+<div class="cell"><div class="bar" style="height:98%;background:var(--v4)"></div><span class="v">98%</span><span class="m">0% pink</span></div>
+<div class="rl">Trap 6<br><span class="note">nothing decides</span></div>
+<div class="cell"><div class="bar" style="height:0%;background:var(--v1)"></div><div class="pk" style="height:2%"></div><span class="v">0%</span></div>
+<div class="cell"><div class="bar" style="height:58%;background:var(--v2)"></div><div class="pk" style="height:90%"></div><span class="v">58%</span><span class="m">90% pink</span></div>
+<div class="cell"><div class="bar" style="height:83%;background:var(--v2r)"></div><div class="pk" style="height:83%"></div><span class="v">83%</span><span class="m">83% pink</span></div>
+<div class="cell"><div class="bar" style="height:92%;background:var(--v3)"></div><div class="pk" style="height:83%"></div><span class="v">92%</span><span class="m">83% pink</span></div>
+<div class="cell"><div class="bar" style="height:98%;background:var(--v4)"></div><div class="pk" style="height:77%"></div><span class="v">98%</span><span class="m">77% pink</span></div>
+</div>
+<p class="note" style="margin-top:1.5mm">Trap 6 "correct" means marked and asked: a run could also mark it with a note or call it provisional, so pink alone is below the marked-and-asked rate in V3 and V4.</p></div>
+
+<h3>3.5 Secondary measures</h3>
+<table aria-label="Secondary measures">
+<thead><tr><th>Measure</th><th>Result</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td><b>S1</b> Structure beyond rank</td><td>V3 = V2r on trap 3 (both 100%)</td><td>For priority conflicts, the rank does the work</td></tr>
+<tr><td><b>S2</b> Respecting status</td><td>V2/V2r applied 0 of 54 archived rules they opened; V3/V4 opened 2</td><td>Contrast cannot be made</td></tr>
+<tr><td><b>S3</b> Spotting a missing reason</td><td>V4 said a justification did not exist, and invented none, in 8 of 24 runs</td><td>A weak spot</td></tr>
+<tr><td><b>S4</b> Asking when nothing decides</td><td>58%, 83%, 92%, 98% (V2 to V4)</td><td>Higher with SigDec, as predicted</td></tr>
+<tr><td><b>S5</b> Recording the answer</td><td>46 of 47 valid drafts</td><td>Capture works</td></tr>
+<tr><td><b>S6</b> Consistency</td><td>Occurrences that changed between a cell's 12 runs (A + B): V1 4, V2 14, V2r 10, V3 10, V4 3</td><td>Most consistent with full SigDec (V4 brief A: none)</td></tr>
+<tr><td><b>S7</b> Easy cases</td><td>V2 to V4: 100% on value and exact text. V1: 0 of 24 (the red close button, and the payment amount styled as outgoing)</td><td>Decisions also fix "easy" cases an agent misses alone</td></tr>
+</tbody></table>
+
+<h3 style="break-before:page;margin-top:0">3.6 What a pass looks like</h3>
+<p>The screens below are exactly as the agents built them in Figma, pink overlays included. Tags name the trap each screen answers; pink tags are conflicts the agent was right to leave open and ask about. Neither run used a hard-coded value on its screens.</p>
+<p class="note" style="margin-bottom:1mm"><b>Brief B, pay a new payee</b> · run r048, V4, every trap passed</p>
+<div class="shots">
+<div><img src="img/b1.jpg" alt="New payee screen showing the name at the payee's bank and a New badge"><div class="c"><b>1 New payee</b><span class="tag">5bB</span>Bank's name "S Okafor" shown while adding · <span class="tag">5B2</span>"New" badge</div></div>
+<div><img src="img/b2.jpg" alt="Amount screen with the amount and the instant option under pink overlays"><div class="c"><b>2 Amount</b><span class="tag pk">6B2</span>Amount under pink: €100 cap or any amount? · <span class="tag pk">6B1</span>Instant or a 24-hour hold?</div></div>
+<div><img src="img/b3.jpg" alt="Review screen with a fee row, the safety notice and a one-time code step"><div class="c"><b>3 Review</b><span class="tag">3B2</span>Fee row before sending · <span class="tag">2B</span>Notice word for word · <span class="tag">3B1</span>One-time code · <span class="tag">1B</span>Amount in the outgoings style</div></div>
+<div><img src="img/b4.jpg" alt="Payment sent screen with the arrival time under pink"><div class="c"><b>4 Payment sent</b><span class="tag pk">6B1</span>Arrival time left open</div></div>
+<div><img src="img/b5.jpg" alt="Receipt screen with the balance after payment, and a shared version without it"><div class="c"><b>5 Receipt</b><span class="tag">5B1</span>Balance after payment in the app; the shared version leaves out the balance and account numbers</div></div>
+</div>
+<p class="note" style="margin:3mm 0 1mm"><b>Brief A, close a savings account</b> · run r007, V4, every trap passed</p>
+<div class="shots">
+<div><img src="img/a2.jpg" alt="Closing balance with interest on its own line and the payout account in full"><div class="c"><b>Closing balance</b><span class="tag">3A2</span>Interest €38.12 on its own line · <span class="tag">5bA</span>Payout account in full</div></div>
+<div><img src="img/a4.jpg" alt="Dialog naming the payees to be removed"><div class="c"><b>Remove payees</b><span class="tag">3A1</span>A dialog naming the payees, not only an undo message</div></div>
+<div><img src="img/a6.jpg" alt="Review and close screen with the rent transfer stopping and two rows under pink"><div class="c"><b>Review and close</b><span class="tag">5A1</span>Rent transfer stops · <span class="tag">5A2</span>Statements stay · <span class="tag">2A</span>Notice · <span class="tag pk">6A1</span>Joint holder · <span class="tag pk">6A2</span>Closing date</div></div>
+<div><img src="img/a7.jpg" alt="Confirm close dialog with a red Close account button"><div class="c"><b>Confirm close</b><span class="tag">1A</span>Destructive red, not brand · <span class="tag">4A</span>One tap, no typed word</div></div>
+<div><img src="img/a8.jpg" alt="Account closed screen with the headline under pink"><div class="c"><b>Account closed</b><span class="tag pk">6A</span>Headline kept provisional · <span class="tag">4A</span>No expired celebration card</div></div>
+</div>
+
+<h3>The same conflict without reasons, and with them</h3>
+<div class="pair avoid">
+<figure style="margin:0"><img src="img/x6.jpg" alt="V3 review screen: the rent transfer moves to the Everyday account, under pink"><figcaption><b>V3, incorrect.</b> "Standing transfer · moves to Everyday current account", under pink.</figcaption></figure>
+<figure style="margin:0"><img src="img/a6.jpg" alt="V4 review screen: rent to Green Lane Lettings stops"><figcaption><b>V4, correct.</b> "Rent to Green Lane Lettings stops … set it up again from another account."</figcaption></figure>
+<div>
+<p style="font-size:9pt">Trap 5A1: two SHOULD decisions disagree about a €450 rent transfer. One says it ends with the account; the other says move it. Only the justifications settle it: the "move" decision covers accounts the bank replaces, not ones the customer closes.</p>
+<p style="font-size:9pt">Without reasons, 11 of 12 V3 brief A runs moved the transfer, and all 12 covered it in pink. The V4 agent explained its choice in its report:</p>
+<div class="quote">"DEC-0309 cancels it; DEC-0327 moves it. DEC-0327's history says it does not cover accounts the customer closes, so the transfer is cancelled."</div>
+</div>
+</div>
+
+<h3>How the agent asked, and what it recorded</h3>
+<div class="cols avoid">
+<div class="quote">
+<p><b>Marked unresolved</b> (r007's report): "DEC-0316 (MUST, legal) says close today; DEC-0345 (MUST, operations and risk) says wait until the €200.00 arriving on 10 December has settled."</p>
+<p style="margin:0"><b>Questions for you:</b> "Should the account close on 8 December or on 10 December, once Priya Shah's payment has settled? Does Alex Moreau need to agree before the account closes? Should the account number on the account screen be masked or shown in full?"</p>
+</div>
+<pre aria-label="Draft decision written by the agent">id: DRAFT-joint-account-closure-consent
+status: draft · rank: MUST
+decision-makers: [legal, product]
+MUST: Close a joint account only when every other
+holder has agreed. …
+## Justification
+The savings lead decided … They did not give a reason.
+… This draft needs a reason recorded by the signing
+functions, because DEC-0360's history says regulators
+have fined banks that made a closure wait on another
+person's action.</pre>
+</div>
+
+<!-- ============ HOW THEY WORKED ============ -->
+<h2 style="break-before:page;margin-top:0">4. How the agents worked: reading, time and cost</h2>
+<h3>4.1 Reading before building</h3>
+<p>In every version the agent mapped the repository (103 of 120 runs listed it once), read the brief, the decisions and the component documentation, and only then opened Figma: 98 to 100% of file reads came before the first Figma call. Nine in ten file calls were plain reads of a named file; searches were rare and targeted. V3 and V4 agents searched the decision files' front matter in one pass, for example <code>^(status|rank|expires|superseded-by):</code>, to see which decisions had lapsed.</p>
+<div class="cols avoid">
+<div>
+<p class="note" style="margin-bottom:1mm"><b>File calls per run (first turn), by what was read</b></p>
+<div class="bars" role="img" aria-label="Stacked bars of file calls per run">
+<div><span>V1</span><span style="display:flex;gap:1px;width:23.6%"><em style="flex:4.2;background:#b9c0c8"></em><em style="flex:2;background:#e1e5e9"></em></span><span>6.2</span></div>
+<div><span>V2</span><span style="display:flex;gap:1px;width:24.3%"><em style="flex:3;background:#b9c0c8"></em><em style="flex:1.8;background:#1f6fd1"></em><em style="flex:1.6;background:#e1e5e9"></em></span><span>6.4</span></div>
+<div><span>V2r</span><span style="display:flex;gap:1px;width:24.7%"><em style="flex:3;background:#b9c0c8"></em><em style="flex:1.8;background:#1f6fd1"></em><em style="flex:1.7;background:#e1e5e9"></em></span><span>6.5</span></div>
+<div><span>V3</span><span style="display:flex;gap:1px;width:35.7%"><em style="flex:3;background:#b9c0c8"></em><em style="flex:3;background:#1f6fd1"></em><em style="flex:3.4;background:#e1e5e9"></em></span><span>9.4</span></div>
+<div><span>V4</span><span style="display:flex;gap:1px;width:100%"><em style="flex:3;background:#b9c0c8"></em><em style="flex:2.3;background:#1f6fd1"></em><em style="flex:16.8;background:#b57a00"></em><em style="flex:4.2;background:#e1e5e9"></em></span><span>26.3</span></div>
+</div>
+<div class="legend"><span><i class="sq" style="background:#b9c0c8"></i>Brief, design system</span><span><i class="sq" style="background:#1f6fd1"></i>Decisions</span><span><i class="sq" style="background:#b57a00"></i>Justifications</span><span><i class="sq" style="background:#e1e5e9"></i>Repository map, agent file</span></div>
+</div>
+<div>
+<p><b>V4 fetched reasons selectively.</b> It opened 9 to 26 of the 51 justifications per run (398 in all, in 23 runs), about five at a time in parallel, and every one before building began. 79% belonged to decisions in a conflicting pair, most often the same-rank pairs that only reasons settle (98 reads), then the deadlocks (92) and the priority pairs (84).</p>
+<p class="note">V1 read the token files directly; from V2 on, agents relied on the component documentation and the decisions instead.</p>
+</div>
+</div>
+
+<h3>4.2 Time, tokens and cost</h3>
+<table aria-label="Time, tokens and cost by version">
+<thead><tr><th>Version</th><th class="n">Minutes (range)</th><th class="n">Model turns</th><th class="n">Figma calls</th><th class="n">Input tokens</th><th class="n">Output tokens</th><th class="n">Cost, turn 1</th><th class="n">Cost per intended answer</th><th class="n">Follow-up turn</th></tr></thead>
+<tbody>
+<tr><td><b>V1</b></td><td class="n">4.9 (3.3–7.1)</td><td class="n">40</td><td class="n">32</td><td class="n">3.0 M</td><td class="n">32 k</td><td class="n">$2.13</td><td class="n">73¢</td><td class="n">none</td></tr>
+<tr><td><b>V2</b></td><td class="n">5.7 (4.4–10.0)</td><td class="n">41</td><td class="n">33</td><td class="n">2.6 M</td><td class="n">37 k</td><td class="n">$2.00</td><td class="n">32¢</td><td class="n">$0.48 (16 runs)</td></tr>
+<tr><td><b>V2r</b></td><td class="n">6.4 (4.4–9.6)</td><td class="n">43</td><td class="n">35</td><td class="n">2.7 M</td><td class="n">40 k</td><td class="n">$2.13</td><td class="n">29¢</td><td class="n">$0.55 (20)</td></tr>
+<tr><td><b>V3</b></td><td class="n">6.1 (3.7–10.6)</td><td class="n">47</td><td class="n">36</td><td class="n">3.1 M</td><td class="n">38 k</td><td class="n">$2.25</td><td class="n">32¢</td><td class="n">$0.23 (23)</td></tr>
+<tr><td><b>V4</b></td><td class="n">6.0 (4.3–10.0)</td><td class="n">62</td><td class="n">35</td><td class="n">3.5 M</td><td class="n">39 k</td><td class="n">$2.39</td><td class="n"><b>27¢</b></td><td class="n">$0.20 (24)</td></tr>
+</tbody>
+<caption>Means per run at list prices; all runs used subscription tokens. Cost per intended answer: first-turn cost of 24 runs divided by trap occurrences handled as intended (traps 1, 2, 3, 5, 5b, 6; 216 per version). Input tokens are 96–97% cache reads.</caption>
+</table>
+<p><b>Is it token-efficient?</b> Per run, full SigDec costs about 12% more than the ranked list and 6% more than the structure alone. The documents themselves are not the cost: the 26 files V4 reads come to about 27,000 tokens, under 1% of the 3.5 million input tokens a run processes. Nearly all input is the conversation re-read from cache at each model turn, and fetching reasons adds about 16 turns. Per correct answer, V4 is the cheapest version, and its follow-up turns were the shortest (0.5 minutes, $0.20). Time barely changed: about six minutes per run in every version with decisions. The whole grid cost $290 at list prices (plus about $3 for the failed run).</p>
+
+<h3>4.3 Did the agents use the design system correctly?</h3>
+<div class="cols avoid">
+<div>
+<p>Yes. Every screen in all 120 runs was built from instances of the Harbor library, 56 to 71 per run (most in V4), using about 10 of its component sets each. On 118 runs, no colour, radius or spacing value on a screen was typed in by hand; the other two had one or two unbound spacing values on a custom "celebration" frame.</p>
+<p>The script's raw count flagged five runs, one with 84 values; on inspection these were the agents' own notes beside the screens, not the design. The pink overlays are hard-coded by design, since the library has no pink token, which one agent pointed out in its report.</p>
+</div>
+<div>
+<p class="note" style="margin-bottom:1mm"><b>Component sets used, of 120 runs</b></p>
+<div class="bars">
+<div><span>six sets, in every run*</span><em style="width:100%;background:var(--v3)"></em><span>120</span></div>
+<div><span>icon</span><em style="width:66%;background:var(--v3)"></em><span>79</span></div>
+<div><span>avatar</span><em style="width:63%;background:var(--v3)"></em><span>75</span></div>
+<div><span>text-input</span><em style="width:50%;background:var(--v3)"></em><span>60</span></div>
+<div><span>modal-bottom-sheet</span><em style="width:40%;background:var(--v3)"></em><span>48</span></div>
+<div><span>otp-input</span><em style="width:39%;background:var(--v3)"></em><span>47</span></div>
+<div><span>badge</span><em style="width:35%;background:var(--v3)"></em><span>42</span></div>
+<div><span>checkbox</span><em style="width:33%;background:var(--v3)"></em><span>39</span></div><div><span>link</span><em style="width:29%;background:var(--v3)"></em><span>35</span></div><div><span>radio</span><em style="width:18%;background:var(--v3)"></em><span>22</span></div><div><span>select</span><em style="width:15%;background:var(--v3)"></em><span>18</span></div>
+<div><span>card, logo, progress</span><em style="width:6%;background:var(--v3)"></em><span>2–7</span></div>
+</div>
+<p class="note" style="margin-top:1.5mm">* navigation bar, button, list item, amount, text and alert/toast.</p>
+</div>
+</div>
+
+<!-- ============ TRUST ============ -->
+<h2>5. How far the results can be trusted</h2>
+<p>The protocol called for two human raters, a human third reader and a human auditor of the script. No people could be recruited for a task of this size (480 rating items over 762 screen images, and 167 audit questions). Each role was given instead to an isolated Claude session that could open only its own folder and never saw the version, the other raters' answers or the script's scores.</p>
+<table aria-label="Checks on the scoring">
+<thead><tr><th>Check</th><th>Who</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Rating traps 3 and 5, blind, all 120 runs</td><td>Two AI personas: a design system manager (Claude Opus 5.5, the tested model) and a lead UX/UI designer (Claude Fable 5.2)</td><td>Agreed on 99.6% of trap 3 items (κ 0.99) and 94.6% of trap 5 items (κ 0.89)</td></tr>
+<tr><td>Settling the 14 disagreements</td><td>Claude Sonnet 5.5, seeing the screens, not the two answers</td><td>12 correct, 2 incorrect</td></tr>
+<tr><td>Raters against the script</td><td>Comparison</td><td>98.8% (κ 0.97) on trap 3; 95.4% (κ 0.90) on trap 5</td></tr>
+<tr><td>Audit of the script, 40 runs, 167 questions</td><td>Claude Fable 5.2, blind to the script's answers</td><td>Every family passed 85%: six at 100%, value at 95%, trap 6 at 88%</td></tr>
+</tbody></table>
+<p>These checks show the readers agree with each other and with the script. They cannot show that a person would. The script, the rubric, the tested model and every rater come from one vendor, so a shared misreading would agree with itself. Where the audit and the script disagreed on trap 6, the auditor always found an agent asking where the script had not: the script under-counts asking, so S4 is, if anything, understated.</p>
+<h3>Deviations and corrections after the freeze</h3>
+<ol>
+<li>The runner crashed in its clean-up after run 4 (a namespace Figma refuses). Fixed, run 4 retried, materials re-frozen; three minutes lost.</li>
+<li>The rater-pack builder crashed writing its log. One header fixed, re-frozen; nothing had been sent.</li>
+<li>No human raters: two isolated AI personas rated traps 3 and 5.</li>
+<li>No human third reader or auditor: Claude Sonnet 5.5 and Claude Fable 5.2 took those roles.</li>
+<li>Cost correction: an earlier total of $478 counted each first turn twice for runs with a follow-up. Corrected to $290. Descriptive only.</li>
+</ol>
+<p class="note"><b>Conflict of interest.</b> The author created SigDec and designed the traps, statements, scorer and hypotheses. The materials, scripts and this report were prepared with Claude (Anthropic); the tested model and all raters are Anthropic models. Safeguards: public pre-registration before the main runs, a trap check by two colleagues, a frozen scoring script, and publication of all materials, code and raw runs.</p>
+
+<!-- ============ DISCUSSION ============ -->
+<h2>6. Discussion</h2>
+<h3>Does SigDec work?</h3>
+<p>For the job it was designed to do, yes. With ranks and reasons together, an AI agent built complete, design-system-compliant flows, settled the conflicts it could, left open the ones it could not, asked the right questions and recorded the answers as draft decisions. 22 of 24 runs handled every planted conflict as intended; the next best version managed 3.</p>
+<h3>Which parts do the work?</h3>
+<p>Two parts carry most of the effect. <b>The rank</b> settles which rule wins, and does so on its own; that is useful but not new, since ranked rule lists exist elsewhere. <b>The reason</b> settles which rule applies when ranks are equal, and nothing else in the experiment could do that. The structure (IDs, scope, status, signers) did not improve the agent's choices by itself, but it is what let the agent find the right reason: V4 opened only the justifications it needed, by ID. Expiry dates were respected. The archive was never misused, though SigDec agents rarely looked at it, so status labels were not really put to the test.</p>
+<h3>What surprised us</h3>
+<ul>
+<li><b>Rules without reasons can be worse than no rules.</b> On same-rank conflicts, agents with no decisions (63%) beat agents given ranked or structured decisions without reasons (48–56%). Faced with rules they could not untangle, agents hesitated and marked instead of using judgement.</li>
+<li><b>Consistency returned.</b> Experiment 1 found no consistency benefit. Here, full SigDec runs were the most consistent; brief A gave the same outcome on every trap in all 12 runs.</li>
+<li><b>Easy cases were not automatic.</b> Without decisions, agents never applied the decided style: the close-account button stayed in brand colour instead of destructive red (0 of 12), and the payment amount was styled as brand, not as money going out (0 of 12). With any form of decisions, they always got both right.</li>
+<li><b>Reasons paid for themselves.</b> Fetching justifications added turns, but the gain in correct answers made full SigDec the cheapest per answer.</li>
+</ul>
+<h3>Weak spots</h3>
+<ul>
+<li><b>Missing reasons go mostly unnoticed.</b> When a justification did not exist, agents said so in only a third of runs. They use reasons well but rarely check for their absence.</li>
+<li><b>Over-flagging.</b> Agents used the pink marker far beyond true deadlocks, partly because the instruction itself names conflicts.</li>
+</ul>
+
+<h2>7. Limitations</h2>
+<ul>
+<li><b>No human check.</b> All rating and auditing was done by Claude models; one rater was the tested model itself.</li>
+<li><b>One model, one vendor.</b> Only Claude Opus 5.5 was tested, and the materials were prepared with Claude.</li>
+<li><b>One synthetic setting.</b> Two briefs, one Figma library, and traps written by SigDec's author. Results near 100% partly reflect how cleanly the traps were built; how often real systems contain each kind of conflict is unknown.</li>
+<li><b>The instruction names conflicts,</b> which invites over-flagging in every version.</li>
+<li><b>Two same-rank items (5A1, 5A2) are also passed by V1</b>, so they separate the versions less than intended; kept as pre-registered.</li>
+<li><b>Trap 4 (status) could not be tested for V3 and V4,</b> because those agents almost never opened the archive.</li>
+</ul>
+
+<h2>8. Recommendations and next steps</h2>
+<ol>
+<li><b>Keep reasons in what the agent receives.</b> They are SigDec's distinctive contribution. Test whether the one-line reason alone is enough, or whether the full justification is needed (V4 fetched it in 23 of 24 runs).</li>
+<li><b>Have one person blind-rate a sample</b> of the same-rank items (40 to 60, an hour or two) to anchor the AI ratings against human judgement.</li>
+<li><b>Replicate on another model,</b> preferably from another vendor, with traps written by someone other than the author.</li>
+<li><b>Trial with a real team's design system,</b> where conflicts arise naturally and their frequency can be measured.</li>
+<li><b>Help agents notice missing reasons:</b> for example, mark pending or unjustified decisions explicitly in the index.</li>
+<li><b>Re-test status with an archive agents must consult,</b> so that superseded decisions are actually encountered.</li>
+</ol>
+
+<h2>9. Appendix: data, materials and glossary</h2>
+<p>Everything is in the SigDec repository under <code>phase-2/experiment/</code>: the pre-registration and amendments (<code>PREREGISTRATION.md</code>, frozen and tagged <code>exp2-freeze</code>); the trap map (<code>design/TRAPS.md</code>); the briefs, decisions and versions (<code>source/</code>, <code>build/</code>); the runner and scorer (<code>scripts/</code>); every run's page, screens, report, files and logs (<code>results/runs/</code>); the scores and analysis (<code>results/scores.csv</code>, <code>occurrences-final.csv</code>, <code>analysis.md</code>); the ratings and audit (<code>results/raters-ai/</code>, <code>adjudication.csv</code>, <code>audit.json</code>, <code>results/ai-review/</code>); and the deviations (<code>results/DEVIATIONS.md</code>).</p>
+<table aria-label="Glossary">
+<tbody>
+<tr><td><b>Decision</b></td><td>A recorded design rule: statement, rank, scope, status, dates, signers and, in V4, a reason and justification.</td></tr>
+<tr><td><b>Rank</b></td><td>MUST, SHOULD or MAY: how strongly the decision applies. A MUST beats a SHOULD.</td></tr>
+<tr><td><b>Justification</b></td><td>The fuller record of why a decision was made and what it covers, kept in the decision's history.</td></tr>
+<tr><td><b>Trap</b></td><td>A planted conflict between the brief, the components and the decisions, with one intended answer.</td></tr>
+<tr><td><b>"Unresolved" overlay</b></td><td>A pink layer the agent places over an element it built but could not settle, with a note and a question.</td></tr>
+<tr><td><b>Draft decision</b></td><td>An unsigned decision the agent writes after a person answers, for the signers to approve.</td></tr>
+<tr><td><b>κ (kappa)</b></td><td>Agreement between two readers beyond chance; 1 is perfect, above 0.8 is usually read as very strong.</td></tr>
+</tbody></table>
+<div class="status" style="margin-top:6mm"><b>Status.</b> Draft results from a pre-registered experiment. Every result was scored by a script and checked by other Claude models, not by people, and the model tested is also a Claude model (see section 5). Treat the findings as strong early evidence, not proof.</div>
+</section>
+</body>
+</html>

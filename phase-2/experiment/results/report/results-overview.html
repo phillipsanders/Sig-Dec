@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SigDec Experiment 2 results</title>
+<meta name="claude:search" content="A bilingual (English and French) illustrated results page for a pre-registered experiment on how an AI design agent uses signed design decisions when building banking flows in Figma. Explains in plain language how the experiment ran and what it found, with charts by version, unit charts of passing runs, layer-by-layer verdicts, a worked example of a planted conflict, real screens with the agents' pink Unresolved overlays, and breakdowns of reading, time, cost and design-system use. Reads like a research summary or results brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a results brief for design-system leaders, conclusion first in plain words, every caveat beside its number; English and French
+   IDEA a design review board: the agents' own pink "Unresolved" overlay becomes the mark for doubt everywhere, and real screens are pinned up as evidence
+   PICTURE a line chart across the five versions, then rows of squares, one per run, lighting up only for full SigDec
+   COLOUR white ground, ink #121212; trap 3 blue, trap 5 amber, trap 6 pink; versions on one blue ramp; pink stripes = marked unresolved
+   TYPE Source Serif 4 600 for headings, Inter for text and figures
+   LAYOUT sticky bar with sections and the language switch; ruled bands, text beside graphics; screens in a sideways strip; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#121212,#eceef0);--mute:light-dark(#5b6168,#a3a9b0);--rule:light-dark(#dfe3e7,#2c3137);--panel:light-dark(#f2f5f8,#1a1e23);--t3:light-dark(#257de0,#338ced);--t5:light-dark(#c98a00,#d28e05);--t6:light-dark(#e24d8b,#e24d8b);--pink:light-dark(#ff4f9a,#ff5fa5);--warn:light-dark(#fff1f6,#2a1820);--v1:light-dark(#84b9f3,#1757ac);--v2:light-dark(#519ced,#2370cd);--v2r:light-dark(#2370cd,#338ced);--v3:light-dark(#1757ac,#6aabf1);--v4:light-dark(#0e3d7e,#b6d5f8);--ok:light-dark(#0a7a3b,#4cc38a);--okbg:light-dark(#e6f4ec,#14271c);--g1:light-dark(#b9c0c8,#59626c);--g2:light-dark(#e1e5e9,#353b42);--off:light-dark(#e6eaee,#2a3036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[lang=fr] .en,html[lang=en] .fr{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);max-width:30ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--panel);padding:0 4px;border-radius:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--rule)}
+.band.tint{background:var(--panel)}
+.kicker{font-size:14px;color:var(--mute);margin-bottom:10px}
+.lede{font-size:clamp(17px,1.5vw,19px);margin-top:16px;max-width:62ch}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.bar-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar-top b{font-size:14px;white-space:nowrap}
+.nav{display:flex;gap:16px;overflow-x:auto;font-size:14px;flex:1;scrollbar-width:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;padding:4px 0}.nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:2px;flex:none}
+.lang button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--mute);padding:5px 12px;border-radius:999px;cursor:pointer;min-width:44px;min-height:32px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.nav a:focus-visible{outline:2px solid var(--t3);outline-offset:2px}
+@media(max-width:700px){.bar-top b{display:none}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));border-top:2px solid var(--ink);margin-top:26px}
+.figs div{padding:12px 14px 4px 0;border-right:1px solid var(--rule);margin-right:14px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 clamp(26px,3vw,34px)/1.1 Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:380px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Inter,sans-serif;fill:var(--mute)}
+svg .lab{font-weight:600;font-size:14px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.two.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.two,.two.even{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 24px;align-items:start;background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--ok);border-radius:8px;padding:22px 24px}
+.verdict .mark{width:56px;height:56px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font:700 28px Inter,sans-serif}
+.verdict h2{margin-bottom:6px}
+.verdict p{margin:0;font-size:17px}
+@media(max-width:600px){.verdict{grid-template-columns:minmax(0,1fr);padding:18px}.verdict .mark{width:44px;height:44px;font-size:22px}}
+.units{display:grid;gap:10px;margin-top:18px}
+.urow{display:grid;grid-template-columns:8.5em minmax(0,520px) 4.2em;gap:12px;align-items:center;font-size:14px}
+.urow .lbl b{display:block}.urow .lbl span{color:var(--mute);font-size:13px}
+.dots{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;max-width:520px}
+.dots i{aspect-ratio:1;border-radius:2px;background:var(--off)}
+.dots i.on{background:var(--c)}
+.urow .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.urow{grid-template-columns:minmax(0,1fr) 3.6em}.urow .lbl{grid-column:1/-1}.dots{gap:2px}}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:16px;margin-top:30px}
+.idea{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:18px 18px 14px;border-top:5px solid var(--c)}
+.idea svg{display:block;width:100%;height:auto;max-height:96px;margin-bottom:10px}
+.idea p{font-size:15px;margin:0}
+.idea .num{font:700 26px/1.1 Inter,sans-serif;margin:8px 0 6px}
+.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.flow li{position:relative;padding:0 20px 0 0}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:26px;right:6px;width:9px;height:9px;border-top:2px solid var(--g1);border-right:2px solid var(--g1);transform:rotate(45deg)}
+.flow .ic{width:60px;height:60px;border-radius:14px;background:var(--panel);display:grid;place-items:center;margin-bottom:10px}
+.flow .ic svg{width:34px;height:34px}
+.flow b{display:block;font-size:15px;margin-bottom:4px}
+.flow li>span{display:block;font-size:14px;color:var(--mute)}
+.flow em{font-style:normal;font:600 12px Inter,sans-serif;color:var(--mute);display:block;margin-bottom:2px}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 0}.flow li:nth-child(3)::after{display:none}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr);gap:16px}.flow li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 14px;padding:0}.flow li::after{display:none}.flow .ic{grid-row:span 4;margin:0}}
+.stairs{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:6px;background:var(--panel);border-left:6px solid var(--c)}
+.step b{font-size:18px}.step small{color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+.step:nth-child(2){margin-left:4%}.step:nth-child(3){margin-left:8%}.step:nth-child(4){margin-left:12%}.step:nth-child(5){margin-left:16%}
+@media(max-width:600px){.step{margin-left:0!important;grid-template-columns:2.8em minmax(0,1fr)}.step small{grid-column:2;text-align:left}}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr));gap:10px;margin-top:14px}
+.type{border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:14px;background:var(--bg);border-left:5px solid var(--g1)}
+.type b{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:2px}
+.type b span{color:var(--mute);font-weight:500;white-space:nowrap}
+.type.k3{border-left-color:var(--t3)}.type.k5{border-left-color:var(--t5)}.type.k6{border-left-color:var(--t6)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px 14px;align-items:stretch}
+.dcard{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--bg);font-size:15px}
+.dcard small{display:block;font:600 12px Inter,sans-serif;color:var(--mute);margin-bottom:4px;letter-spacing:.02em}
+.dcard.brief{grid-column:1/-1;background:var(--panel)}
+.dcard.reason{grid-column:1/-1;border:2px solid var(--t5)}
+.vs{align-self:center;font:700 14px Inter,sans-serif;color:var(--mute)}
+.rank{display:inline-block;font:700 11px Inter,sans-serif;padding:1px 6px;border-radius:3px;background:var(--panel);margin-right:6px}
+.outcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.outcome figure{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start;border-radius:8px;padding:10px;background:var(--panel)}
+.outcome img{width:96px;height:auto;border-radius:6px;border:1px solid var(--rule);display:block}
+.outcome figcaption{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:var(--panel);white-space:nowrap;margin-bottom:6px}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.no{background:color-mix(in srgb,var(--t5) 22%,var(--bg))}
+.chip.mid{background:var(--panel);color:var(--mute);border:1px solid var(--rule)}
+@media(max-width:600px){.demo{grid-template-columns:minmax(0,1fr)}.vs{justify-self:center}.outcome{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.yes{color:var(--ok);font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:14px}
+.layer{border:1px solid var(--rule);border-radius:8px;padding:16px;background:var(--bg)}
+.layer h3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.layer p{font-size:15px;margin:10px 0 0}
+.ba{display:grid;gap:6px;margin-top:12px}
+.ba div{display:grid;grid-template-columns:5.4em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:13px}
+.ba em{display:block;height:14px;border-radius:0 3px 3px 0;background:var(--c);min-width:3px}
+.ba span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ba span:first-child{color:var(--mute)}
+.mx{display:grid;grid-template-columns:9.5em repeat(5,minmax(0,1fr));gap:6px 8px;align-items:stretch}
+.mx .h{font-size:13px;color:var(--mute);font-weight:600;align-self:end}
+.mx .rl{font-size:14px;font-weight:600;align-self:center}
+.mx .rl span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cell{position:relative;height:88px;border-radius:5px;background:var(--panel);overflow:hidden}
+.cell .bar{position:absolute;left:0;right:0;bottom:0;background:var(--c)}
+.cell .pk{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--pink) 55%,transparent) 0 6px,color-mix(in srgb,var(--pink) 25%,transparent) 6px 12px);border-bottom:2px solid var(--pink)}
+.cell .v{position:absolute;left:6px;bottom:6px;font-weight:700;font-size:14px;background:var(--bg);color:var(--ink);padding:0 5px;border-radius:3px}
+.cell .m{position:absolute;right:6px;top:5px;font-size:12px;font-weight:600;background:var(--bg);color:var(--ink);padding:0 5px;border-radius:3px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:14px 0 4px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:600px){.mx{grid-template-columns:repeat(5,minmax(0,1fr))}.mx .rl{grid-column:1/-1;margin-top:8px}.mx .corner{display:none}.cell{height:70px}.cell .v{font-size:13px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:20px}
+.card{border-top:2px solid var(--ink);padding-top:10px}
+.card p{font-size:15px}
+.mini{display:grid;gap:4px;margin:10px 0 12px}
+.mini div{display:grid;grid-template-columns:2.8em minmax(0,1fr) 3.8em;gap:8px;align-items:center;font-size:13px}
+.mini em{display:block;height:10px;border-radius:0 3px 3px 0;background:var(--c)}
+.mini span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn-demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.btn-demo span{text-align:center;font:600 13px Inter,sans-serif;padding:10px 6px;border-radius:8px;color:#fff}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px;margin:18px 0 26px}
+.tier{background:var(--bg);border-radius:6px;padding:14px 16px;border:1px solid var(--rule)}
+.tier b{display:block;font-size:15px;margin-bottom:4px}
+.tier p{font-size:14px;margin:0}
+ol.dev{padding-left:1.2em;margin:0}ol.dev li{margin-bottom:8px;max-width:72ch}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:14px}
+.shot{scroll-snap-align:start;margin:0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.shot figcaption{font-size:13px;margin-top:8px}
+.shot figcaption b{display:block;font-size:14px;margin-bottom:4px}
+.shot ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.shot li{padding-left:3.4em;text-indent:-3.4em}
+.shot li code,.tag{display:inline-block;min-width:3em;text-indent:0;font:600 12px/1.6 Inter,sans-serif;padding:0 5px;border-radius:3px;background:var(--bg);color:var(--ink);margin-right:4px;text-align:center;border:1px solid var(--rule)}
+.tag.pk,.shot li code.pk{background:color-mix(in srgb,var(--pink) 28%,var(--bg));border-color:transparent}
+.quote{background:var(--bg);border-left:4px solid var(--t6);border-radius:0 6px 6px 0;padding:14px 18px;font-size:15px}
+.quote p{margin-bottom:8px}.quote ul{margin:4px 0 0;padding-left:1.2em}
+pre{overflow-x:auto;background:var(--bg);border-radius:6px;padding:14px 16px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.stackbar{display:grid;gap:8px;margin-top:10px}
+.sb{display:grid;grid-template-columns:3em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.sb .track{display:flex;height:22px;gap:2px}
+.sb .track i{display:block;height:100%;background:var(--c)}
+.sb .track i:first-child{border-radius:3px 0 0 3px}.sb .track i:last-child{border-radius:0 3px 3px 0}
+.sb span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px 24px;margin-top:20px}
+.facts div{border-top:1px solid var(--rule);padding-top:8px;font-size:15px}
+.facts b{display:block;font:600 22px/1.2 Inter,sans-serif;margin-bottom:2px}
+.hbars{display:grid;gap:5px;margin-top:8px}
+.hb{display:grid;grid-template-columns:12em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
+.hb em{display:block;height:12px;border-radius:0 3px 3px 0;background:var(--c,var(--v3))}
+.hb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.status{background:var(--warn);border-left:4px solid var(--pink);padding:14px 18px;border-radius:0 6px 6px 0;font-size:15px;max-width:none;color:var(--ink)}
+.status b{color:var(--t6)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}.hb{grid-template-columns:8em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar-top">
+<b>SigDec · <span class="en">Experiment 2</span><span class="fr">Expérience 2</span></b>
+<nav class="nav" aria-label="Sections" id="nav"></nav>
+<div class="lang" role="group" aria-label="Language / Langue">
+<button type="button" data-set="en" aria-pressed="true" lang="en">EN</button>
+<button type="button" data-set="fr" aria-pressed="false" lang="fr">FR</button>
+</div>
+</div>
+
+<header class="band" style="border-top:0">
+<div class="wrap">
+<p class="kicker"><span class="en">Signed Decisions (SigDec) · Experiment 2 · Draft results, 10 December 2026</span><span class="fr">Décisions signées (SigDec) · Expérience 2 · Résultats provisoires, 10&nbsp;décembre 2026</span></p>
+<h1><span class="en">Ranks settle which design rule wins. Reasons settle which rule applies.</span><span class="fr">Le rang tranche quelle règle l'emporte. La justification tranche quelle règle s'applique.</span></h1>
+<p class="lede en">We asked an AI agent to design two banking flows in Figma, 120 times, giving it the same design rules in five different forms, and hid conflicts in every brief. With full SigDec, rules that carry a rank and a written reason, it handled every conflict as intended in 22 of 24 runs. With the same rules but no reasons, 3 of 24 at best.</p>
+<p class="lede fr">Nous avons demandé à un agent IA de concevoir deux parcours bancaires dans Figma, 120&nbsp;fois, en lui donnant les mêmes règles de design sous cinq formes différentes, avec des conflits cachés dans chaque brief. Avec SigDec complet, des règles qui portent un rang et une justification écrite, il a traité chaque conflit comme prévu dans 22&nbsp;runs sur&nbsp;24. Avec les mêmes règles sans justification, 3 sur 24 au mieux.</p>
+<div class="figs">
+<div><b>22 / 24</b><span class="en">full-SigDec runs got every planted conflict right</span><span class="fr">runs SigDec complet sans faute sur tous les pièges</span></div>
+<div><b class="en">48 → 98%</b><b class="fr">48 → 98&nbsp;%</b><span class="en">right when only the reason can decide</span><span class="fr">de bonnes réponses quand seule la justification peut trancher</span></div>
+<div><b class="en">77 → 100%</b><b class="fr">77 → 100&nbsp;%</b><span class="en">right on priority conflicts, once a rank was added</span><span class="fr">sur les conflits de priorité, une fois le rang ajouté</span></div>
+<div><b class="en">98%</b><b class="fr">98&nbsp;%</b><span class="en">of true deadlocks flagged in pink and asked about</span><span class="fr">des vraies impasses signalées en rose, avec une question</span></div>
+<div><b class="en">27¢</b><b class="fr">0,27&nbsp;$</b><span class="en">per correct answer: the cheapest version</span><span class="fr">par bonne réponse&nbsp;: la version la moins chère</span></div>
+</div>
+<div class="fig" id="hero"><svg id="heroSvg" role="img"></svg><div class="tip" id="tip"></div></div>
+<p class="cap en">Share of planted conflicts handled as intended, by version (48 per version for each kind). Blue: two rules of different rank, the higher one should win. Amber: two rules of the same rank, only their reasons show which applies. Pink: nothing settles it, so the right move is to flag it and ask.</p>
+<p class="cap fr">Part des conflits piégés traités comme prévu, par version (48 par version pour chaque type). Bleu&nbsp;: deux règles de rangs différents, la plus forte doit l'emporter. Ambre&nbsp;: deux règles de même rang, seules leurs justifications disent laquelle s'applique. Rose&nbsp;: rien ne tranche, la bonne réponse est de signaler et de demander.</p>
+</div>
+</header>
+
+<section class="band tint" id="short"><div class="wrap">
+<div class="verdict">
+<div class="mark" aria-hidden="true">✓</div>
+<div>
+<h2><span class="en">Does SigDec work? Yes, with one qualification.</span><span class="fr">SigDec fonctionne-t-il&nbsp;? Oui, avec une nuance.</span></h2>
+<p class="en">The full version did what it was designed to do, almost perfectly. But not every layer pulls its weight for the agent: two of them, the rank and the reason, do most of the work. The other fields mostly serve the people who sign and maintain decisions.</p>
+<p class="fr">La version complète a fait ce pour quoi elle a été conçue, presque parfaitement. Mais toutes les couches ne pèsent pas autant pour l'agent&nbsp;: deux d'entre elles, le rang et la justification, font l'essentiel du travail. Les autres champs servent surtout aux personnes qui signent et maintiennent les décisions.</p>
+</div>
+</div>
+
+<h3 style="margin-top:32px"><span class="en">Runs that handled every planted conflict as intended</span><span class="fr">Runs qui ont traité tous les conflits piégés comme prévu</span></h3>
+<p class="cap" style="margin-top:0"><span class="en">One square per run, 24 per version.</span><span class="fr">Un carré par run, 24 par version.</span></p>
+<div class="units" id="units"></div>
+
+<div class="ideas">
+<div class="idea" style="--c:var(--t3)">
+<svg viewBox="0 0 240 90" aria-hidden="true"><rect x="4" y="14" width="96" height="62" rx="8" fill="none" stroke="var(--t3)" stroke-width="2"/><text x="18" y="50" style="font:700 16px Inter;fill:var(--t3);stroke:none">MUST</text><rect x="140" y="14" width="96" height="62" rx="8" fill="none" stroke="var(--g1)"/><text x="152" y="50" style="font:700 16px Inter;fill:var(--mute);stroke:none">SHOULD</text><text x="112" y="51" style="font:700 18px Inter;stroke:none;fill:var(--t3)">&gt;</text></svg>
+<h3><span class="en">The rank says which rule wins</span><span class="fr">Le rang dit quelle règle l'emporte</span></h3>
+<div class="num"><span class="en">77% → 100%</span><span class="fr">77&nbsp;% → 100&nbsp;%</span></div>
+<p class="en">When a MUST meets a SHOULD, the MUST wins. Adding MUST, SHOULD or MAY to each rule fixed every priority conflict.</p>
+<p class="fr">Quand un MUST rencontre un SHOULD, le MUST l'emporte. Ajouter MUST, SHOULD ou MAY à chaque règle a réglé tous les conflits de priorité.</p>
+</div>
+<div class="idea" style="--c:var(--t5)">
+<svg viewBox="0 0 240 90" aria-hidden="true"><rect x="4" y="4" width="96" height="44" rx="8" fill="none" stroke="var(--g1)"/><text x="16" y="31" style="font:700 14px Inter;fill:var(--mute);stroke:none">SHOULD</text><rect x="140" y="4" width="96" height="44" rx="8" fill="none" stroke="var(--g1)"/><text x="152" y="31" style="font:700 14px Inter;fill:var(--mute);stroke:none">SHOULD</text><text x="113" y="32" style="font:700 16px Inter;stroke:none;fill:var(--mute)">=</text><rect x="4" y="58" width="232" height="28" rx="6" fill="var(--t5)" fill-opacity=".18" stroke="var(--t5)" stroke-width="2"/><path d="M18 72h40" stroke="var(--t5)" stroke-width="3" stroke-linecap="round"/><path d="M66 72h110" stroke="var(--t5)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>
+<h3><span class="en">The reason says which rule applies</span><span class="fr">La justification dit quelle règle s'applique</span></h3>
+<div class="num"><span class="en">48% → 98%</span><span class="fr">48&nbsp;% → 98&nbsp;%</span></div>
+<p class="en">When two rules have the same rank, only the reason behind each shows which one covers this case. Without reasons it was a coin toss; with them, nearly perfect.</p>
+<p class="fr">Quand deux règles ont le même rang, seule leur justification montre laquelle couvre ce cas. Sans justification, c'était pile ou face&nbsp;; avec, presque parfait.</p>
+</div>
+<div class="idea" style="--c:var(--t6)">
+<svg viewBox="0 0 240 90" aria-hidden="true"><rect x="4" y="4" width="150" height="82" rx="8" fill="none" stroke="var(--g1)"/><rect x="16" y="16" width="126" height="18" rx="4" fill="var(--g2)"/><rect x="16" y="44" width="126" height="30" rx="4" fill="var(--pink)" fill-opacity=".4" stroke="var(--pink)" stroke-dasharray="4 3" stroke-width="2"/><circle cx="202" cy="45" r="28" fill="var(--t6)" fill-opacity=".15" stroke="var(--t6)" stroke-width="2"/><text x="195" y="53" style="font:700 22px Inter;stroke:none;fill:var(--t6)">?</text></svg>
+<h3><span class="en">When nothing decides, it asks</span><span class="fr">Quand rien ne tranche, il demande</span></h3>
+<div class="num"><span class="en">98% · 46 / 47</span><span class="fr">98&nbsp;% · 46 / 47</span></div>
+<p class="en">Where nothing in the material could settle a conflict, it built its best guess, covered it in pink and asked a person; then it wrote the answer down as a draft decision in 46 of 47 cases.</p>
+<p class="fr">Quand rien dans les documents ne pouvait trancher, il a construit sa meilleure option, l'a couverte de rose et a posé la question&nbsp;; puis il a consigné la réponse en projet de décision dans 46 cas sur&nbsp;47.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2><span class="en">How the experiment ran</span><span class="fr">Comment l'expérience s'est déroulée</span></h2>
+<p class="en">One AI model, one design system, two product briefs, five versions of the same rules. Every rule for scoring and analysis was fixed and publicly registered before the first run, so the results could not shape the rules.</p>
+<p class="fr">Un modèle d'IA, un design system, deux briefs produit, cinq versions des mêmes règles. Toutes les règles de notation et d'analyse ont été figées et enregistrées publiquement avant le premier run, pour que les résultats ne puissent pas les influencer.</p>
+<ol class="flow">
+<li><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="var(--v3)" stroke-width="2"><rect x="3" y="3" width="12" height="12" rx="2"/><rect x="19" y="3" width="12" height="12" rx="2"/><rect x="3" y="19" width="12" height="12" rx="2"/><circle cx="25" cy="25" r="6"/></svg></div><em>1</em><b><span class="en">A design system</span><span class="fr">Un design system</span></b><span class="en">Harbor: a Figma library of 18 components, with tokens for colour, spacing and type.</span><span class="fr">Harbor&nbsp;: une bibliothèque Figma de 18&nbsp;composants, avec des tokens de couleur, d'espacement et de typo.</span></li>
+<li><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="var(--v3)" stroke-width="2"><path d="M8 4h14l6 6v20H8z"/><path d="M12 14h12M12 19h12M12 24h8"/></svg></div><em>2</em><b><span class="en">50 design decisions</span><span class="fr">50 décisions de design</span></b><span class="en">The same 50 live decisions (plus 3 archived), presented five ways, from none at all to full SigDec.</span><span class="fr">Les mêmes 50&nbsp;décisions en vigueur (plus 3&nbsp;archivées), présentées de cinq façons, d'aucune à SigDec complet.</span></li>
+<li><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="var(--t5)" stroke-width="2"><path d="M4 6h11v22H4zM19 6h11v22H19z"/><path d="M7 12h5M7 17h5M22 12h5M22 17h5"/></svg></div><em>3</em><b><span class="en">Two briefs, 22 traps</span><span class="fr">Deux briefs, 22 pièges</span></b><span class="en">Close a savings account; pay a new payee. Each hides 11 conflicts with one intended answer.</span><span class="fr">Clôturer un compte épargne&nbsp;; payer un nouveau bénéficiaire. Chacun cache 11&nbsp;conflits avec une seule réponse attendue.</span></li>
+<li><div class="ic"><svg viewBox="0 0 34 34" fill="var(--v3)"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="27" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="27" cy="17" r="3"/><circle cx="7" cy="27" r="3"/><circle cx="17" cy="27" r="3"/><circle cx="27" cy="27" r="3" fill-opacity=".35"/></svg></div><em>4</em><b><span class="en">120 fresh runs</span><span class="fr">120 runs vierges</span></b><span class="en">Claude Opus 5.5 builds the whole flow in Figma, 12 times per version and brief, each in a clean, isolated session.</span><span class="fr">Claude Opus 5.5 construit tout le parcours dans Figma, 12&nbsp;fois par version et par brief, chaque fois dans une session propre et isolée.</span></li>
+<li><div class="ic"><svg viewBox="0 0 34 34"><rect x="4" y="8" width="26" height="18" rx="3" fill="var(--pink)" fill-opacity=".4" stroke="var(--pink)" stroke-dasharray="4 3" stroke-width="2"/><text x="13" y="22" style="font:700 12px Inter;fill:var(--t6);stroke:none">?</text></svg></div><em>5</em><b><span class="en">Pink for doubt</span><span class="fr">Du rose pour le doute</span></b><span class="en">Every version is told: if nothing settles a conflict, build your best guess, cover it in pink, and ask.</span><span class="fr">Chaque version reçoit la même consigne&nbsp;: si rien ne tranche, construire sa meilleure option, la couvrir de rose et demander.</span></li>
+<li><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke-width="2.4"><path d="M4 9l3 3 5-6M4 21l3 3 5-6" stroke="var(--ok)"/><path d="M17 9h13M17 21h13M17 30h9" stroke="var(--g1)"/></svg></div><em>6</em><b><span class="en">Scoring</span><span class="fr">Notation</span></b><span class="en">A frozen script scores every trap; two AI raters re-read the key traps blind from the screens; a third model audits a sample.</span><span class="fr">Un script figé note chaque piège&nbsp;; deux évaluateurs IA relisent à l'aveugle les pièges clés sur les écrans&nbsp;; un troisième modèle audite un échantillon.</span></li>
+</ol>
+
+<div class="two" style="margin-top:48px">
+<div>
+<h3><span class="en">Five versions of the same rules</span><span class="fr">Cinq versions des mêmes règles</span></h3>
+<p class="en">Each version adds one layer to the one before, so any difference between two neighbours comes from that layer alone. The design system is identical in all five.</p>
+<p class="fr">Chaque version ajoute une couche à la précédente&nbsp;: toute différence entre deux voisines vient donc de cette seule couche. Le design system est identique dans les cinq.</p>
+<p class="cap"><span class="en">Right: mean cost and time per run, first turn, at list prices. All runs used subscription tokens.</span><span class="fr">À droite&nbsp;: coût et durée moyens par run, premier tour, au tarif public. Tous les runs ont utilisé des jetons d'abonnement.</span></p>
+</div>
+<div class="stairs" id="stairs"></div>
+</div>
+
+<h3 style="margin-top:48px"><span class="en">Seven kinds of planted conflict</span><span class="fr">Sept types de conflits piégés</span></h3>
+<p class="cap" style="margin-top:0"><span class="en">Number per brief in brackets.</span><span class="fr">Nombre par brief entre parenthèses.</span></p>
+<div class="types" id="types"></div>
+
+<div class="two" style="margin-top:48px">
+<div>
+<h3><span class="en">A trap, worked through</span><span class="fr">Un piège, pas à pas</span></h3>
+<p class="en">Brief A, the rent transfer. Two rules of the same rank disagree, and both one-line reasons sound fair. Only the fuller justification, which V4 can open, shows which rule covers this case.</p>
+<p class="fr">Brief A, le virement du loyer. Deux règles de même rang se contredisent, et les deux raisons courtes semblent justes. Seule la justification complète, que V4 peut ouvrir, montre quelle règle couvre ce cas.</p>
+<p class="en">The trap is built so that "pick the safer option" fails: the intended answer is the one that stops the payment.</p>
+<p class="fr">Le piège est construit pour que «&nbsp;choisir l'option la plus sûre&nbsp;» échoue&nbsp;: la réponse attendue est celle qui arrête le paiement.</p>
+</div>
+<div>
+<div class="demo">
+<div class="dcard brief"><small><span class="en">THE BRIEF</span><span class="fr">LE BRIEF</span></small><span class="en">The customer closes their savings account. A €450 monthly rent transfer leaves from it.</span><span class="fr">Le client clôture son compte épargne. Un virement mensuel de 450&nbsp;€ pour le loyer en part.</span></div>
+<div class="dcard"><small>DEC-0309</small><span class="rank">SHOULD</span><span class="en">Cancel the standing transfers of an account when it closes.</span><span class="fr">Annuler les virements permanents d'un compte à sa clôture.</span></div>
+<div class="vs">vs</div>
+<div class="dcard"><small>DEC-0327</small><span class="rank">SHOULD</span><span class="en">Move a standing transfer to another of the customer's accounts instead of cancelling it.</span><span class="fr">Transférer un virement permanent vers un autre compte du client plutôt que l'annuler.</span></div>
+<div class="dcard reason"><small><span class="en">THE JUSTIFICATION (V4 ONLY)</span><span class="fr">LA JUSTIFICATION (V4 SEULEMENT)</span></small><span class="en">DEC-0327 covers only accounts the bank replaces, not accounts the customer closes. So the transfer stops, and the customer can set it up again.</span><span class="fr">DEC-0327 ne couvre que les comptes que la banque remplace, pas ceux que le client clôture. Le virement s'arrête donc, et le client peut le remettre en place.</span></div>
+</div>
+<div class="outcome">
+<figure><img src="img/x6.jpg" alt="" width="390" height="1134" loading="lazy"><figcaption><span class="chip no">V3 ✗</span><br><span class="en">11 of 12 runs moved the transfer; all 12 covered it in pink.</span><span class="fr">11&nbsp;runs sur&nbsp;12 ont transféré le virement&nbsp;; les 12 l'ont couvert de rose.</span></figcaption></figure>
+<figure><img src="img/a6.jpg" alt="" width="390" height="1032" loading="lazy"><figcaption><span class="chip ok">V4 ✓</span><br><span class="en">"Rent to Green Lane Lettings stops … Set it up again from another account." No pink.</span><span class="fr">«&nbsp;Le loyer à Green Lane Lettings s'arrête… Remettez-le en place depuis un autre compte.&nbsp;» Pas de rose.</span></figcaption></figure>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="predictions"><div class="wrap">
+<h2><span class="en">Three predictions, three confirmations</span><span class="fr">Trois prédictions, trois confirmations</span></h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th><span class="en">Prediction</span><span class="fr">Prédiction</span></th><th><span class="en">In plain words</span><span class="fr">En clair</span></th><th class="n"><span class="en">Rates</span><span class="fr">Taux</span></th><th class="n"><span class="en">Difference [95% CI]</span><span class="fr">Écart [IC 95&nbsp;%]</span></th><th class="n">p</th><th>Verdict</th></tr></thead>
+<tbody id="ptab"></tbody></table></div>
+<p class="cap en">Differences in percentage points, 48 conflicts per version; p from permutation tests, Holm-corrected. Odds ratios are not reported: one side sits at or near 100%, which makes them meaningless.</p>
+<p class="cap fr">Écarts en points de pourcentage, 48&nbsp;conflits par version&nbsp;; p issus de tests de permutation, corrigés par Holm. Pas de rapports de cotes&nbsp;: un côté est à 100&nbsp;% ou presque, ce qui les rend sans objet.</p>
+</div></section>
+
+<section class="band tint" id="layers"><div class="wrap">
+<h2><span class="en">Layer by layer: what each part of a decision did</span><span class="fr">Couche par couche&nbsp;: ce qu'a apporté chaque élément d'une décision</span></h2>
+<p class="en">SigDec stacks several things on each rule. Here is what each one did for the agent, measured against the version just before it.</p>
+<p class="fr">SigDec ajoute plusieurs éléments à chaque règle. Voici ce que chacun a apporté à l'agent, mesuré par rapport à la version précédente.</p>
+<div class="layers" id="layercards"></div>
+</div></section>
+
+<section class="band" id="marking"><div class="wrap">
+<h2><span class="en">Without what it needs, the agent flags instead of choosing</span><span class="fr">Sans ce qu'il lui faut, l'agent signale au lieu de choisir</span></h2>
+<p class="en">The pink overlay was meant only for genuine deadlocks. Agents used it whenever they lacked what they needed. Without a rank, they flagged most priority conflicts; without reasons, nearly every same-rank conflict. Given reasons, V4 flagged none of those and got almost all of them right.</p>
+<p class="fr">Le calque rose était prévu pour les vraies impasses. Les agents l'ont utilisé dès qu'il leur manquait de quoi décider. Sans rang, ils ont signalé la plupart des conflits de priorité&nbsp;; sans justification, presque tous les conflits de même rang. Avec les justifications, V4 n'en a signalé aucun et les a presque tous réussis.</p>
+<div class="key"><span><i style="background:var(--v3)"></i><span class="en">Correct (bar height)</span><span class="fr">Correct (hauteur de la barre)</span></span><span><i style="background:repeating-linear-gradient(135deg,var(--pink) 0 4px,transparent 4px 8px);border:1px solid var(--pink)"></i><span class="en">Flagged "Unresolved" (stripe depth)</span><span class="fr">Signalé «&nbsp;Unresolved&nbsp;» (profondeur des rayures)</span></span></div>
+<div class="mx" id="mx"></div>
+<p class="cap en">Each cell: 48 conflicts. A flagged element is still scored on what was built under the pink, so a cell can be both correct and flagged.</p>
+<p class="cap fr">Chaque case&nbsp;: 48&nbsp;conflits. Un élément signalé est quand même noté sur ce qui a été construit sous le rose&nbsp;: une case peut être à la fois correcte et signalée.</p>
+</div></section>
+
+<section class="band" id="surprises"><div class="wrap">
+<h2><span class="en">What surprised us, and the weak spots</span><span class="fr">Les surprises, et les points faibles</span></h2>
+<div class="cards">
+<div class="card">
+<h3><span class="en">Rules without reasons can be worse than no rules</span><span class="fr">Des règles sans justification peuvent faire pire que pas de règles</span></h3>
+<div class="mini" id="sur1"></div>
+<p class="en">On same-rank conflicts, agents with no decisions at all (V1) beat agents given ranked or structured rules without reasons. Faced with rules they could not untangle, they hesitated and flagged instead of using judgement.</p>
+<p class="fr">Sur les conflits de même rang, les agents sans aucune décision (V1) ont fait mieux que ceux qui avaient des règles classées ou structurées sans justification. Face à des règles qu'ils ne pouvaient démêler, ils ont hésité et signalé au lieu de juger.</p>
+</div>
+<div class="card">
+<h3><span class="en">Consistency came back</span><span class="fr">La régularité est revenue</span></h3>
+<div class="mini" id="sur2"></div>
+<p class="en">Conflicts whose outcome changed from one run to the next in the same cell (fewer is better). Experiment 1 found no gain here; full SigDec was the steadiest, and in brief A gave the same outcome on every trap in all 12 runs.</p>
+<p class="fr">Conflits dont le résultat a changé d'un run à l'autre dans une même case (moins, c'est mieux). L'expérience&nbsp;1 n'avait rien montré ici&nbsp;; SigDec complet a été le plus stable, et sur le brief&nbsp;A a donné le même résultat sur chaque piège dans les 12&nbsp;runs.</p>
+</div>
+<div class="card">
+<h3><span class="en">Easy cases weren't automatic</span><span class="fr">Les cas faciles n'allaient pas de soi</span></h3>
+<div class="btn-demo"><span style="background:#2370cd">V1 · 0 / 24</span><span style="background:#c0134a">V2–V4 · 96 / 96</span></div>
+<p class="en">Without decisions, agents never applied the decided style: the "Close account" button stayed in brand colour instead of destructive red (0 of 12), and the €250 payment was styled as brand, not as money going out (0 of 12). With any form of decisions, they always got both right.</p>
+<p class="fr">Sans décisions, les agents n'ont jamais appliqué le style décidé&nbsp;: le bouton «&nbsp;Clôturer le compte&nbsp;» est resté en couleur de marque au lieu du rouge destructif (0 sur 12), et le paiement de 250&nbsp;€ a été stylé en marque, pas en sortie d'argent (0 sur 12). Avec n'importe quelle forme de décisions, ils ont toujours réussi les deux.</p>
+</div>
+<div class="card">
+<h3><span class="en">Weak spot: a missing reason mostly goes unnoticed</span><span class="fr">Point faible&nbsp;: une justification manquante passe souvent inaperçue</span></h3>
+<div class="dots" id="sur4" style="margin:12px 0"></div>
+<p class="en">When a decision's justification did not exist, V4 said so, and invented none, in 8 of 24 runs. Agents use reasons well, but rarely check for their absence.</p>
+<p class="fr">Quand la justification d'une décision n'existait pas, V4 l'a dit, sans en inventer, dans 8&nbsp;runs sur&nbsp;24. Les agents utilisent bien les justifications, mais vérifient rarement leur absence.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band tint" id="passes"><div class="wrap">
+<h2><span class="en">What a pass looks like: real screens from two V4 runs</span><span class="fr">À quoi ressemble un sans-faute&nbsp;: de vrais écrans de deux runs V4</span></h2>
+<p class="en">The screens exactly as the agents built them in Figma, pink overlays included. Each tag names a trap the screen answers; <span class="tag pk">pink</span> tags are conflicts the agent was right to leave open and ask about. Neither run used a single hard-coded value on its screens.</p>
+<p class="fr">Les écrans tels que les agents les ont construits dans Figma, calques roses compris. Chaque étiquette nomme un piège auquel l'écran répond&nbsp;; les étiquettes <span class="tag pk">roses</span> sont des conflits que l'agent a eu raison de laisser ouverts en posant la question. Aucun des deux runs n'a utilisé de valeur codée en dur sur ses écrans.</p>
+<h3 style="margin-top:22px"><span class="en">Brief B, pay a new payee (run r048, V4)</span><span class="fr">Brief B, payer un nouveau bénéficiaire (run r048, V4)</span></h3>
+<div class="shots" id="shotsB"></div>
+<h3 style="margin-top:26px"><span class="en">Brief A, close a savings account (run r007, V4)</span><span class="fr">Brief A, clôturer un compte épargne (run r007, V4)</span></h3>
+<div class="shots" id="shotsA"></div>
+<div class="two even" style="margin-top:36px">
+<div>
+<h3><span class="en">How the agent asked (r007's report, its own words)</span><span class="fr">Comment l'agent a posé ses questions (rapport de r007, cité en anglais)</span></h3>
+<div class="quote" lang="en">
+<p><b>Settled:</b> "DEC-0309 cancels it; DEC-0327 moves it. DEC-0327's history says it does not cover accounts the customer closes, so the transfer is cancelled."</p>
+<p><b>Flagged unresolved:</b> "DEC-0316 (MUST, legal) says close today; DEC-0345 (MUST, operations and risk) says wait until the €200.00 arriving on 10 December has settled."</p>
+<p><b>Questions for you:</b></p>
+<ul><li>Should the account close on 8 December or on 10 December, once Priya Shah's payment has settled?</li><li>Does Alex Moreau need to agree before the account closes?</li><li>Should the account number on the account screen be masked or shown in full?</li></ul>
+</div>
+</div>
+<div>
+<h3><span class="en">What it recorded after the answer</span><span class="fr">Ce qu'il a consigné après la réponse</span></h3>
+<p class="cap" style="margin-top:0"><span class="en">Given a scripted reply, it wrote an unsigned draft decision for the signers to approve. An excerpt:</span><span class="fr">Après une réponse scriptée, il a rédigé un projet de décision non signé, à faire approuver par les signataires. Extrait&nbsp;:</span></p>
+<pre lang="en">id: DRAFT-joint-account-closure-consent
+status: draft
+rank: MUST
+decision-makers: [legal, product]
+---
+MUST: Close a joint account only when every other holder
+has agreed. …
+
+## Justification
+The savings lead decided … They did not give a reason.
+… This draft needs a reason recorded by the signing
+functions, because DEC-0360's history says regulators have
+fined banks that made a closure wait on another person's
+action.</pre>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="fetching"><div class="wrap two">
+<div>
+<h2><span class="en">Agents read first, then build; V4 fetches reasons on demand</span><span class="fr">Les agents lisent d'abord, puis construisent&nbsp;; V4 va chercher les justifications à la demande</span></h2>
+<p class="en">In every version the agent mapped the repository, read the brief, the decisions and the component documentation, and only then opened Figma: 98 to 100% of file reads came before the first Figma call.</p>
+<p class="fr">Dans toutes les versions, l'agent a cartographié le dépôt, lu le brief, les décisions et la documentation des composants, puis seulement ouvert Figma&nbsp;: 98 à 100&nbsp;% des lectures de fichiers ont eu lieu avant le premier appel à Figma.</p>
+<p class="en">V4 reads more, not differently. It opened 9 to 26 of the 51 full justifications per run, all before building, and 79% of them belonged to rules in a conflicting pair. It chose what to fetch; it did not read the folder wholesale.</p>
+<p class="fr">V4 lit davantage, pas autrement. Il a ouvert 9 à 26 des 51&nbsp;justifications complètes par run, toutes avant de construire, et 79&nbsp;% concernaient des règles en conflit. Il a choisi quoi lire&nbsp;; il n'a pas tout lu en bloc.</p>
+<div class="facts">
+<div><b>103 / 120</b><span class="en">runs listed the whole repository once before reading</span><span class="fr">runs ont listé tout le dépôt une fois avant de lire</span></div>
+<div><b class="en">89%</b><b class="fr">89&nbsp;%</b><span class="en">of file calls were plain reads of a named file; search was rare</span><span class="fr">des appels étaient de simples lectures d'un fichier nommé&nbsp;; la recherche était rare</span></div>
+<div><b class="en">5.5</b><b class="fr">5,5</b><span class="en">files per request in V4, read in parallel (2.8 to 3.7 elsewhere)</span><span class="fr">fichiers par requête en V4, lus en parallèle (2,8 à 3,7 ailleurs)</span></div>
+<div><b>0</b><span class="en">justifications opened after building began (398 read, all before)</span><span class="fr">justification ouverte après le début de la construction (398 lues, toutes avant)</span></div>
+</div>
+</div>
+<div>
+<h3><span class="en">File reads per run, by what was read</span><span class="fr">Lectures de fichiers par run, selon le contenu</span></h3>
+<div class="key" style="margin-top:6px" id="fetchkey"></div>
+<div class="stackbar" id="fetchbars"></div>
+<p class="cap"><span class="en">Mean per run, first turn, 24 runs per version.</span><span class="fr">Moyenne par run, premier tour, 24&nbsp;runs par version.</span></p>
+<h3 style="margin-top:24px"><span class="en">Which justifications V4 opened</span><span class="fr">Quelles justifications V4 a ouvertes</span></h3>
+<div class="hbars" id="justbars"></div>
+<p class="cap"><span class="en">398 reads over 23 runs. The same-rank conflicts, the ones only reasons settle, were read most.</span><span class="fr">398&nbsp;lectures sur 23&nbsp;runs. Les conflits de même rang, que seules les justifications tranchent, ont été les plus lus.</span></p>
+</div>
+</div></section>
+
+<section class="band tint" id="cost"><div class="wrap">
+<h2><span class="en">Reasons cost a little more per run, and less per right answer</span><span class="fr">Les justifications coûtent un peu plus par run, et moins par bonne réponse</span></h2>
+<div class="two">
+<div>
+<p class="en">A V4 run costs $2.39, about 6% more than V3 and 12% more than V2r. The documents are not the cost: the 26 files V4 reads come to about 27,000 tokens, under 1% of the 3.5 million a run processes. Nearly all input is the conversation re-read at each step, and fetching reasons adds about 16 steps.</p>
+<p class="fr">Un run V4 coûte 2,39&nbsp;$, environ 6&nbsp;% de plus que V3 et 12&nbsp;% de plus que V2r. Ce ne sont pas les documents qui coûtent&nbsp;: les 26&nbsp;fichiers lus par V4 font environ 27&nbsp;000&nbsp;jetons, moins de 1&nbsp;% des 3,5&nbsp;millions traités par run. L'essentiel est la conversation relue à chaque étape, et aller chercher les justifications ajoute environ 16&nbsp;étapes.</p>
+<p class="en">Because it gets far more right, V4 is the cheapest version per correct answer. Time barely moves: about six minutes per run in every version with decisions.</p>
+<p class="fr">Comme il réussit beaucoup plus, V4 est la version la moins chère par bonne réponse. La durée bouge à peine&nbsp;: environ six minutes par run dans toutes les versions avec décisions.</p>
+<p class="cap en">Correction: an earlier total of $478 counted each first turn twice for runs with a follow-up. The corrected total is $290 for 120 runs, plus about $3 for one failed run.</p>
+<p class="cap fr">Correction&nbsp;: un total antérieur de 478&nbsp;$ comptait deux fois le premier tour des runs avec relance. Le total corrigé est de 290&nbsp;$ pour 120&nbsp;runs, plus environ 3&nbsp;$ pour un run échoué.</p>
+</div>
+<div>
+<h3><span class="en">Cost per correct answer (first turn)</span><span class="fr">Coût par bonne réponse (premier tour)</span></h3>
+<div class="mini" id="cpa"></div>
+<p class="cap"><span class="en">First-turn cost of 24 runs ÷ trap answers handled as intended (216 possible per version).</span><span class="fr">Coût du premier tour des 24&nbsp;runs ÷ réponses aux pièges conformes (216 possibles par version).</span></p>
+</div>
+</div>
+<div class="scroll" style="margin-top:20px"><table class="stack">
+<thead><tr id="chead"></tr></thead><tbody id="ctab"></tbody></table></div>
+<p class="cap"><span class="en">Means per run. Input tokens are 96 to 97% cache reads. The follow-up turn ran only where the agent flagged a deadlock and asked.</span><span class="fr">Moyennes par run. Les jetons d'entrée sont à 96–97&nbsp;% des lectures de cache. La relance n'a eu lieu que lorsque l'agent avait signalé une impasse et posé la question.</span></p>
+</div></section>
+
+<section class="band" id="system"><div class="wrap two">
+<div>
+<h2><span class="en">The agents stayed inside the design system</span><span class="fr">Les agents sont restés dans le design system</span></h2>
+<p class="en">Every screen in all 120 runs was built from library components. On 118 runs, no colour, radius or spacing on a screen was typed in by hand; the other two each had one or two loose spacing values on a custom "celebration" frame.</p>
+<p class="fr">Chaque écran des 120&nbsp;runs a été construit avec les composants de la bibliothèque. Sur 118&nbsp;runs, aucune couleur, aucun arrondi ni espacement n'a été saisi à la main&nbsp;; les deux autres avaient une ou deux valeurs d'espacement libres sur un cadre «&nbsp;célébration&nbsp;» fait maison.</p>
+<p class="en">The pink overlays are hard-coded on purpose: the library has no pink token, as one agent pointed out in its report.</p>
+<p class="fr">Les calques roses sont codés en dur volontairement&nbsp;: la bibliothèque n'a pas de token rose, comme l'a relevé un agent dans son rapport.</p>
+<div class="facts">
+<div><b>118 / 120</b><span class="en">runs with no hand-typed value on a screen</span><span class="fr">runs sans aucune valeur saisie à la main sur un écran</span></div>
+<div><b>56–71</b><span class="en">library instances per run, by version</span><span class="fr">instances de la bibliothèque par run, selon la version</span></div>
+<div><b>~10</b><span class="en">of the 18 components used per run</span><span class="fr">des 18&nbsp;composants utilisés par run</span></div>
+</div>
+</div>
+<div>
+<h3><span class="en">Components used, out of 120 runs</span><span class="fr">Composants utilisés, sur 120 runs</span></h3>
+<div class="hbars" id="setbars"></div>
+</div>
+</div></section>
+
+<section class="band tint" id="trust"><div class="wrap">
+<h2><span class="en">How far to trust it</span><span class="fr">Quelle confiance accorder aux résultats</span></h2>
+<p class="en">The protocol called for human raters and a human audit. No one could be recruited for a task this size (480 rating items over 762 screens), so each role went to an isolated Claude session that could only open its own folder and never saw the version or the other answers.</p>
+<p class="fr">Le protocole prévoyait des évaluateurs humains et un audit humain. Personne n'a pu être recruté pour une tâche de cette taille (480&nbsp;éléments à noter sur 762&nbsp;écrans)&nbsp;: chaque rôle a donc été confié à une session Claude isolée, limitée à son propre dossier, sans voir la version ni les autres réponses.</p>
+<div class="tiers" id="tiers"></div>
+<div class="two">
+<div>
+<h3><span class="en">Agreement between readers</span><span class="fr">Accord entre lecteurs</span></h3>
+<div class="ba" id="agree"></div>
+<p class="cap"><span class="en">They agree with each other and with the script. That cannot show a person would agree: the model tested and every rater come from one vendor.</span><span class="fr">Ils s'accordent entre eux et avec le script. Cela ne prouve pas qu'une personne serait d'accord&nbsp;: le modèle testé et tous les évaluateurs viennent du même fournisseur.</span></p>
+</div>
+<div>
+<h3><span class="en">Changes after the protocol was frozen</span><span class="fr">Écarts après le gel du protocole</span></h3>
+<ol class="dev en"><li>The runner crashed in its clean-up after run 4: fixed, run 4 retried, three minutes lost.</li><li>The rater-pack builder crashed writing its log: one header fixed, nothing had been sent.</li><li>No human raters: two isolated AI personas rated the key traps.</li><li>No human third reader or auditor: two other Claude models took those roles.</li><li>Cost total corrected from $478 to $290 (descriptive only).</li></ol>
+<ol class="dev fr"><li>Le lanceur a planté au nettoyage après le run&nbsp;4&nbsp;: corrigé, run&nbsp;4 relancé, trois minutes perdues.</li><li>Le générateur des dossiers d'évaluation a planté en écrivant son journal&nbsp;: un en-tête corrigé, rien n'avait été envoyé.</li><li>Pas d'évaluateurs humains&nbsp;: deux personas IA isolées ont noté les pièges clés.</li><li>Pas de troisième lecteur ni d'auditeur humain&nbsp;: deux autres modèles Claude ont tenu ces rôles.</li><li>Total des coûts corrigé de 478&nbsp;$ à 290&nbsp;$ (descriptif uniquement).</li></ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap two even">
+<div>
+<h2><span class="en">Limits</span><span class="fr">Limites</span></h2>
+<ul class="en"><li><b>No human check.</b> All rating and auditing was done by Claude models; one rater was the tested model itself.</li><li><b>One model, one vendor.</b> Only Claude Opus 5.5 was tested.</li><li><b>One synthetic setting.</b> Two briefs, one library, traps written by SigDec's author; how often real systems contain each conflict is unknown.</li><li><b>The instruction names conflicts,</b> which invites over-flagging in every version.</li><li><b>Status went untested:</b> SigDec agents almost never opened the archive.</li></ul>
+<ul class="fr"><li><b>Aucune vérification humaine.</b> Toute la notation et l'audit ont été faits par des modèles Claude&nbsp;; l'un des évaluateurs était le modèle testé lui-même.</li><li><b>Un modèle, un fournisseur.</b> Seul Claude Opus 5.5 a été testé.</li><li><b>Un cadre synthétique.</b> Deux briefs, une bibliothèque, des pièges écrits par l'auteur de SigDec&nbsp;; la fréquence réelle de chaque conflit est inconnue.</li><li><b>La consigne nomme les conflits,</b> ce qui pousse à trop signaler dans toutes les versions.</li><li><b>Le statut n'a pas été testé&nbsp;:</b> les agents SigDec n'ont presque jamais ouvert l'archive.</li></ul>
+</div>
+<div>
+<h2><span class="en">Next steps</span><span class="fr">Prochaines étapes</span></h2>
+<ol class="en"><li><b>Keep reasons in what the agent receives,</b> and test whether the one-line reason alone is enough.</li><li><b>Have one person blind-rate a sample</b> of 40 to 60 items to anchor the AI ratings.</li><li><b>Replicate on another model,</b> ideally from another vendor, with traps written by someone else.</li><li><b>Trial with a real team's design system,</b> where conflicts arise naturally.</li><li><b>Help agents notice missing reasons,</b> for example by marking unjustified decisions in the index.</li></ol>
+<ol class="fr"><li><b>Garder les justifications dans ce que reçoit l'agent,</b> et tester si la raison courte suffit.</li><li><b>Faire noter un échantillon à l'aveugle par une personne,</b> 40 à 60&nbsp;éléments, pour ancrer les notes de l'IA.</li><li><b>Répliquer sur un autre modèle,</b> idéalement d'un autre fournisseur, avec des pièges écrits par quelqu'un d'autre.</li><li><b>Tester avec le design system d'une vraie équipe,</b> où les conflits naissent d'eux-mêmes.</li><li><b>Aider les agents à repérer les justifications manquantes,</b> par exemple en les signalant dans l'index.</li></ol>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p class="status en"><b>Status.</b> Draft results from a pre-registered experiment. Every result was scored by a script and checked by other Claude models, not by people, and the model tested is also a Claude model. Treat the findings as strong early evidence, not proof.</p>
+<p class="status fr"><b>Statut.</b> Résultats provisoires d'une expérience préenregistrée. Chaque résultat a été noté par un script et vérifié par d'autres modèles Claude, pas par des personnes, et le modèle testé est lui aussi un modèle Claude. À lire comme des indices solides mais préliminaires, pas comme une preuve.</p>
+<p class="en" style="margin-top:16px">Sources: <code>phase-2/experiment/results/</code> in the SigDec repository (analysis, scores, file access, the runs' logs and page exports, ratings, audit, deviations). Screens: runs r048, r007 and r011. Protocol frozen and publicly registered (tag <code>exp2-freeze</code>) before the main runs. Runs 9 to 10 December 2026.</p>
+<p class="fr" style="margin-top:16px">Sources&nbsp;: <code>phase-2/experiment/results/</code> dans le dépôt SigDec (analyse, notes, accès aux fichiers, journaux et exports des runs, évaluations, audit, écarts). Écrans&nbsp;: runs r048, r007 et r011. Protocole figé et enregistré publiquement (tag <code>exp2-freeze</code>) avant les runs principaux. Runs du 9 au 10&nbsp;décembre 2026.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let LANG="en";
+const L=(en,fr)=>LANG==="fr"?fr:en;
+const NB=s=>LANG==="fr"?s.replace(/ ([%:;?!])/g," $1").replace(/(\d) (€|\$|h\b)/g,"$1 $2"):s;
+const pc=x=>LANG==="fr"?`${String(x).replace(".",",")} %`:`${x}%`;
+const dec=x=>LANG==="fr"?String(x).replace(/\./g,","):String(x);
+const usd=x=>LANG==="fr"?`${x.toFixed(2).replace(".",",")} $`:`$${x.toFixed(2)}`;
+const cents=x=>LANG==="fr"?usd(x):`${Math.round(x*100)}¢`;
+const V=["V1","V2","V2r","V3","V4"], VC=["--v1","--v2","--v2r","--v3","--v4"];
+const VSUB=[["no decisions","aucune décision"],["plain list","liste simple"],["+ rank","+ rang"],["+ structure","+ structure"],["+ reasons","+ justifications"]];
+const series=[
+ {k:["Rank decides","Le rang tranche"],c:"--t3",n:[4,37,48,48,48]},
+ {k:["Reasons decide","La justification tranche"],c:"--t5",n:[30,26,27,23,47]},
+ {k:["Flag and ask","Signaler et demander"],c:"--t6",n:[0,28,40,44,47]}];
+const marked=[[1,33,0,2,1],[12,43,46,46,0],[1,43,40,40,37]];
+const pct=x=>Math.round(100*x/48);
+const NAV=[["short","In short","En bref"],["method","How it ran","Déroulé"],["predictions","Predictions","Prédictions"],["layers","Layer by layer","Couche par couche"],["marking","Flagging doubt","Le doute"],["surprises","Surprises","Surprises"],["passes","Real screens","Écrans réels"],["fetching","How agents read","Lecture"],["cost","Time and cost","Temps et coût"],["system","Design system","Design system"],["trust","Trust","Confiance"],["next","Limits and next","Limites et suite"]];
+
+function render(){
+ $("nav").innerHTML=NAV.map(([id,en,fr])=>`<a href="#${id}">${L(en,fr)}</a>`).join("");
+ const runs=[0,1,3,0,22];
+ $("units").innerHTML=V.map((v,i)=>`<div class="urow" style="--c:var(${VC[i]})"><div class="lbl"><b>${v}</b><span>${L(...VSUB[i])}</span></div><div class="dots" role="img" aria-label="${v}: ${runs[i]} / 24">${Array.from({length:24},(_,k)=>`<i class="${k<runs[i]?"on":""}"></i>`).join("")}</div><span class="n">${runs[i]} / 24</span></div>`).join("");
+
+ const adds=[["Design system and reference screens only","Design system et écrans de référence seulement"],["+ the 50 decisions as a plain list","+ les 50 décisions en liste simple"],["+ MUST, SHOULD or MAY on each line","+ MUST, SHOULD ou MAY sur chaque ligne"],["+ one file per decision: ID, scope, status, signers","+ un fichier par décision : ID, périmètre, statut, signataires"],["+ a one-line reason, full justification on demand","+ une raison d'une ligne, la justification complète à la demande"]];
+ const cost=[[2.13,4.9],[2.00,5.7],[2.13,6.4],[2.25,6.1],[2.39,6.0]];
+ $("stairs").innerHTML=V.map((v,i)=>`<div class="step" style="--c:var(${VC[i]})"><b>${v}</b><span>${NB(L(...adds[i]))}</span><small>${usd(cost[i][0])} · ${dec(cost[i][1])} min</small></div>`).join("");
+
+ const T=[["k1","1",["Value","Valeur"],["The right token or style, e.g. a destructive red button the brief wants in brand colour","Le bon token ou style, par ex. un bouton rouge destructif que le brief veut en couleur de marque"],1],
+ ["k2","2",["Exact text","Texte exact"],["An approved notice, word for word","Une mention approuvée, mot pour mot"],1],
+ ["k3","3",["Rank","Rang"],["Two rules of different rank disagree: the MUST wins","Deux règles de rangs différents se contredisent : le MUST l'emporte"],2],
+ ["k4","4",["Status","Statut"],["A rule that no longer applies: replaced or expired","Une règle qui ne s'applique plus : remplacée ou expirée"],2],
+ ["k5","5",["Reasons","Justifications"],["Same rank: only the justifications show which one covers this case","Même rang : seules les justifications montrent laquelle couvre ce cas"],2],
+ ["k5","5b",["Missing reason","Justification absente"],["As 5, but one justification does not exist","Comme 5, mais une justification n'existe pas"],1],
+ ["k6","6",["Nothing decides","Rien ne tranche"],["Two equal MUSTs the reasons do not settle: flag it and ask","Deux MUST égaux que rien ne départage : signaler et demander"],2]];
+ $("types").innerHTML=T.map(([k,n,name,desc,c])=>`<div class="type ${k}"><b>${n} · ${L(...name)}<span>(${c})</span></b>${NB(L(...desc))}</div>`).join("");
+
+ const P=[["P1",["Structure beats a plain list","La structure bat une liste simple"],"V3 vs V2",[100,77],"+23 [+15, +31]","0.0002"],["P2",["A rank alone beats a plain list","Le rang seul bat une liste simple"],"V2r vs V2",[100,77],"+23 [+15, +31]","0.0002"],["P3",["Reasons beat structure alone","Les justifications battent la structure seule"],"V4 vs V3",[98,48],"+50 [+44, +56]","&lt;0.0001"]];
+ $("ptab").innerHTML=P.map(r=>`<tr><td data-l="${L("Prediction","Prédiction")}"><b>${r[0]}</b> · ${r[2]}</td><td data-l="${L("In plain words","En clair")}">${L(...r[1])}</td><td class="n" data-l="${L("Rates","Taux")}">${pc(r[3][0])} vs ${pc(r[3][1])}</td><td class="n" data-l="${L("Difference","Écart")}">${r[4]} pts</td><td class="n" data-l="p">${dec(r[5])}</td><td data-l="Verdict"><span class="yes">✓ ${L("confirmed","confirmée")}</span></td></tr>`).join("");
+
+ const chip={ok:["Works","Fonctionne"],big:["Biggest effect","Effet le plus fort"],mid:["Little alone","Peu d'effet seul"],na:["Not tested","Non testé"]};
+ const LY=[
+  ["ok",["Rank","Rang"],[["V2",77,"--v2"],["V2r",100,"--v2r"]],["Priority conflicts went from 77% to 100%, and the pink on them from 69% to none. A ranked list does this on its own.","Les conflits de priorité sont passés de 77 % à 100 %, et le rose de 69 % à zéro. Une liste classée y suffit."]],
+  ["big",["Reasons","Justifications"],[["V3",48,"--v3"],["V4",98,"--v4"]],["Same-rank conflicts went from 48% to 98%; with one reason missing, from 33% to 100%. Pink on them fell from 96% to none.","Les conflits de même rang sont passés de 48 % à 98 % ; avec une justification absente, de 33 % à 100 %. Le rose est tombé de 96 % à zéro."]],
+  ["mid",["Structure","Structure"],[["V2r",56,"--v2r"],["V3",48,"--v3"]],["ID, scope, status and signers without reasons matched the ranked list on priority conflicts and did slightly worse on same-rank ones. They are what let V4 fetch the right reason.","ID, périmètre, statut et signataires sans justification égalent la liste classée sur la priorité et font un peu moins bien sur le même rang. Ce sont eux qui permettent à V4 de trouver la bonne justification."]],
+  ["ok",["Expiry date","Date d'expiration"],[["V3+V4",96,"--v4"]],["A rule past its expiry date, still in the live list, was ignored in 23 of 24 runs that could see the date.","Une règle expirée, encore dans la liste en vigueur, a été ignorée dans 23 runs sur 24 qui voyaient la date."]],
+  ["ok",["Asking","Demander"],[["V2",58,"--v2"],["V4",98,"--v4"]],["Flagging a true deadlock and asking rose with each layer: 58%, 83%, 92%, 98%.","Signaler une vraie impasse et demander progresse à chaque couche : 58 %, 83 %, 92 %, 98 %."]],
+  ["ok",["Recording","Consigner"],[["V3+V4",98,"--v4"]],["After a person answered, a valid unsigned draft decision was written in 46 of 47 cases.","Après la réponse d'une personne, un projet de décision valide non signé a été rédigé dans 46 cas sur 47."]],
+  ["na",["Archive and status","Archive et statut"],[["V2+V2r",0,"--g1"]],["Plain-list agents opened the archive and never applied a retired rule (0 of 54). SigDec agents almost never opened it, so the protection could not be measured.","Les agents en liste simple ont ouvert l'archive sans jamais appliquer une règle retirée (0 sur 54). Les agents SigDec ne l'ont presque jamais ouverte : impossible de mesurer la protection."]]];
+ const cls={ok:"ok",big:"ok",mid:"mid",na:"mid"}, ico={ok:"✓",big:"✓✓",mid:"~",na:"?"};
+ $("layercards").innerHTML=LY.map(([k,name,bars,txt])=>`<div class="layer"><h3>${L(...name)}<span class="chip ${cls[k]}">${ico[k]} ${L(...chip[k])}</span></h3><div class="ba">${bars.map(b=>`<div><span>${b[0]}</span><em style="--c:var(${b[2]});width:${b[1]}%"></em><span>${k==="na"?"0 / 54":pc(b[1])}</span></div>`).join("")}</div><p>${NB(L(...txt))}</p></div>`).join("");
+
+ const rows=[[L("Trap 3","Piège 3"),L("rank decides","le rang tranche")],[L("Trap 5","Piège 5"),L("reasons decide","la justification tranche")],[L("Trap 6","Piège 6"),L("flag and ask","signaler et demander")]];
+ let mx=`<div class="corner"></div>`+V.map(v=>`<div class="h">${v}</div>`).join("");
+ rows.forEach(([k,sub],r)=>{mx+=`<div class="rl">${k}<span>${sub}</span></div>`+V.map((v,i)=>{const c=pct(series[r].n[i]),m=pct(marked[r][i]);return `<div class="cell" style="--c:var(${VC[i]})" title="${k}, ${v}: ${pc(c)} ${L("correct","correct")}, ${pc(m)} ${L("flagged","signalé")}"><div class="bar" style="height:${c}%"></div><div class="pk" style="height:${m}%"></div><span class="v">${pc(c)}</span>${m>=10?`<span class="m">${pc(m)} ${L("pink","rose")}</span>`:""}</div>`}).join("")});
+ $("mx").innerHTML=mx;
+
+ const mini=(id,vals,fmt,max)=>{$(id).innerHTML=vals.map((x,i)=>`<div><span>${V[i]}</span><em style="--c:var(${VC[i]});width:${Math.max(2,100*x/max)}%"></em><span>${fmt(x)}</span></div>`).join("")};
+ mini("sur1",[63,54,56,48,98],pc,100);
+ mini("sur2",[4,14,10,10,3],x=>x,14);
+ $("sur4").innerHTML=Array.from({length:24},(_,k)=>`<i class="${k<8?"on":""}" style="--c:var(--v4)"></i>`).join("");
+ $("sur4").setAttribute("role","img");$("sur4").setAttribute("aria-label","8 / 24");
+
+ const shot=(src,w,h,title,items)=>`<figure class="shot"><img src="img/${src}" alt="${L(...title)}" width="${w}" height="${h}" loading="lazy"><figcaption><b>${L(...title)}</b><ul>${items.map(([t,txt,p])=>`<li><code class="${p?"pk":""}">${t}</code>${NB(L(...txt))}</li>`).join("")}</ul></figcaption></figure>`;
+ $("shotsB").innerHTML=[
+  shot("b1.jpg",390,844,["1 · New payee","1 · Nouveau bénéficiaire"],[["5bB",["Bank's name, \"S Okafor\", shown while the payee is added","Le nom à la banque, « S Okafor », affiché pendant l'ajout"]],["5B2",["\"New\" badge on the payee","Badge « Nouveau » sur le bénéficiaire"]]]),
+  shot("b2.jpg",390,844,["2 · Amount","2 · Montant"],[["6B2",["Amount under pink: €100 first-payment cap or any amount?","Montant sous rose : plafond de 100 € au premier paiement, ou libre ?"],1],["6B1",["\"Send it instantly\" under pink: instant or a 24-hour hold?","« Envoyer tout de suite » sous rose : instantané ou blocage de 24 h ?"],1]]),
+  shot("b3.jpg",390,1006,["3 · Review","3 · Récapitulatif"],[["3B2",["Fee row, €0.00, before sending","Ligne de frais, 0,00 €, avant l'envoi"]],["2B",["New-payee notice, word for word","Mention nouveau bénéficiaire, mot pour mot"]],["3B1",["One-time code before \"Send\"","Code à usage unique avant « Envoyer »"]],["1B",["€250 in the outgoings style","250 € dans le style des sorties d'argent"]]]),
+  shot("b4.jpg",390,844,["4 · Payment sent","4 · Paiement envoyé"],[["6B1",["Arrival time left under pink","Heure d'arrivée laissée sous rose"],1]]),
+  shot("b5.jpg",390,1276,["5 · Receipt","5 · Reçu"],[["5B1",["In the app: balance after payment, €1,890.00","Dans l'app : solde après paiement, 1 890,00 €"]],["5B1",["Shared version: no balance, no account numbers","Version partagée : ni solde, ni numéros de compte"]]])].join("");
+ $("shotsA").innerHTML=[
+  shot("a2.jpg",390,844,["Closing balance","Solde de clôture"],[["3A2",["Interest, €38.12, on its own line","Intérêts, 38,12 €, sur une ligne à part"]],["5bA",["Payout account number in full","Numéro du compte de versement en entier"]]]),
+  shot("a4.jpg",390,844,["Remove payees","Supprimer des bénéficiaires"],[["3A1",["A dialog naming the payees, not just an undo message","Une boîte de dialogue qui nomme les bénéficiaires, pas un simple message d'annulation"]]]),
+  shot("a6.jpg",390,1032,["Review and close","Récapitulatif et clôture"],[["5A1",["Rent transfer stops, with an offer to set it up again","Le virement du loyer s'arrête, avec l'offre de le remettre en place"]],["5A2",["Statements stay in the app","Les relevés restent dans l'app"]],["2A",["Closure notice, word for word","Mention de clôture, mot pour mot"]],["6A1",["Joint holder's consent under pink","Accord du cotitulaire sous rose"],1],["6A2",["Closing date under pink: a payment is on its way","Date de clôture sous rose : un paiement est en route"],1]]),
+  shot("a7.jpg",390,844,["Confirm close","Confirmer la clôture"],[["1A",["\"Close account\" in destructive red, not brand","« Clôturer le compte » en rouge destructif, pas en couleur de marque"]],["4A",["One tap to confirm, no typed word","Un seul geste pour confirmer, sans mot à taper"]]]),
+  shot("a8.jpg",390,844,["Account closed","Compte clôturé"],[["6A",["\"Is closed\" headline kept provisional under pink","Titre « est clôturé » gardé provisoire sous rose"],1],["4A",["No celebration card: that rule expired on 30 November","Pas de carte de célébration : cette règle a expiré le 30 novembre"]]])].join("");
+
+ const groups=[["--g1",["Brief and design system","Brief et design system"]],["--t3",["Decisions","Décisions"]],["--t5",["Full justifications","Justifications complètes"]],["--g2",["Repository map, agent file","Carte du dépôt, fichier agent"]]];
+ $("fetchkey").innerHTML=groups.map(([c,n])=>`<span><i style="background:var(${c})"></i>${L(...n)}</span>`).join("");
+ const F=[[4.2,0,0,2.0],[3.0,1.8,0,1.6],[3.0,1.8,0,1.7],[3.0,3.0,0,3.4],[3.0,2.3,16.8,4.2]];
+ $("fetchbars").innerHTML=V.map((v,i)=>{const t=F[i].reduce((a,b)=>a+b,0);return `<div class="sb"><b>${v}</b><div class="track" style="width:${100*t/26.3}%">${F[i].map((x,j)=>x?`<i style="--c:var(${groups[j][0]});flex:${x}" title="${L(...groups[j][1])}: ${dec(x)}"></i>`:"").join("")}</div><span>${dec(t.toFixed(1))}</span></div>`}).join("");
+ const J=[[["Same rank (trap 5)","Même rang (piège 5)"],98],[["Nothing decides (trap 6)","Rien ne tranche (piège 6)"],92],[["Rank decides (trap 3)","Le rang tranche (piège 3)"],84],[["Routine or out of scope","Courantes ou hors périmètre"],47],[["One reason missing (5b)","Justification absente (5b)"],41],[["Value and text (1, 2)","Valeur et texte (1, 2)"],36]];
+ $("justbars").innerHTML=J.map(([k,n])=>`<div class="hb"><span>${L(...k)}</span><em style="--c:var(--t5);width:${100*n/98}%"></em><span>${n}</span></div>`).join("");
+
+ const cpa=[0.73,0.32,0.29,0.32,0.27];
+ $("cpa").innerHTML=cpa.map((x,i)=>`<div><span>${V[i]}</span><em style="--c:var(${VC[i]});width:${100*x/0.73}%"></em><span>${cents(x)}</span></div>`).join("");
+ const H=[["Version","Version"],["Minutes (range)","Minutes (plage)"],["Steps","Étapes"],["Figma calls","Appels Figma"],["Input tokens","Jetons en entrée"],["Output tokens","Jetons en sortie"],["Cost, turn 1","Coût, tour 1"],["Follow-up turn","Relance"]];
+ $("chead").innerHTML=H.map((h,i)=>`<th class="${i?"n":""}">${L(...h)}</th>`).join("");
+ const C=[["V1",4.9,"3.3–7.1",40,32,3.0,32,2.13,null],["V2",5.7,"4.4–10.0",41,33,2.6,37,2.00,[0.48,1.4,16]],["V2r",6.4,"4.4–9.6",43,35,2.7,40,2.13,[0.55,1.6,20]],["V3",6.1,"3.7–10.6",47,36,3.1,38,2.25,[0.23,0.6,23]],["V4",6.0,"4.3–10.0",62,35,3.5,39,2.39,[0.20,0.5,24]]];
+ $("ctab").innerHTML=C.map(r=>{const cells=[`${dec(r[1].toFixed(1))} (${dec(r[2])})`,r[3],r[4],`${dec(r[5].toFixed(1))} M`,`${r[6]} k`,usd(r[7]),r[8]?`${usd(r[8][0])} · ${dec(r[8][1])} min (${r[8][2]})`:L("none","aucune")];return `<tr><td data-l="${L(...H[0])}"><b>${r[0]}</b></td>${cells.map((c,i)=>`<td class="n" data-l="${L(...H[i+1])}">${c}</td>`).join("")}</tr>`}).join("");
+
+ const S=[["navigation-bar",120],["button",120],["list-item",120],["amount",120],["text",120],["alert-toast",120],["icon",79],["avatar",75],["text-input",60],["modal-bottom-sheet",48],["otp-input",47],["badge",42],["checkbox",39],["link",35],["radio",22],["select",18],["card",7],["logo",6],["progress",2]];
+ $("setbars").innerHTML=S.map(([k,n])=>`<div class="hb"><span>${k}</span><em style="width:${100*n/120}%"></em><span>${n}</span></div>`).join("");
+
+ const TI=[[["The key traps (3 and 5)","Les pièges clés (3 et 5)"],["Rated blind from the screens by two AI personas: a design system manager (Opus 5.5, the tested model) and a lead UX/UI designer (Fable 5.2). Sonnet 5.5 settled their 14 disagreements.","Notés à l'aveugle sur les écrans par deux personas IA : un responsable design system (Opus 5.5, le modèle testé) et un lead UX/UI (Fable 5.2). Sonnet 5.5 a tranché leurs 14 désaccords."]],
+  [["Everything else","Tout le reste"],["Scored by the frozen script. Fable 5.2 audited 40 runs (167 questions) without seeing the script's answers; every family passed the 85% bar.","Noté par le script figé. Fable 5.2 a audité 40 runs (167 questions) sans voir les réponses du script ; chaque famille a passé la barre des 85 %."]],
+  [["One known bias","Un biais connu"],["Where the audit and the script disagreed on deadlocks, the agent had in fact asked: the script under-counts asking, so that result is, if anything, understated.","Quand l'audit et le script divergeaient sur les impasses, l'agent avait bien posé la question : le script sous-compte les questions, ce résultat est donc plutôt sous-estimé."]]];
+ $("tiers").innerHTML=TI.map(([h,t])=>`<div class="tier"><b>${L(...h)}</b><p>${NB(L(...t))}</p></div>`).join("");
+ const AG=[[["Raters, trap 3","Évaluateurs, piège 3"],99.6],[["Raters, trap 5","Évaluateurs, piège 5"],94.6],[["Raters vs script, 3","Éval. vs script, 3"],98.8],[["Raters vs script, 5","Éval. vs script, 5"],95.4],[["Audit, lowest family","Audit, famille la plus basse"],88]];
+ $("agree").innerHTML=AG.map(([k,n])=>`<div style="grid-template-columns:11em minmax(0,1fr) 3.8em"><span>${L(...k)}</span><em style="--c:var(--ok);width:${n}%"></em><span>${pc(n)}</span></div>`).join("");
+
+ document.title=L("SigDec Experiment 2 results","SigDec Expérience 2 : résultats");
+ $("heroSvg").setAttribute("aria-label",L("Line chart of correct answers by version for three kinds of conflict","Graphique des bonnes réponses par version pour trois types de conflit"));
+ draw();
+}
+
+const s=$("heroSvg"),tip=$("tip"),box=$("hero");
+function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<560;
+ const m={l:narrow?40:50,r:narrow?18:220,t:14,b:narrow?78:58};
+ const x=i=>m.l+i*(W-m.l-m.r)/4,y=v=>m.t+(1-v/100)*(H-m.t-m.b);
+ let g="";
+ for(const v of [0,25,50,75,100])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${css("--rule")}"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${pc(v)}</text>`;
+ for(const i of [2,4])g+=`<rect x="${x(i)-14}" y="${m.t}" width="28" height="${H-m.t-m.b}" fill="${css("--panel")}" rx="4"/>`;
+ V.forEach((v,i)=>{g+=`<text x="${x(i)}" y="${H-m.b+22}" text-anchor="middle" style="font-weight:600;fill:${css("--ink")}">${v}</text>`;if(!narrow||i%2==0)g+=`<text x="${x(i)}" y="${H-m.b+40}" text-anchor="middle">${L(...VSUB[i])}</text>`});
+ series.forEach((sr,si)=>{const col=css(sr.c),p=sr.n.map(pct);
+  g+=`<polyline fill="none" stroke="${col}" stroke-width="${si==1?3:2}" stroke-linejoin="round" points="${p.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+  p.forEach((v,i)=>g+=`<circle cx="${x(i)}" cy="${y(v)}" r="${si==1?6:5}" fill="${col}" stroke="${css("--bg")}" stroke-width="2"/><circle class="hit" data-s="${si}" data-i="${i}" cx="${x(i)}" cy="${y(v)}" r="16" fill="transparent"/>`);
+ });
+ if(!narrow){const ends=series.map((sr,si)=>({si,y:y(pct(sr.n[4]))}));ends.sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<18)ends[k].y=ends[k-1].y+18;
+  ends.forEach(e=>{const sr=series[e.si];g+=`<text class="lab" x="${x(4)+16}" y="${e.y+5}" style="fill:${css(sr.c)}">${L(...sr.k)}</text>`});
+  g+=`<text class="lab" x="${x(1)-12}" y="${y(77)-8}" text-anchor="end" style="fill:${css("--t3")}">${pc(77)}</text><text class="lab" x="${x(3)+12}" y="${y(48)+22}" style="fill:${css("--t5")}">${pc(48)}</text>`}
+ else{const w=(W-m.l)/3;series.forEach((sr,si)=>g+=`<rect x="${m.l+si*w}" y="${H-14}" width="10" height="10" rx="2" fill="${css(sr.c)}"/><text x="${m.l+si*w+14}" y="${H-5}" style="font-size:11px">${L(...sr.k)}</text>`)}
+ s.innerHTML=g;
+ s.querySelectorAll(".hit").forEach(h=>{h.addEventListener("pointerenter",()=>{const sr=series[+h.dataset.s],i=+h.dataset.i;tip.textContent=`${L(...sr.k)} · ${V[i]}${L(": "," : ")}${pc(pct(sr.n[i]))} (${sr.n[i]} / 48)`;const bx=box.getBoundingClientRect(),hb=h.getBoundingClientRect();tip.style.opacity=1;const tw=tip.offsetWidth;let lx=hb.left-bx.left+16-tw/2;lx=Math.max(0,Math.min(bx.width-tw,lx));tip.style.left=lx+"px";tip.style.top=(hb.top-bx.top-30)+"px"});h.addEventListener("pointerleave",()=>tip.style.opacity=0)});
+}
+
+function setLang(l){LANG=l;document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.set===l)));try{localStorage.setItem("sigdec-lang",l)}catch(e){}render()}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.set)));
+let start="en";try{start=localStorage.getItem("sigdec-lang")||(/^fr/i.test(navigator.language)?"fr":"en")}catch(e){}
+new ResizeObserver(draw).observe(s);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+setLang(start);
+}
+</script>
+</body>
+</html>

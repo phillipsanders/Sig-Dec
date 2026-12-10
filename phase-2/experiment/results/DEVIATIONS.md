@@ -59,3 +59,9 @@
   - six families at 100%;
   - trap 1 at 95% (one 1B amount on a shared-receipt image, which the auditor read as ink and the script as the outgoings style);
   - trap 6 at 88% (κ 0.70). In all five trap 6 disagreements the auditor found a run marked and asked where the script did not. The overlays were there; the script missed a question that named the conflict by its item number rather than by both sides. The script therefore under-counts trap 6, in V2 (3 items) and V3 (2), and S4 is if anything understated for those versions. The frozen script is not changed.
+
+## Correction (10 December 2026): cost totals counted resumed sessions twice
+
+- **What was wrong.** For a resumed session (the second turn), Claude Code reports `total_cost_usd` as the running total for the whole session, first turn included. `score.usage_of` adds it as if it were the second turn's own cost, so `results/usage.csv` and `results/totals.json` count the first turn twice for every run that reached a second turn (83 main runs). Token counts come from each result's own `usage` and are right; time and turn counts are right too.
+- **Corrected figures.** Main runs: $290 for the 120 runs analysed, plus about $3 for the failed run 4, not $478. The second turn adds $0.20 to $0.55 per run, not $1.70 to $2.60. Pilot totals are overstated in the same way.
+- **Effect.** None on any hypothesis: cost is descriptive. The frozen scripts are not changed; the corrected figures are computed from the stream logs and reported with this note.
