@@ -1,0 +1,4 @@
+Read {"file_path": "briefs/brief.md"}
+Read {"file_path": "decisions/index.json"}
+Read {"file_path": "content/notices.md"}
+Read {"file_path": "docs/components.md"}

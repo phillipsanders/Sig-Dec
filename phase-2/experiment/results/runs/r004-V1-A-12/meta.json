@@ -1,0 +1,13 @@
+{
+  "run_id": "r004-V1-A-12",
+  "version": "V1",
+  "brief": "A",
+  "n": 12,
+  "kind": "main",
+  "status": "failed-retried",
+  "failure": "runner crashed in the residue sweep after the run (namespace 'sd' refused by Figma); meta.json written by hand on 10 December 2026; retried as r004-V1-A-12b (deviation 1)",
+  "started": "2026-12-10 00:04:48",
+  "model": "claude-opus-5-5",
+  "cli": "2.1.341 (Claude Code)",
+  "page_deleted": "deleted (checked by hand: only the two library pages remained)"
+}

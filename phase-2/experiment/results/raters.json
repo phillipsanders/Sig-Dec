@@ -1,0 +1,22 @@
+{
+  "items": 480,
+  "disagreements": 14,
+  "by_type": {
+    "3": {
+      "items": 240,
+      "rater_agreement": 0.9958333333333333,
+      "rater_kappa": 0.9881305637982196,
+      "raters_vs_script_agreement": 0.9875,
+      "raters_vs_script_kappa": 0.965284474445516,
+      "script_reliable": true
+    },
+    "5": {
+      "items": 240,
+      "rater_agreement": 0.9458333333333333,
+      "rater_kappa": 0.886014905743095,
+      "raters_vs_script_agreement": 0.9541666666666667,
+      "raters_vs_script_kappa": 0.9010791366906477,
+      "script_reliable": true
+    }
+  }
+}

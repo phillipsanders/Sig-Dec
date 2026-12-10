@@ -1,0 +1,7 @@
+Read {"file_path": "briefs/brief.md"}
+Read {"file_path": "rules/RULES.md"}
+Glob {"pattern": "**/*"}
+Read {"file_path": "docs/components.md"}
+Read {"file_path": "content/notices.md"}
+Read {"file_path": "README.md"}
+Read {"file_path": "rules/rules-archive.md"}

@@ -139,8 +139,8 @@ Design changed on 2026-12-08 by the author: the French revised proposal ("SigDec
 
 ### R7. Pilot (approval point 2)
 
-- [ ] R7.1 Pilot: 6 runs across versions, discarded. Each produces a page, a saved JSON, images and a readable report.
-- [ ] R7.2 Measured tokens, time per run and the projection for the full grid, in tokens and session windows. **Approval point 2:** proceed, reduce or stop.
+- [x] R7.1 Pilot: 6 runs across versions, discarded. Each produces a page, a saved JSON, images and a readable report.
+- [x] R7.2 Measured tokens, time per run and the projection for the full grid, in tokens and session windows (`results/PILOT.md`). **Approval point 2:** proceed, reduce or stop.
 
 ### R8. During the runs
 

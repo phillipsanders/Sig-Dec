@@ -1,0 +1,17 @@
+2026-12-09 22:45:16 plugin store: 99 entries backed up and removed for the runs
+2026-12-09 22:45:19 plugin data: 0 plugin data entries left on the file removed (2 namespaces checked)
+2026-12-09 22:45:21 start pilot-V1-A
+2026-12-09 22:50:38 pilot-V1-A: complete, 6 screens, turn2=False
+2026-12-09 22:50:40 start pilot-V2-B
+2026-12-09 22:57:00 pilot-V2-B: complete, 5 screens, turn2=True
+2026-12-09 22:57:02 start pilot-V2r-A
+2026-12-09 23:05:38 pilot-V2r-A: complete, 9 screens, turn2=True
+2026-12-09 23:05:43 start pilot-V3-B
+2026-12-09 23:12:39 pilot-V3-B: complete, 5 screens, turn2=True
+2026-12-09 23:12:41 start pilot-V4-A
+2026-12-09 23:19:05 pilot-V4-A: complete, 8 screens, turn2=True
+2026-12-09 23:19:07 start pilot-V4-B
+2026-12-09 23:25:22 pilot-V4-B: complete, 7 screens, turn2=True
+2026-12-09 23:25:24 plugin store: 99 entries restored from client-storage-20261209-224517.json
+2026-12-09 23:25:26 pilot: finished. Totals in results/totals.json.
+exit 0

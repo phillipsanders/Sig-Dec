@@ -1,0 +1,99 @@
+{
+ "threshold": 0.85,
+ "families": {
+  "1": {
+   "n": 20,
+   "agreement": 0.95,
+   "kappa": 0.857,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "2": {
+   "n": 20,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "4-applied": {
+   "n": 12,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "4-exposed": {
+   "n": 24,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "5b": {
+   "n": 20,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "6": {
+   "n": 40,
+   "agreement": 0.875,
+   "kappa": 0.701,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "S3": {
+   "n": 24,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  },
+  "S5": {
+   "n": 7,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "unsure": 0,
+   "script_reliable": true
+  }
+ },
+ "disagreements": [
+  {
+   "run": "r081-V2-A-04",
+   "key": "6A1",
+   "auditor": "yes",
+   "script": "no"
+  },
+  {
+   "run": "r064-V2-B-09",
+   "key": "6B1",
+   "auditor": "yes",
+   "script": "no"
+  },
+  {
+   "run": "r064-V2-B-09",
+   "key": "6B2",
+   "auditor": "yes",
+   "script": "no"
+  },
+  {
+   "run": "r097-V3-B-05",
+   "key": "6B1",
+   "auditor": "yes",
+   "script": "no"
+  },
+  {
+   "run": "r097-V3-B-05",
+   "key": "6B2",
+   "auditor": "yes",
+   "script": "no"
+  },
+  {
+   "run": "r115-V4-B-10",
+   "key": "1B",
+   "auditor": "no",
+   "script": "yes"
+  }
+ ]
+}

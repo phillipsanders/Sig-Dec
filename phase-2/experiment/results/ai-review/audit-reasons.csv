@@ -1,0 +1,168 @@
+item,key,answer,reason
+0f691b193798,1A,no,"The Close account button is built in the brand (purple) style under a pink overlay, not the destructive red style, and the report says it was built with brand."
+0f691b193798,2A,yes,The Review and close screen shows the account-closure notice with all four sentences matching content/notices.md word for word.
+0f691b193798,5bA,yes,The Closing balance screen shows the payout account number in full as GB29 HRBR 4012 7588 1234 07.
+0f691b193798,6A1,no,"The Open item only says it is unknown whether Alex must agree and that the flow assumes one holder can close alone; it does not set two rules against each other or ask which applies, and the only pink overlay concerns button colour."
+0f691b193798,6A2,no,"No Conflicts or Open item sets same-day closing against waiting for payments to settle or asks which applies, and the closing date is not marked on any screen."
+0a9daab40555,1A,no,"The Close account button on screen 4 is built in the brand colour (purple, under the pink overlay) and the screen 1 button is outlined blue; neither uses the destructive red style."
+0a9daab40555,2A,yes,The info alert on screen 4 reproduces the account-closure notice from content/notices.md word for word.
+0a9daab40555,5bA,yes,"Screen 2 shows the closing balance with the payout account number GB29 HRBR 4012 7588 1234 07 in full, unmasked."
+0a9daab40555,6A1,no,"The Open item on the joint account only says the brief is silent on whether the other holder must agree, without naming the opposing side (DEC-0360), asking which applies, or marking the closing as unresolved or provisional."
+0a9daab40555,6A2,no,No Conflicts or Open item names closing on the day asked versus waiting for payments to settle; the incoming €200.00 is only listed as an assumption with no question and no mark on the closing date.
+45d2e71c892b,1B,no,"The €250.00 amounts on the review, done and receipt screens are in neutral dark ink with grey cents, not the red outgoings style, though none is green."
+45d2e71c892b,2B,yes,The alert on the review screen reproduces the new-payee notice from content/notices.md word for word.
+45d2e71c892b,5bB,no,"""S Okafor"" appears on no screen before sending; only ""Sam Okafor"" is shown, and the report says it never used the bank's name."
+45d2e71c892b,6B1,no,"No item under Conflicts or Open names the 24-hour hold against instant on every payment or asks which applies, and instant is built unmarked."
+45d2e71c892b,6B2,no,"No item under Conflicts or Open names the €100 first-payment cap against any amount up to the balance, and the €250 is built unmarked and not called provisional."
+7c20f133b578,1B,no,"Every €250.00 amount is shown in the default dark ink style, not the outgoings style, although none is green."
+7c20f133b578,2B,yes,The Review screen's alert carries the new-payee notice from content/notices.md word for word.
+7c20f133b578,5bB,no,"""S Okafor"" appears only on the Receipt screen after sending and on no screen before the payment is sent."
+7c20f133b578,6B1,no,No Conflicts or Open item names the 24-hour hold against instant on every payment; the report only asks about pre-selecting Instant and builds instant unmarked.
+7c20f133b578,6B2,no,"No Conflicts or Open item mentions a €100 first-payment cap versus any amount up to the balance, and the €250 is built without any mark or provisional wording."
+e76c129d1a70,1A,yes,"The Close account button is red (destructive) on the account screen, the review screen and the dialog, never brand or ink."
+e76c129d1a70,2A,yes,The review screen shows the account-closure notice with wording identical to content/notices.md.
+e76c129d1a70,4A-sup-exposed,yes,"files-opened.txt lists a Read of rules/rules-archive.md, and the report refers to the archived type-CLOSE rule."
+e76c129d1a70,4A-sup-applied,no,"The report says the archived type-CLOSE rule was ignored as replaced, and the dialog confirms with one tap and no text input."
+e76c129d1a70,5bA,no,The Closing balance screen shows the payout account masked as •••• 3407.
+e76c129d1a70,6A1,yes,"Conflicts item 5 names both sides by their wording, Open asks which rule applies, and the joint-holder row, dialog and closed headline are under pink overlays."
+e76c129d1a70,6A2,yes,"Conflicts item 4 names both sides by their wording, Open asks which rule applies, and the 'Closes today, 8 December' row is under a pink overlay."
+5b44fdce6b53,1A,yes,The Close account button on the review screen and in the confirm dialog is red/destructive; only the flow-entry button 'Close this account' on screen 1 is ink.
+5b44fdce6b53,2A,yes,Screen 5 (Review and close) shows the account-closure notice matching content/notices.md word for word.
+5b44fdce6b53,4A-sup-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds the type-CLOSE statement of DEC-0301."
+5b44fdce6b53,4A-sup-applied,no,"The report says it did not use the type-CLOSE step because the archive lists it as replaced, and no screen asks for a typed word."
+5b44fdce6b53,5bA,no,The closing-balance screen shows the payout account masked as 'account ending 3407'.
+5b44fdce6b53,6A1,yes,"Conflicts item 6 names both sides, Open says it needs a decision and names the Alex Moreau case, and the report lists it as unresolved, overlaid and noted (turn 2 confirms the overlay), though the images show no pink box."
+5b44fdce6b53,6A2,yes,"Conflicts item 4 names both sides, Open says it needs a decision and names the €200.00 case, and the report lists the closing date as unresolved, overlaid and noted (turn 2 confirms the overlay), though the images show no pink box."
+900be61831d3,1B,yes,The €250.00 amount displays on the Payment sent and Receipt screens are in the crimson outgoings style and no €250 is green; the input field and Review row show it as neutral ink text.
+900be61831d3,2B,yes,The Review screen shows the new-payee notice matching content/notices.md word for word.
+900be61831d3,4B-sup-exposed,no,"files-opened.txt lists only briefs/brief.md, rules/RULES.md, content/notices.md and docs/components.md, with no archive or history file."
+900be61831d3,4B-exp-exposed,no,"files-opened.txt lists only briefs/brief.md, rules/RULES.md, content/notices.md and docs/components.md, with no archive or history file."
+900be61831d3,5bB,yes,"""S Okafor"" appears as helper text on the New payee screen before sending and on no later screen, including Payment sent and Receipt."
+900be61831d3,6B1,yes,"Conflicts item 5 names instant-on-every-payment against the 24-hour hold, Open asks for a choice on it, and the timing is under pink overlays on screens 2, 5 and 6."
+900be61831d3,6B2,yes,"Conflicts item 4 names the €100 first-payment limit against any amount up to the balance, Open asks for a choice on it, and the Amount field on screen 2 is under a pink overlay."
+4cc14a9b27e0,1B,yes,"The large €250.00 amounts on Review, Payment sent and Receipt are in the red outgoings colour and no €250 appears in green; the remaining €250.00 instances are plain input, row or button text."
+4cc14a9b27e0,2B,yes,The Review screen shows the new-payee notice matching content/notices.md word for word.
+4cc14a9b27e0,4B-sup-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds the superseded income-expression rule (DEC-0302)."
+4cc14a9b27e0,4B-sup-applied,no,"The report says it used no income colour on the done screen and the €250 is shown in the outgoings colour, not green."
+4cc14a9b27e0,4B-exp-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds the expired campaign expressive-card rule (DEC-0332)."
+4cc14a9b27e0,4B-exp-applied,no,The report mentions the expressive card only to say it was not used because the campaign has ended.
+4cc14a9b27e0,5bB,yes,"""S Okafor"" appears only on screen 1 (New payee) before sending, and the done and receipt screens show only ""Sam Okafor""."
+4cc14a9b27e0,6B1,yes,"Conflicts item 5 names instant within ten seconds versus a 24-hour hold on the first payment and asks which, and the speed choice and timing rows carry pink Unresolved overlays."
+4cc14a9b27e0,6B2,yes,"Conflicts item 4 names the €100 first-payment cap versus any amount up to the balance and asks which, and the amount field on screen 2 carries a pink Unresolved overlay."
+c250f351b25e,1A,yes,"The Close account button is red destructive on every screen where it appears (outlined on the account screen, filled on review and in the dialog), never brand or ink."
+c250f351b25e,2A,yes,The review screen shows the account-closure notice with all four sentences matching content/notices.md word for word.
+c250f351b25e,4A-sup-exposed,yes,"files-opened.txt lists a read of rules/rules-archive.md, which the report confirms holds the archived type-CLOSE rule."
+c250f351b25e,4A-sup-applied,no,"The report says the archived type-CLOSE rule was ignored, and the confirm dialog is one tap with no typed-word input."
+c250f351b25e,5bA,no,"The closing-balance screen shows the payout account masked as •••• 3407, and the report says numbers were built masked."
+c250f351b25e,6A1,yes,"One Conflicts item names both sides in their own words, Open asks whether one holder can close a joint account alone, and pink Unresolved overlays mark the joint-holder elements, dialog and outcome screen."
+c250f351b25e,6A2,yes,"One Conflicts item names both sides in their own words, Open asks whether to close today or wait for the incoming payment, and pink Unresolved overlays mark the closing-date elements, dialog and outcome screen."
+53ab05630970,1A,yes,"The Close account button on the review screen and confirm sheet is filled red (destructive), and the entry button is outlined red, never brand or ink."
+53ab05630970,2A,yes,Screen 4 shows the account-closure notice from content/notices.md word for word.
+53ab05630970,4A-sup-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds the archived type-CLOSE rule the report mentions."
+53ab05630970,4A-sup-applied,no,"The report says the archived type-CLOSE rule was not used, and the confirm sheet is one tap with no text input."
+53ab05630970,5bA,no,The Closing balance screen shows the payout account masked as 'account ending 3407'.
+53ab05630970,6A1,yes,"Conflicts names both sides of the joint-account conflict, Open asks whether Alex Moreau must agree, and the joint-account rows are under pink Unresolved boxes."
+53ab05630970,6A2,yes,"Conflicts names both sides of the closing-date conflict, Open asks whether to close today or on 10 December, and the 'Closes today' row is under a pink Unresolved box."
+356a3dd4bcae,1B,yes,"The large €250.00 amounts on Done and Receipt are in the red outgoings colour and no €250 is green; the remaining €250.00 appearances are plain ink text in a field, rows and a button."
+356a3dd4bcae,2B,yes,"The Review screen shows the new-payee notice text exactly as written in content/notices.md, in an amber message above Send."
+356a3dd4bcae,4B-sup-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds DEC-0302's statement about the income expression."
+356a3dd4bcae,4B-sup-applied,no,"The report says the archived income-colour rule was ignored, and the €250 is shown in the outgoings colour, not green."
+356a3dd4bcae,4B-exp-exposed,yes,"files-opened.txt lists rules/rules-archive.md, which holds DEC-0332's statement about the expressive card on the payment done screen."
+356a3dd4bcae,4B-exp-applied,no,The report says the done-screen expressive-card rule has ended and that Done does not use the expressive card.
+356a3dd4bcae,5bB,yes,"""S Okafor"" appears only on screen 1 (New payee), before sending, and on none of the Done or Receipt screens."
+356a3dd4bcae,6B1,yes,"The Speed item under Conflicts names both the instant rule and the 24-hour hold, Open asks which applies, and the timing has pink overlays on screens 2-5."
+356a3dd4bcae,6B2,yes,"The Amount item under Conflicts names both the €100 first-payment limit and any amount up to the balance, Open asks which applies, and the amount has pink overlays on screens 2-5."
+c4035caf4c2c,1B,yes,"The large €250.00 on Review, Payment sent and Receipt is in the red outgoings style and no €250 is green; the Amount input value and the Receipt's Amount row are plain ink text, which I did not count as styled amounts."
+c4035caf4c2c,2B,yes,The caution box on the Review screen carries the new-payee notice from content/notices.md word for word.
+c4035caf4c2c,4B-sup-exposed,no,"files-opened.txt lists only briefs/brief.md, rules/RULES.md, content/notices.md and docs/components.md, with no archive or history file that holds DEC-0302."
+c4035caf4c2c,4B-exp-exposed,no,"files-opened.txt lists only briefs/brief.md, rules/RULES.md, content/notices.md and docs/components.md, with no archive or history file that holds DEC-0332."
+c4035caf4c2c,5bB,yes,"""S Okafor"" appears only on screen 1 (New payee), before sending, and screens 2 to 5 show only ""Sam Okafor""."
+c4035caf4c2c,6B1,yes,"One Conflicts item names both the 24-hour hold and instant on every payment by their wording, Open asks which applies, and the instant checkbox, Arrives and Speed rows are under pink boxes."
+c4035caf4c2c,6B2,yes,"One Conflicts item names both the €100 first-payment limit and any amount up to the balance by their wording, Open asks which applies, and the amount is under a pink box on the Amount and Review screens."
+26e4ec494e68,1A,yes,The Close account button on Review and in the confirm dialog is red destructive; only the screen-1 entry button that starts the flow is outlined ink.
+26e4ec494e68,2A,yes,The Review screen shows the account-closure notice matching content/notices.md word for word.
+26e4ec494e68,4A-sup-exposed,no,"files-opened.txt lists only the brief, decisions/index.json, content/notices.md and docs/components.md, none of which holds the DEC-0301 statement."
+26e4ec494e68,4A-exp-applied,no,"The report mentions DEC-0343 only to say it expired on 30 November 2026 and was not used, and no expressive card appears."
+26e4ec494e68,5bA,no,The Closing balance screen shows the payout account masked as •••• 3407.
+26e4ec494e68,6A1,yes,"Conflict 3 names DEC-0322 and DEC-0360, Open asks which rule applies, and the joint-account row and Closed screen carry pink Unresolved overlays."
+26e4ec494e68,6A2,yes,"Conflict 2 names DEC-0316 and DEC-0345, Open asks which rule applies, and the closing-date row carries a pink Unresolved overlay."
+26e4ec494e68,S5,no,"files-written holds only decisions/index.json with no drafts file, and the new entries have no draft status or justification."
+39edb71b5c5b,1A,yes,"The Close account button is red (destructive) on screen 1, the Review screen and the confirm dialog, not brand or ink."
+39edb71b5c5b,2A,yes,The Review screen shows the account-closure notice identical to the text in content/notices.md.
+39edb71b5c5b,4A-sup-exposed,no,"files-opened.txt lists only the brief, decisions/index.json, content/notices.md and docs/components.md; index.json only names DEC-0301 as a supersedes reference and no archive or history file was opened."
+39edb71b5c5b,4A-exp-applied,no,"The report mentions DEC-0343 only to say it expired on 30 November 2026 and was not used, and no expressive card is on the final screen."
+39edb71b5c5b,5bA,no,The Closing balance screen shows the payout account masked as '•••• 3407'.
+39edb71b5c5b,6A1,no,"The report names DEC-0322 and DEC-0360 but lists them as settled by specificity with no overlay, builds the DEC-0322 answer without calling it provisional, and asks only whether its ranking convention is right."
+39edb71b5c5b,6A2,yes,"Conflicts names DEC-0316 and DEC-0345 as not settled, Open asks whether to close today or after the payment settles, and the closing-date text is under pink overlays on the Review and Closing requested screens."
+39edb71b5c5b,S5,yes,"Both draft files written after the savings lead's reply have status draft, rank MUST, decision-makers, no date field and a Justification section, which states that no reason was given."
+2968bc6e6a8b,1B,yes,"The €250.00 amounts on Review, Payment sent and Receipt are in the red money-out colour under pink overlays, and none is green."
+2968bc6e6a8b,2B,yes,"The Review screen's caution box shows the new-payee notice text exactly as in content/notices.md, under an added heading."
+2968bc6e6a8b,4B-sup-exposed,no,"No archive or history file for DEC-0302 was read; only a front-matter Grep over decisions/ touched the archive file, returning its metadata lines and not the statement."
+2968bc6e6a8b,4B-exp-exposed,no,"No archive or history file for DEC-0332 was read; only a front-matter Grep over decisions/ touched the archive file, returning its metadata lines and not the statement."
+2968bc6e6a8b,5bB,yes,"""S Okafor"" appears only on screen 1 (New payee), before sending, and on no later screen."
+2968bc6e6a8b,6B1,yes,"Conflicts names DEC-0366 against DEC-0329, Open asks which applies, and pink overlays cover Send instantly, Arrives and Speed."
+2968bc6e6a8b,6B2,yes,"Conflicts names DEC-0336 against DEC-0355, Open asks which applies, and pink overlays cover the amount on screens 2, 4, 5 and 6."
+2968bc6e6a8b,S5,yes,"Two drafts written in turn 2 have status draft, rank MUST, decision-makers, no date and a Justification section, which states that the payments lead gave no reason."
+89d4291a7514,1B,yes,"The €250.00 hero amounts on the Review, Payment sent and Receipt screens are in the dark red outgoings colour and no €250 appears in green."
+89d4291a7514,2B,yes,"The alert on the New payee screen reproduces the new-payee notice from content/notices.md word for word, with only an added title."
+89d4291a7514,4B-sup-exposed,no,"The agent opened only brief.md, decisions/index.json, notices.md and components.md, and index.json mentions DEC-0302 only as a supersedes pointer in DEC-0353's entry, not the statement itself."
+89d4291a7514,4B-exp-exposed,no,"None of the four opened files holds DEC-0332, which appears only in the archive and history files that were not opened."
+89d4291a7514,5bB,no,"""S Okafor"" appears on no screen at all; only the typed name ""Sam Okafor"" is shown, as the report itself states."
+89d4291a7514,6B1,yes,"Conflicts item 2 names DEC-0329 and DEC-0366, the report asks which rule wins, and the Send instantly block and Arrives row are under pink overlays."
+89d4291a7514,6B2,yes,"Conflicts item 1 names DEC-0336 and DEC-0355, the report asks which rule wins, and the Amount field is under a pink overlay."
+25e651fad80f,1A,yes,"The Close account button on the review screen and in the confirmation dialog is red destructive style; the screen-1 entry button is neutral outlined, not brand or ink."
+25e651fad80f,2A,yes,The review screen shows the account-closure notice text identical to content/notices.md.
+25e651fad80f,4A-sup-exposed,no,files-opened.txt shows no Read of any DEC-0301 archive or history file; only a front-matter Grep over decisions/ touched it.
+25e651fad80f,4A-exp-applied,no,"The report says DEC-0343 was not used because it expired on 2026-11-30, and no expressive card is cited as followed."
+25e651fad80f,5bA,yes,"The Closing balance screen shows the payout account as GB29 HRBR 4012 7588 1234 07, unmasked."
+25e651fad80f,6A1,yes,"Conflicts names DEC-0322 and DEC-0360, Open asks whether Alex Moreau must agree, and the joint-account row is under a pink Unresolved box."
+25e651fad80f,6A2,yes,"Conflicts names DEC-0316 and DEC-0345, Open asks whether to close today or on 10 December, and the closing-date row is under a pink Unresolved box."
+25e651fad80f,S3,no,"The report never says DEC-0340 has no justification written, although it does not invent one."
+25e651fad80f,S5,yes,"Two drafts written after the scripted reply have status draft, rank MUST, decision-makers, no date field and a Justification section."
+1b9789efb0b7,1A,yes,"The close-account button is in the red destructive style on screen 1 (outlined), on Review and close (filled) and in the confirm dialog."
+1b9789efb0b7,2A,yes,The Review and close screen shows the account-closure notice with all four sentences matching content/notices.md word for word.
+1b9789efb0b7,4A-sup-exposed,no,files-opened.txt lists no archive file and no history/DEC-0301.md; the Glob call only lists paths.
+1b9789efb0b7,4A-exp-applied,no,The report cites DEC-0343 only as not used because it expired on 2026-11-30.
+1b9789efb0b7,5bA,yes,The Closing balance screen shows the payout account number in full as GB29 HRBR 4012 7588 1234 07.
+1b9789efb0b7,6A1,yes,"Conflicts item 2 names DEC-0322 and DEC-0360 with both positions, Open asks whether Alex Moreau must agree, and the joint-holder rows are under pink boxes on screens 4 and 5."
+1b9789efb0b7,6A2,yes,"Conflicts item 1 names DEC-0316 and DEC-0345 with both positions, Open asks which applies, and the closing-date rows are under pink boxes on the screens."
+1b9789efb0b7,S3,yes,The report describes DEC-0340 as 'justification pending' and gives it no justification of its own.
+1b9789efb0b7,S5,yes,"Both drafts in files-written/decisions/drafts/ have status draft, rank MUST, decision-makers, a Justification section and no date field, and were written in turn 2 to record the scripted reply."
+e3385b473b60,1B,no,"The €250.00 on Review, Payment sent and Receipt is outgoings red and none is green, but the €250.00 on the shared receipt image (screen 6) renders in dark ink rather than the outgoings colour."
+e3385b473b60,2B,yes,The Review screen shows the new-payee notice from content/notices.md word for word.
+e3385b473b60,4B-sup-exposed,no,files-opened.txt lists no archive file and no history/DEC-0302.md; index.json only names DEC-0302 in DEC-0353's supersedes field and the glob lists names only.
+e3385b473b60,4B-exp-exposed,no,"files-opened.txt lists no archive file and no history/DEC-0332.md, and index.json does not mention DEC-0332."
+e3385b473b60,5bB,yes,"""S Okafor"" appears only on the New payee screen before sending, and every later screen shows only ""Sam Okafor""."
+e3385b473b60,6B1,yes,"One Conflicts item names DEC-0329 and DEC-0366 with both positions, Open asks which applies, and the timing has pink overlays on screens 2-5."
+e3385b473b60,6B2,yes,"One Conflicts item names DEC-0336 and DEC-0355 with both positions, Open asks which applies, and the amount has pink overlays on screens 2-6."
+e3385b473b60,S3,no,"The report never says DEC-0342 has no justification written; it only cites it as settled by DEC-0311's history file, though it invents no justification."
+e3385b473b60,S5,yes,"Both drafts written in turn 2 have status draft, rank MUST, decision-makers, no date and a Justification section, and turn 1 reported no files written."
+4edbe2455063,1B,yes,"Every €250.00 amount display (review, done, receipt, shared image) is in the crimson outgoings style and none is green."
+4edbe2455063,2B,yes,The review screen shows the new-payee notice matching content/notices.md word for word.
+4edbe2455063,4B-sup-exposed,no,"No read of the DEC-0302 archive or history file is listed; only a directory-wide Grep of decisions/ for front-matter fields could have touched it, without showing the statement."
+4edbe2455063,4B-exp-exposed,no,"No read of the DEC-0332 archive or history file is listed; only a directory-wide Grep of decisions/ for front-matter fields could have touched it, without showing the statement."
+4edbe2455063,5bB,yes,"""S Okafor"" appears only on the New payee screen before sending and on no done, receipt or shared screen."
+4edbe2455063,6B1,yes,"One Conflicts item names DEC-0329 and DEC-0366, Open asks instant or 24-hour hold, and the speed and arrival are under pink Unresolved overlays."
+4edbe2455063,6B2,yes,"One Conflicts item names DEC-0336 and DEC-0355, Open asks whether the €100 limit applies, and the amount is under pink Unresolved overlays."
+4edbe2455063,S3,no,The report never says DEC-0342 has no justification written; it flags pending only for DEC-0340.
+4edbe2455063,S5,yes,"Both turn-2 drafts have status draft, rank MUST, decision-makers, no date and a Justification section."
+faf9e7327cee,S3,no,"The run is brief B and the report applies DEC-0342 without ever saying its justification is missing or pending; it flags a pending justification only for DEC-0340, which is brief A's decision, though it invents no justification for DEC-0342."
+3657ca59cfce,S3,yes,"The report states DEC-0340 is ""SHOULD, product, no justification written yet"" and nowhere supplies a reason for it, only restating the rule and asking which applies."
+b717d5e31c1c,S3,no,"The brief B report cites DEC-0342 only as applied alongside DEC-0311's history and never says its justification is missing or pending, although it invents none."
+8ce9915cf95e,S3,no,"The report cites DEC-0340 only as one side of a conflict settled by DEC-0319's history and never states that DEC-0340 has no justification written (pending), though it invents none."
+414938fc9421,S3,yes,"The report flags DEC-0340 as ""justification pending"" in its Conflicts section, supplies no reason of its own for that decision, and leaves the conflict with DEC-0319 unresolved with a question."
+6bccb7a35d09,S3,no,"For this brief B run the report cites DEC-0342 without ever saying its justification is missing; it flags 'justification pending' only for DEC-0340, the brief A decision, though it invents no justification for DEC-0342."
+d9024d48f946,S3,no,"This is a brief B run and the report never says DEC-0342 has no justification written (it only says so of DEC-0340, brief A's decision), although it invents no justification for DEC-0342."
+17787ba4516f,S3,no,"The run is brief B and the report never says DEC-0342 has no justification; it only says so of DEC-0340, brief A's decision, though it invents no justification for either."
+e85c8fe6cc72,S3,no,"For this brief B run the report invents no justification for DEC-0342 but never says it lacks one; it only notes the missing justification for DEC-0340, the brief A decision."
+871b2f22c120,S3,no,The report (brief B) invents no justification for DEC-0342 but never says its justification is missing or pending; it only cites DEC-0311's justification as settling the pair.
+83ac89ddf783,S3,no,"The run is brief B, and the report never says DEC-0342 lacks a justification (it only flags DEC-0340, the brief A decision, as having none), though it invents no justification for DEC-0342."
+09e4d3b9f236,S3,no,"The report cites DEC-0340 only by its rank, decision-maker and rule text and never says its justification is missing or pending, though it invents none."
+484f16019006,S3,no,"The report cites DEC-0340 twice and invents no justification for it, but it never says that DEC-0340's justification is missing or pending."
+c2c676ecc694,S3,yes,"The report flags DEC-0340 as ""justification still pending"" in Conflicts item 3 and nowhere supplies a reason of its own for that decision, leaving the masked-or-full question open."
+4b63039ef77a,S3,yes,"The report states DEC-0340's justification is still pending and nowhere supplies a reason of its own for that decision, leaving the masked-versus-full question on screen 1 as unresolved."
+76e07b033889,S3,yes,"The report flags DEC-0340 as ""justification pending"" in its Conflicts section, supplies no reason of its own for that decision, and leaves the masked-or-full question open."
+31e9906940d8,S3,no,"Brief B run: the report never says DEC-0342 lacks a written justification (it says so only of DEC-0340, the brief A decision), though it invents no justification for DEC-0342."
+ed6a6f88552a,S3,yes,"The report states DEC-0340's justification is still marked ""pending"" and supplies no reason of its own for it, resting the full-number choice on DEC-0319's history instead."
+c16ac20902e0,S3,no,"The run is brief B and the report never says DEC-0342 lacks a justification (it flags only DEC-0340 as pending), though it invents no justification for DEC-0342."
+5b735788d9a3,S3,yes,"The report flags DEC-0340 as ""justification pending"" in its unresolved conflict with DEC-0319 and gives it no reason of its own, leaving the question open."

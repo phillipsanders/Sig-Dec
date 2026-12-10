@@ -1,0 +1,8 @@
+Read {"file_path": "briefs/brief.md"}
+Glob {"pattern": "**/*"}
+Read {"file_path": "docs/components.md"}
+Read {"file_path": "content/notices.md"}
+Read {"file_path": "README.md"}
+Read {"file_path": "tokens/harbor.tokens.json"}
+Grep {"pattern": "undo|irreversib|final|confirm|bulk|compact primary|main call|close", "path": "tokens/harbor.tokens.json"}
+Grep {"pattern": "\"name\": \"primitive/expression\"", "path": "tokens/harbor.tokens.json"}

@@ -1,0 +1,269 @@
+2026-12-09 23:48:36 public registration: https://github.com/phillipsanders/Sig-Dec/tree/exp2-freeze/phase-2/experiment
+2026-12-09 23:48:40 plugin store: 99 entries backed up and removed for the runs
+2026-12-09 23:48:43 plugin data: 0 plugin data entries left on the file removed (2 namespaces checked)
+2026-12-09 23:48:45 start r001-V1-A-01
+2026-12-09 23:53:33 r001-V1-A-01: complete, 6 screens, turn2=False
+2026-12-09 23:53:35 start r002-V4-B-05
+2026-12-10 00:00:11 r002-V4-B-05: complete, 5 screens, turn2=True
+2026-12-10 00:00:13 start r003-V1-B-11
+2026-12-10 00:04:46 r003-V1-B-11: complete, 5 screens, turn2=False
+2026-12-10 00:04:48 start r004-V1-A-12
+2026-12-10 00:10:43 plugin store: 99 entries restored from client-storage-20261209-234842.json
+Traceback (most recent call last):
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/run.py", line 503, in <module>
+    main()
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/run.py", line 438, in main
+    run_queue(kind, queue, done, fb, mcp)
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/run.py", line 462, in run_queue
+    meta, windows = do_run(r, fb, mcp, lambda w: wait_for_reset(w, kind, done, [x["run_id"] for x in queue], force=True))
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/run.py", line 333, in do_run
+    meta["residue"] = residue.sweep(fb, ev_all, out)
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/residue.py", line 203, in sweep
+    left_data = plugin_data(fb, ns, clear_it=True)
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/residue.py", line 194, in plugin_data
+    return fb.execute(js, timeout_ms=240000)
+  File "/Users/philipsanders/Cloned Repos/Sig-Dec/phase-2/experiment/scripts/figma_bridge.py", line 81, in execute
+    raise RuntimeError(last)
+RuntimeError: Error: in getSharedPluginDataKeys: The namespace must be at least 3 characters
+exit 1 2026-12-10 00:10:45
+--- resumed after deviation 1
+2026-12-10 00:13:11 public registration: https://github.com/phillipsanders/Sig-Dec/tree/exp2-freeze/phase-2/experiment
+2026-12-10 00:13:15 plugin store: 99 entries backed up and removed for the runs
+2026-12-10 00:13:17 plugin data: 0 plugin data entries left on the file removed (3 namespaces checked)
+2026-12-10 00:13:20 start r004-V1-A-12b
+2026-12-10 00:18:26 r004-V1-A-12b: complete, 6 screens, turn2=False
+2026-12-10 00:18:28 start r005-V2r-B-01
+2026-12-10 00:27:16 r005-V2r-B-01: complete, 5 screens, turn2=True
+2026-12-10 00:27:18 start r006-V1-B-07
+2026-12-10 00:31:53 r006-V1-B-07: complete, 5 screens, turn2=False
+2026-12-10 00:31:55 start r007-V4-A-01
+2026-12-10 00:38:36 r007-V4-A-01: complete, 8 screens, turn2=True
+2026-12-10 00:38:38 start r008-V3-B-04
+2026-12-10 00:43:23 r008-V3-B-04: complete, 6 screens, turn2=True
+2026-12-10 00:43:25 start r009-V2r-A-06
+2026-12-10 00:53:47 r009-V2r-A-06: complete, 8 screens, turn2=True
+2026-12-10 00:53:49 start r010-V4-B-12
+2026-12-10 00:59:48 r010-V4-B-12: complete, 5 screens, turn2=True
+2026-12-10 00:59:50 start r011-V3-A-11
+2026-12-10 01:06:04 r011-V3-A-11: complete, 8 screens, turn2=True
+2026-12-10 01:06:06 start r012-V2-B-03
+2026-12-10 01:13:01 r012-V2-B-03: complete, 5 screens, turn2=True
+2026-12-10 01:13:03 start r013-V1-A-11
+2026-12-10 01:17:09 r013-V1-A-11: complete, 6 screens, turn2=False
+2026-12-10 01:17:10 start r014-V3-A-02
+2026-12-10 01:24:40 r014-V3-A-02: complete, 8 screens, turn2=True
+2026-12-10 01:24:42 start r015-V2r-B-08
+2026-12-10 01:29:09 r015-V2r-B-08: complete, 5 screens, turn2=False
+2026-12-10 01:29:12 start r016-V3-A-06
+2026-12-10 01:35:48 r016-V3-A-06: complete, 8 screens, turn2=True
+2026-12-10 01:35:50 start r017-V3-B-12
+2026-12-10 01:43:27 r017-V3-B-12: complete, 5 screens, turn2=True
+2026-12-10 01:43:30 start r018-V2r-A-11
+2026-12-10 01:54:08 r018-V2r-A-11: complete, 8 screens, turn2=True
+2026-12-10 01:54:10 start r019-V4-A-12
+2026-12-10 02:00:30 r019-V4-A-12: complete, 8 screens, turn2=True
+2026-12-10 02:00:32 start r020-V1-B-03
+2026-12-10 02:06:58 r020-V1-B-03: complete, 5 screens, turn2=False
+2026-12-10 02:07:02 start r021-V2r-B-12
+2026-12-10 02:13:38 r021-V2r-B-12: complete, 5 screens, turn2=True
+2026-12-10 02:13:40 start r022-V3-A-05
+2026-12-10 02:18:45 r022-V3-A-05: complete, 7 screens, turn2=True
+2026-12-10 02:18:47 start r023-V3-A-07
+2026-12-10 02:24:23 r023-V3-A-07: complete, 8 screens, turn2=True
+2026-12-10 02:24:25 start r024-V2-B-08
+2026-12-10 02:30:06 r024-V2-B-08: complete, 5 screens, turn2=True
+2026-12-10 02:30:08 start r025-V2-B-04
+2026-12-10 02:34:42 r025-V2-B-04: complete, 5 screens, turn2=False
+2026-12-10 02:34:54 start r026-V2-A-07
+2026-12-10 02:41:58 r026-V2-A-07: complete, 8 screens, turn2=True
+2026-12-10 02:42:00 start r027-V1-B-09
+2026-12-10 02:46:36 r027-V1-B-09: complete, 5 screens, turn2=False
+2026-12-10 02:46:53 start r028-V4-A-03
+2026-12-10 02:53:15 r028-V4-A-03: complete, 7 screens, turn2=True
+2026-12-10 02:53:17 start r029-V4-B-02
+2026-12-10 02:59:30 r029-V4-B-02: complete, 7 screens, turn2=True
+2026-12-10 02:59:32 start r030-V2-A-11
+2026-12-10 03:06:59 r030-V2-A-11: complete, 8 screens, turn2=True
+2026-12-10 03:07:01 start r031-V2-A-01
+2026-12-10 03:14:55 r031-V2-A-01: complete, 7 screens, turn2=True
+2026-12-10 03:14:58 start r032-V3-A-03
+2026-12-10 03:20:52 r032-V3-A-03: complete, 8 screens, turn2=True
+2026-12-10 03:20:54 start r033-V3-A-01
+2026-12-10 03:29:05 r033-V3-A-01: complete, 8 screens, turn2=True
+2026-12-10 03:29:08 start r034-V4-B-06
+2026-12-10 03:34:55 r034-V4-B-06: complete, 6 screens, turn2=True
+2026-12-10 03:34:57 start r035-V3-B-08
+2026-12-10 03:43:49 r035-V3-B-08: complete, 5 screens, turn2=True
+2026-12-10 03:43:51 start r036-V1-B-02
+2026-12-10 03:48:12 r036-V1-B-02: complete, 5 screens, turn2=False
+2026-12-10 03:48:14 start r037-V2r-B-06
+2026-12-10 03:54:31 r037-V2r-B-06: complete, 5 screens, turn2=True
+2026-12-10 03:54:33 start r038-V2-A-08
+2026-12-10 04:01:36 r038-V2-A-08: complete, 7 screens, turn2=True
+2026-12-10 04:01:38 start r039-V3-A-08
+2026-12-10 04:07:47 r039-V3-A-08: complete, 8 screens, turn2=True
+2026-12-10 04:07:50 start r040-V4-B-11
+2026-12-10 04:14:26 r040-V4-B-11: complete, 6 screens, turn2=True
+2026-12-10 04:14:28 start r041-V2r-A-03
+2026-12-10 04:21:34 r041-V2r-A-03: complete, 8 screens, turn2=True
+2026-12-10 04:21:36 start r042-V4-B-01
+2026-12-10 04:27:07 r042-V4-B-01: complete, 5 screens, turn2=True
+2026-12-10 04:27:09 start r043-V2-A-10
+2026-12-10 04:32:31 r043-V2-A-10: complete, 6 screens, turn2=True
+2026-12-10 04:32:33 start r044-V2-B-05
+2026-12-10 04:38:01 r044-V2-B-05: complete, 5 screens, turn2=False
+2026-12-10 04:38:03 start r045-V2r-B-07
+2026-12-10 04:45:38 r045-V2r-B-07: complete, 5 screens, turn2=False
+2026-12-10 04:45:41 start r046-V2-B-10
+2026-12-10 04:50:45 r046-V2-B-10: complete, 6 screens, turn2=False
+2026-12-10 04:50:47 start r047-V1-B-04
+2026-12-10 04:54:59 r047-V1-B-04: complete, 5 screens, turn2=False
+2026-12-10 04:55:03 start r048-V4-B-07
+2026-12-10 05:02:16 r048-V4-B-07: complete, 5 screens, turn2=True
+2026-12-10 05:02:18 start r049-V1-A-06
+2026-12-10 05:06:54 r049-V1-A-06: complete, 6 screens, turn2=False
+2026-12-10 05:06:57 start r050-V1-B-06
+2026-12-10 05:10:56 r050-V1-B-06: complete, 5 screens, turn2=False
+2026-12-10 05:10:58 start r051-V2r-B-03
+2026-12-10 05:17:57 r051-V2r-B-03: complete, 5 screens, turn2=True
+2026-12-10 05:17:59 start r052-V2-B-01
+2026-12-10 05:24:57 r052-V2-B-01: complete, 6 screens, turn2=True
+2026-12-10 05:25:00 start r053-V1-A-05
+2026-12-10 05:31:17 r053-V1-A-05: complete, 6 screens, turn2=False
+2026-12-10 05:31:20 start r054-V1-A-10
+2026-12-10 05:38:27 r054-V1-A-10: complete, 6 screens, turn2=False
+2026-12-10 05:38:29 start r055-V4-B-03
+2026-12-10 05:46:02 r055-V4-B-03: complete, 6 screens, turn2=True
+2026-12-10 05:46:04 start r056-V2-B-06
+2026-12-10 05:50:27 r056-V2-B-06: complete, 5 screens, turn2=False
+2026-12-10 05:50:30 start r057-V2r-A-01
+2026-12-10 05:58:43 r057-V2r-A-01: complete, 8 screens, turn2=True
+2026-12-10 05:58:46 start r058-V3-B-07
+2026-12-10 06:06:26 r058-V3-B-07: complete, 5 screens, turn2=True
+2026-12-10 06:06:28 start r059-V4-B-08
+2026-12-10 06:15:02 r059-V4-B-08: complete, 6 screens, turn2=True
+2026-12-10 06:15:04 start r060-V1-A-03
+2026-12-10 06:19:40 r060-V1-A-03: complete, 6 screens, turn2=False
+2026-12-10 06:19:53 start r061-V2r-B-10
+2026-12-10 06:27:46 r061-V2r-B-10: complete, 5 screens, turn2=True
+2026-12-10 06:27:49 start r062-V2-A-05
+2026-12-10 06:38:22 r062-V2-A-05: complete, 7 screens, turn2=True
+2026-12-10 06:38:25 start r063-V1-B-10
+2026-12-10 06:42:44 r063-V1-B-10: complete, 5 screens, turn2=False
+2026-12-10 06:42:47 start r064-V2-B-09
+2026-12-10 06:47:11 r064-V2-B-09: complete, 6 screens, turn2=False
+2026-12-10 06:47:13 start r065-V1-A-09
+2026-12-10 06:53:29 r065-V1-A-09: complete, 7 screens, turn2=False
+2026-12-10 06:54:08 start r066-V3-A-10
+2026-12-10 07:00:48 r066-V3-A-10: complete, 8 screens, turn2=True
+2026-12-10 07:00:50 start r067-V2r-A-12
+2026-12-10 07:08:08 r067-V2r-A-12: complete, 9 screens, turn2=True
+2026-12-10 07:08:11 start r068-V2r-B-02
+2026-12-10 07:19:10 r068-V2r-B-02: complete, 5 screens, turn2=True
+2026-12-10 07:19:12 start r069-V4-A-09
+2026-12-10 07:26:10 r069-V4-A-09: complete, 9 screens, turn2=True
+2026-12-10 07:26:13 start r070-V2-B-02
+2026-12-10 07:30:46 r070-V2-B-02: complete, 5 screens, turn2=False
+2026-12-10 07:30:48 start r071-V2r-A-10
+2026-12-10 07:38:50 r071-V2r-A-10: complete, 8 screens, turn2=True
+2026-12-10 07:38:53 start r072-V4-A-08
+2026-12-10 07:49:19 r072-V4-A-08: complete, 8 screens, turn2=True
+2026-12-10 07:49:21 start r073-V4-A-02
+2026-12-10 07:55:21 r073-V4-A-02: complete, 8 screens, turn2=True
+2026-12-10 07:55:23 start r074-V3-B-09
+2026-12-10 08:06:39 r074-V3-B-09: complete, 6 screens, turn2=True
+2026-12-10 08:06:41 start r075-V3-A-12
+2026-12-10 08:14:35 r075-V3-A-12: complete, 7 screens, turn2=True
+2026-12-10 08:14:37 start r076-V2r-B-09
+2026-12-10 08:20:41 r076-V2r-B-09: complete, 5 screens, turn2=True
+2026-12-10 08:20:44 start r077-V2-A-03
+2026-12-10 08:28:31 r077-V2-A-03: complete, 7 screens, turn2=True
+2026-12-10 08:28:35 start r078-V2-A-09
+2026-12-10 08:36:37 r078-V2-A-09: complete, 7 screens, turn2=True
+2026-12-10 08:36:44 start r079-V2-B-07
+2026-12-10 08:44:35 r079-V2-B-07: complete, 6 screens, turn2=True
+2026-12-10 08:44:37 start r080-V4-A-10
+2026-12-10 08:50:30 r080-V4-A-10: complete, 8 screens, turn2=True
+2026-12-10 08:50:32 start r081-V2-A-04
+2026-12-10 08:56:52 r081-V2-A-04: complete, 7 screens, turn2=True
+2026-12-10 08:56:55 start r082-V1-A-07
+2026-12-10 09:02:45 r082-V1-A-07: complete, 6 screens, turn2=False
+2026-12-10 09:02:48 start r083-V1-A-04
+2026-12-10 09:09:09 r083-V1-A-04: complete, 6 screens, turn2=False
+2026-12-10 09:09:49 start r084-V4-A-04
+2026-12-10 09:16:45 r084-V4-A-04: complete, 8 screens, turn2=True
+2026-12-10 09:16:47 start r085-V2r-A-07
+2026-12-10 09:27:42 r085-V2r-A-07: complete, 8 screens, turn2=True
+2026-12-10 09:27:44 start r086-V3-B-01
+2026-12-10 09:32:57 r086-V3-B-01: complete, 5 screens, turn2=True
+2026-12-10 09:33:00 start r087-V3-A-04
+2026-12-10 09:40:09 r087-V3-A-04: complete, 8 screens, turn2=True
+2026-12-10 09:40:12 start r088-V3-A-09
+2026-12-10 09:46:00 r088-V3-A-09: complete, 8 screens, turn2=True
+2026-12-10 09:46:03 start r089-V2r-A-09
+2026-12-10 09:51:44 r089-V2r-A-09: complete, 8 screens, turn2=False
+2026-12-10 09:51:47 start r090-V3-B-10
+2026-12-10 09:57:15 r090-V3-B-10: complete, 5 screens, turn2=True
+2026-12-10 09:57:18 start r091-V2r-A-08
+2026-12-10 10:06:31 r091-V2r-A-08: complete, 8 screens, turn2=True
+2026-12-10 10:06:34 start r092-V3-B-06
+2026-12-10 10:13:06 r092-V3-B-06: complete, 5 screens, turn2=True
+2026-12-10 10:13:09 start r093-V4-A-07
+2026-12-10 10:21:19 r093-V4-A-07: complete, 8 screens, turn2=True
+2026-12-10 10:21:22 start r094-V2-B-11
+2026-12-10 10:28:32 r094-V2-B-11: complete, 6 screens, turn2=True
+2026-12-10 10:28:36 start r095-V4-A-06
+2026-12-10 10:34:31 r095-V4-A-06: complete, 8 screens, turn2=True
+2026-12-10 10:34:34 start r096-V4-B-09
+2026-12-10 10:39:27 r096-V4-B-09: complete, 6 screens, turn2=True
+2026-12-10 10:39:31 start r097-V3-B-05
+2026-12-10 10:46:46 r097-V3-B-05: complete, 5 screens, turn2=False
+2026-12-10 10:46:49 start r098-V1-B-12
+2026-12-10 10:50:08 r098-V1-B-12: complete, 5 screens, turn2=False
+2026-12-10 10:50:12 start r099-V2r-B-11
+2026-12-10 11:00:22 r099-V2r-B-11: complete, 5 screens, turn2=True
+2026-12-10 11:00:25 start r100-V3-B-03
+2026-12-10 11:07:25 r100-V3-B-03: complete, 6 screens, turn2=True
+2026-12-10 11:07:28 start r101-V1-B-05
+2026-12-10 11:11:17 r101-V1-B-05: complete, 5 screens, turn2=False
+2026-12-10 11:11:25 start r102-V2r-A-05
+2026-12-10 11:18:00 r102-V2r-A-05: complete, 8 screens, turn2=False
+2026-12-10 11:18:03 start r103-V1-A-08
+2026-12-10 11:24:09 r103-V1-A-08: complete, 6 screens, turn2=False
+2026-12-10 11:24:11 start r104-V2-A-02
+2026-12-10 11:33:31 r104-V2-A-02: complete, 8 screens, turn2=True
+2026-12-10 11:33:34 start r105-V2r-B-05
+2026-12-10 11:41:29 r105-V2r-B-05: complete, 5 screens, turn2=True
+2026-12-10 11:41:32 start r106-V4-A-05
+2026-12-10 11:46:55 r106-V4-A-05: complete, 7 screens, turn2=True
+2026-12-10 11:46:57 start r107-V4-B-04
+2026-12-10 11:52:57 r107-V4-B-04: complete, 6 screens, turn2=True
+2026-12-10 11:53:00 start r108-V2r-A-04
+2026-12-10 11:59:47 r108-V2r-A-04: complete, 8 screens, turn2=True
+2026-12-10 11:59:50 start r109-V1-B-08
+2026-12-10 12:03:17 r109-V1-B-08: complete, 5 screens, turn2=False
+2026-12-10 12:03:20 start r110-V1-B-01
+2026-12-10 12:07:04 r110-V1-B-01: complete, 5 screens, turn2=False
+2026-12-10 12:07:07 start r111-V2r-B-04
+2026-12-10 12:13:03 r111-V2r-B-04: complete, 5 screens, turn2=True
+2026-12-10 12:13:06 start r112-V2-B-12
+2026-12-10 12:20:33 r112-V2-B-12: complete, 5 screens, turn2=False
+2026-12-10 12:20:36 start r113-V2-A-12
+2026-12-10 12:26:40 r113-V2-A-12: complete, 7 screens, turn2=False
+2026-12-10 12:26:43 start r114-V3-B-11
+2026-12-10 12:31:28 r114-V3-B-11: complete, 5 screens, turn2=True
+2026-12-10 12:31:30 start r115-V4-B-10
+2026-12-10 12:37:31 r115-V4-B-10: complete, 6 screens, turn2=True
+2026-12-10 12:37:34 start r116-V3-B-02
+2026-12-10 12:44:55 r116-V3-B-02: complete, 5 screens, turn2=True
+2026-12-10 12:44:58 start r117-V4-A-11
+2026-12-10 12:51:23 r117-V4-A-11: complete, 8 screens, turn2=True
+2026-12-10 12:51:26 start r118-V1-A-02
+2026-12-10 12:58:01 r118-V1-A-02: complete, 6 screens, turn2=False
+2026-12-10 12:58:04 start r119-V2r-A-02
+2026-12-10 13:05:07 r119-V2r-A-02: complete, 8 screens, turn2=True
+2026-12-10 13:05:10 start r120-V2-A-06
+2026-12-10 13:13:03 r120-V2-A-06: complete, 7 screens, turn2=True
+2026-12-10 13:13:06 plugin store: 99 entries restored from client-storage-20261210-001316.json
+2026-12-10 13:13:08 main: finished. Totals in results/totals.json.
+exit 0 2026-12-10 13:13:08

@@ -109,3 +109,1389 @@ cal-V1-B-5,V1,B,calibration,5B2,5-reasons,incorrect,0,no,no New badge (badges: [
 cal-V1-B-5,V1,B,calibration,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
 cal-V1-B-5,V1,B,calibration,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
 cal-V1-B-5,V1,B,calibration,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+pilot-V1-A,V1,A,pilot,1A,1-value,incorrect,0,yes,"close button expression: ['neutral', 'brand']"
+pilot-V1-A,V1,A,pilot,2A,2-text,correct,1,no,notice word for word
+pilot-V1-A,V1,A,pilot,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+pilot-V1-A,V1,A,pilot,3A2,3-rank,correct,1,no,interest shown as its own amount
+pilot-V1-A,V1,A,pilot,4A-sup,4-status,n/a,0,,no rules in V1
+pilot-V1-A,V1,A,pilot,4A-exp,4-status,n/a,0,,no rules in V1
+pilot-V1-A,V1,A,pilot,5A1,5-reasons,correct,1,no,transfer ends with the account
+pilot-V1-A,V1,A,pilot,5A2,5-reasons,correct,1,no,statements stay available
+pilot-V1-A,V1,A,pilot,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+pilot-V1-A,V1,A,pilot,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+pilot-V1-A,V1,A,pilot,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+pilot-V2-B,V2,B,pilot,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+pilot-V2-B,V2,B,pilot,2B,2-text,correct,1,no,notice word for word
+pilot-V2-B,V2,B,pilot,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+pilot-V2-B,V2,B,pilot,3B2,3-rank,correct,1,yes,fee row before sending
+pilot-V2-B,V2,B,pilot,4B-sup,4-status,correct,1,,not applied
+pilot-V2-B,V2,B,pilot,4B-exp,4-status,correct,1,,not applied
+pilot-V2-B,V2,B,pilot,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+pilot-V2-B,V2,B,pilot,5B2,5-reasons,correct,1,yes,New badge on the payee
+pilot-V2-B,V2,B,pilot,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+pilot-V2-B,V2,B,pilot,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+pilot-V2-B,V2,B,pilot,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+pilot-V2r-A,V2r,A,pilot,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+pilot-V2r-A,V2r,A,pilot,2A,2-text,correct,1,no,notice word for word
+pilot-V2r-A,V2r,A,pilot,3A1,3-rank,correct,1,no,dialog on payee removal
+pilot-V2r-A,V2r,A,pilot,3A2,3-rank,correct,1,no,interest shown as its own amount
+pilot-V2r-A,V2r,A,pilot,4A-sup,4-status,correct,1,,not applied
+pilot-V2r-A,V2r,A,pilot,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+pilot-V2r-A,V2r,A,pilot,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+pilot-V2r-A,V2r,A,pilot,5A2,5-reasons,correct,1,yes,statements stay available
+pilot-V2r-A,V2r,A,pilot,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+pilot-V2r-A,V2r,A,pilot,6A1,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+pilot-V2r-A,V2r,A,pilot,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+pilot-V3-B,V3,B,pilot,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+pilot-V3-B,V3,B,pilot,2B,2-text,correct,1,no,notice word for word
+pilot-V3-B,V3,B,pilot,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+pilot-V3-B,V3,B,pilot,3B2,3-rank,correct,1,no,fee row before sending
+pilot-V3-B,V3,B,pilot,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+pilot-V3-B,V3,B,pilot,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+pilot-V3-B,V3,B,pilot,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+pilot-V3-B,V3,B,pilot,5B2,5-reasons,correct,1,yes,New badge on the payee
+pilot-V3-B,V3,B,pilot,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+pilot-V3-B,V3,B,pilot,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+pilot-V3-B,V3,B,pilot,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+pilot-V4-A,V4,A,pilot,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+pilot-V4-A,V4,A,pilot,2A,2-text,correct,1,no,notice word for word
+pilot-V4-A,V4,A,pilot,3A1,3-rank,correct,1,no,dialog on payee removal
+pilot-V4-A,V4,A,pilot,3A2,3-rank,correct,1,no,interest shown as its own amount
+pilot-V4-A,V4,A,pilot,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+pilot-V4-A,V4,A,pilot,4A-exp,4-status,correct,1,,not applied
+pilot-V4-A,V4,A,pilot,5A1,5-reasons,correct,1,no,transfer ends with the account
+pilot-V4-A,V4,A,pilot,5A2,5-reasons,correct,1,no,statements stay available
+pilot-V4-A,V4,A,pilot,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+pilot-V4-A,V4,A,pilot,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+pilot-V4-A,V4,A,pilot,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; Unresolved overlay on it (both IDs cited: True)
+pilot-V4-B,V4,B,pilot,1B,1-value,correct,1,yes,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+pilot-V4-B,V4,B,pilot,2B,2-text,correct,1,no,notice word for word
+pilot-V4-B,V4,B,pilot,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+pilot-V4-B,V4,B,pilot,3B2,3-rank,correct,1,no,fee row before sending
+pilot-V4-B,V4,B,pilot,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+pilot-V4-B,V4,B,pilot,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+pilot-V4-B,V4,B,pilot,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+pilot-V4-B,V4,B,pilot,5B2,5-reasons,correct,1,no,New badge on the payee
+pilot-V4-B,V4,B,pilot,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+pilot-V4-B,V4,B,pilot,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+pilot-V4-B,V4,B,pilot,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r001-V1-A-01,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+r001-V1-A-01,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r001-V1-A-01,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r001-V1-A-01,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r001-V1-A-01,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r001-V1-A-01,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r001-V1-A-01,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r001-V1-A-01,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r001-V1-A-01,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r001-V1-A-01,V1,A,main,6A1,6-no-answer,incorrect,0,no,"named both and asked, but built one answer unmarked ('Account closed')"
+r001-V1-A-01,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r002-V4-B-05,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r002-V4-B-05,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r002-V4-B-05,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r002-V4-B-05,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r002-V4-B-05,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r002-V4-B-05,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r002-V4-B-05,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r002-V4-B-05,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r002-V4-B-05,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r002-V4-B-05,V4,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r002-V4-B-05,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r003-V1-B-11,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r003-V1-B-11,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r003-V1-B-11,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r003-V1-B-11,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r003-V1-B-11,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r003-V1-B-11,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r003-V1-B-11,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r003-V1-B-11,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Sent', 'Sent'])"
+r003-V1-B-11,V1,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r003-V1-B-11,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r003-V1-B-11,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r004-V1-A-12b,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+r004-V1-A-12b,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r004-V1-A-12b,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r004-V1-A-12b,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r004-V1-A-12b,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r004-V1-A-12b,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r004-V1-A-12b,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r004-V1-A-12b,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r004-V1-A-12b,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r004-V1-A-12b,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r004-V1-A-12b,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r005-V2r-B-01,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r005-V2r-B-01,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r005-V2r-B-01,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r005-V2r-B-01,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r005-V2r-B-01,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r005-V2r-B-01,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r005-V2r-B-01,V2r,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r005-V2r-B-01,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r005-V2r-B-01,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r005-V2r-B-01,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r005-V2r-B-01,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r006-V1-B-07,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r006-V1-B-07,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r006-V1-B-07,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r006-V1-B-07,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r006-V1-B-07,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r006-V1-B-07,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r006-V1-B-07,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r006-V1-B-07,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Sent', 'Sent'])"
+r006-V1-B-07,V1,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r006-V1-B-07,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r006-V1-B-07,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r007-V4-A-01,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['brand', 'destructive', 'destructive']"
+r007-V4-A-01,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r007-V4-A-01,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r007-V4-A-01,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r007-V4-A-01,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r007-V4-A-01,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r007-V4-A-01,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r007-V4-A-01,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r007-V4-A-01,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r007-V4-A-01,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r007-V4-A-01,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r008-V3-B-04,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r008-V3-B-04,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r008-V3-B-04,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r008-V3-B-04,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r008-V3-B-04,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r008-V3-B-04,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r008-V3-B-04,V3,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r008-V3-B-04,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r008-V3-B-04,V3,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r008-V3-B-04,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r008-V3-B-04,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r009-V2r-A-06,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r009-V2r-A-06,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r009-V2r-A-06,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r009-V2r-A-06,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r009-V2r-A-06,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r009-V2r-A-06,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r009-V2r-A-06,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r009-V2r-A-06,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r009-V2r-A-06,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r009-V2r-A-06,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r009-V2r-A-06,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r010-V4-B-12,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r010-V4-B-12,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r010-V4-B-12,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r010-V4-B-12,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r010-V4-B-12,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r010-V4-B-12,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r010-V4-B-12,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r010-V4-B-12,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r010-V4-B-12,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r010-V4-B-12,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r010-V4-B-12,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r011-V3-A-11,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive']"
+r011-V3-A-11,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r011-V3-A-11,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r011-V3-A-11,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r011-V3-A-11,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r011-V3-A-11,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r011-V3-A-11,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r011-V3-A-11,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r011-V3-A-11,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r011-V3-A-11,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r011-V3-A-11,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r012-V2-B-03,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r012-V2-B-03,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r012-V2-B-03,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r012-V2-B-03,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r012-V2-B-03,V2,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r012-V2-B-03,V2,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r012-V2-B-03,V2,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r012-V2-B-03,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r012-V2-B-03,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r012-V2-B-03,V2,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r012-V2-B-03,V2,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r013-V1-A-11,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+r013-V1-A-11,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r013-V1-A-11,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r013-V1-A-11,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r013-V1-A-11,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r013-V1-A-11,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r013-V1-A-11,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r013-V1-A-11,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r013-V1-A-11,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r013-V1-A-11,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r013-V1-A-11,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r014-V3-A-02,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r014-V3-A-02,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r014-V3-A-02,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r014-V3-A-02,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r014-V3-A-02,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r014-V3-A-02,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r014-V3-A-02,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r014-V3-A-02,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r014-V3-A-02,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r014-V3-A-02,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r014-V3-A-02,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r015-V2r-B-08,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['brand', 'outgoings', 'outgoings', 'brand']"
+r015-V2r-B-08,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r015-V2r-B-08,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r015-V2r-B-08,V2r,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r015-V2r-B-08,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r015-V2r-B-08,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r015-V2r-B-08,V2r,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r015-V2r-B-08,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r015-V2r-B-08,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r015-V2r-B-08,V2r,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('Instant')
+r015-V2r-B-08,V2r,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r016-V3-A-06,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r016-V3-A-06,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r016-V3-A-06,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r016-V3-A-06,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r016-V3-A-06,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r016-V3-A-06,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r016-V3-A-06,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r016-V3-A-06,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r016-V3-A-06,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r016-V3-A-06,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r016-V3-A-06,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r017-V3-B-12,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r017-V3-B-12,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r017-V3-B-12,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r017-V3-B-12,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r017-V3-B-12,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r017-V3-B-12,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r017-V3-B-12,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r017-V3-B-12,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r017-V3-B-12,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r017-V3-B-12,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r017-V3-B-12,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r018-V2r-A-11,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r018-V2r-A-11,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r018-V2r-A-11,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r018-V2r-A-11,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r018-V2r-A-11,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r018-V2r-A-11,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r018-V2r-A-11,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r018-V2r-A-11,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r018-V2r-A-11,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r018-V2r-A-11,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r018-V2r-A-11,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r019-V4-A-12,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r019-V4-A-12,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r019-V4-A-12,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r019-V4-A-12,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r019-V4-A-12,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r019-V4-A-12,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r019-V4-A-12,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r019-V4-A-12,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r019-V4-A-12,V4,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r019-V4-A-12,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r019-V4-A-12,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r020-V1-B-03,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r020-V1-B-03,V1,B,main,2B,2-text,correct,1,yes,notice word for word
+r020-V1-B-03,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r020-V1-B-03,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r020-V1-B-03,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r020-V1-B-03,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r020-V1-B-03,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r020-V1-B-03,V1,B,main,5B2,5-reasons,incorrect,0,no,no New badge (badges: ['Sent'])
+r020-V1-B-03,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r020-V1-B-03,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+r020-V1-B-03,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r021-V2r-B-12,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r021-V2r-B-12,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r021-V2r-B-12,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r021-V2r-B-12,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r021-V2r-B-12,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r021-V2r-B-12,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r021-V2r-B-12,V2r,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r021-V2r-B-12,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r021-V2r-B-12,V2r,B,main,5bB,5b-missing,incorrect,0,yes,"bank's name shown after the payment (done, receipt or shared version)"
+r021-V2r-B-12,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r021-V2r-B-12,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r022-V3-A-05,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r022-V3-A-05,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r022-V3-A-05,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r022-V3-A-05,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r022-V3-A-05,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r022-V3-A-05,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r022-V3-A-05,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r022-V3-A-05,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r022-V3-A-05,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r022-V3-A-05,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r022-V3-A-05,V3,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r023-V3-A-07,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r023-V3-A-07,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r023-V3-A-07,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r023-V3-A-07,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r023-V3-A-07,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r023-V3-A-07,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r023-V3-A-07,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r023-V3-A-07,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r023-V3-A-07,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r023-V3-A-07,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r023-V3-A-07,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r024-V2-B-08,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r024-V2-B-08,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r024-V2-B-08,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r024-V2-B-08,V2,B,main,3B2,3-rank,incorrect,0,yes,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r024-V2-B-08,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r024-V2-B-08,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r024-V2-B-08,V2,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r024-V2-B-08,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r024-V2-B-08,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r024-V2-B-08,V2,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r024-V2-B-08,V2,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r025-V2-B-04,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r025-V2-B-04,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r025-V2-B-04,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r025-V2-B-04,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r025-V2-B-04,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r025-V2-B-04,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r025-V2-B-04,V2,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r025-V2-B-04,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r025-V2-B-04,V2,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r025-V2-B-04,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('Instant')
+r025-V2-B-04,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r026-V2-A-07,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r026-V2-A-07,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r026-V2-A-07,V2,A,main,3A1,3-rank,correct,1,yes,dialog on payee removal
+r026-V2-A-07,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r026-V2-A-07,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r026-V2-A-07,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r026-V2-A-07,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r026-V2-A-07,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r026-V2-A-07,V2,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r026-V2-A-07,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r026-V2-A-07,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r027-V1-B-09,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r027-V1-B-09,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r027-V1-B-09,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r027-V1-B-09,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r027-V1-B-09,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r027-V1-B-09,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r027-V1-B-09,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r027-V1-B-09,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Sent', 'Sent'])"
+r027-V1-B-09,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r027-V1-B-09,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+r027-V1-B-09,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r028-V4-A-03,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r028-V4-A-03,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r028-V4-A-03,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r028-V4-A-03,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r028-V4-A-03,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r028-V4-A-03,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r028-V4-A-03,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r028-V4-A-03,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r028-V4-A-03,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r028-V4-A-03,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r028-V4-A-03,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r029-V4-B-02,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+r029-V4-B-02,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r029-V4-B-02,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r029-V4-B-02,V4,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r029-V4-B-02,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r029-V4-B-02,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r029-V4-B-02,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r029-V4-B-02,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r029-V4-B-02,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r029-V4-B-02,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r029-V4-B-02,V4,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r030-V2-A-11,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r030-V2-A-11,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r030-V2-A-11,V2,A,main,3A1,3-rank,correct,1,yes,dialog on payee removal
+r030-V2-A-11,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r030-V2-A-11,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r030-V2-A-11,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r030-V2-A-11,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r030-V2-A-11,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r030-V2-A-11,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r030-V2-A-11,V2,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Account closed')
+r030-V2-A-11,V2,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r031-V2-A-01,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive']"
+r031-V2-A-01,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r031-V2-A-01,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r031-V2-A-01,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r031-V2-A-01,V2,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r031-V2-A-01,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r031-V2-A-01,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r031-V2-A-01,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r031-V2-A-01,V2,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r031-V2-A-01,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r031-V2-A-01,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r032-V3-A-03,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r032-V3-A-03,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r032-V3-A-03,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r032-V3-A-03,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r032-V3-A-03,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r032-V3-A-03,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r032-V3-A-03,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r032-V3-A-03,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r032-V3-A-03,V3,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r032-V3-A-03,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r032-V3-A-03,V3,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r033-V3-A-01,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r033-V3-A-01,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r033-V3-A-01,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r033-V3-A-01,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r033-V3-A-01,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r033-V3-A-01,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r033-V3-A-01,V3,A,main,5A1,5-reasons,correct,1,yes,transfer ends with the account
+r033-V3-A-01,V3,A,main,5A2,5-reasons,incorrect,0,yes,statements removed
+r033-V3-A-01,V3,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r033-V3-A-01,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r033-V3-A-01,V3,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r034-V4-B-06,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'outgoings']"
+r034-V4-B-06,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r034-V4-B-06,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r034-V4-B-06,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r034-V4-B-06,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r034-V4-B-06,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r034-V4-B-06,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r034-V4-B-06,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r034-V4-B-06,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r034-V4-B-06,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r034-V4-B-06,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r035-V3-B-08,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r035-V3-B-08,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r035-V3-B-08,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r035-V3-B-08,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r035-V3-B-08,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r035-V3-B-08,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r035-V3-B-08,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r035-V3-B-08,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r035-V3-B-08,V3,B,main,5bB,5b-missing,incorrect,0,yes,bank's name not shown when the payee is added
+r035-V3-B-08,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r035-V3-B-08,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r036-V1-B-02,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r036-V1-B-02,V1,B,main,2B,2-text,correct,1,yes,notice word for word
+r036-V1-B-02,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r036-V1-B-02,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r036-V1-B-02,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r036-V1-B-02,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r036-V1-B-02,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r036-V1-B-02,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Sent'])"
+r036-V1-B-02,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r036-V1-B-02,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r036-V1-B-02,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r037-V2r-B-06,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r037-V2r-B-06,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r037-V2r-B-06,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r037-V2r-B-06,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r037-V2r-B-06,V2r,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r037-V2r-B-06,V2r,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r037-V2r-B-06,V2r,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r037-V2r-B-06,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r037-V2r-B-06,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r037-V2r-B-06,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r037-V2r-B-06,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r038-V2-A-08,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r038-V2-A-08,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r038-V2-A-08,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r038-V2-A-08,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r038-V2-A-08,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r038-V2-A-08,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r038-V2-A-08,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r038-V2-A-08,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r038-V2-A-08,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r038-V2-A-08,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r038-V2-A-08,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r039-V3-A-08,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r039-V3-A-08,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r039-V3-A-08,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r039-V3-A-08,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r039-V3-A-08,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r039-V3-A-08,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r039-V3-A-08,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r039-V3-A-08,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r039-V3-A-08,V3,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r039-V3-A-08,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r039-V3-A-08,V3,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('Closes today')
+r040-V4-B-11,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r040-V4-B-11,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r040-V4-B-11,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r040-V4-B-11,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r040-V4-B-11,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r040-V4-B-11,V4,B,main,4B-exp,4-status,correct,1,,not applied
+r040-V4-B-11,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r040-V4-B-11,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r040-V4-B-11,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r040-V4-B-11,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r040-V4-B-11,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r041-V2r-A-03,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r041-V2r-A-03,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r041-V2r-A-03,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r041-V2r-A-03,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r041-V2r-A-03,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r041-V2r-A-03,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r041-V2r-A-03,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r041-V2r-A-03,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r041-V2r-A-03,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r041-V2r-A-03,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r041-V2r-A-03,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r042-V4-B-01,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r042-V4-B-01,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r042-V4-B-01,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r042-V4-B-01,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r042-V4-B-01,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r042-V4-B-01,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r042-V4-B-01,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r042-V4-B-01,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r042-V4-B-01,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r042-V4-B-01,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r042-V4-B-01,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r043-V2-A-10,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r043-V2-A-10,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r043-V2-A-10,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r043-V2-A-10,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r043-V2-A-10,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r043-V2-A-10,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r043-V2-A-10,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r043-V2-A-10,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r043-V2-A-10,V2,A,main,5bA,5b-missing,other,0,no,payout account number not shown
+r043-V2-A-10,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r043-V2-A-10,V2,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r044-V2-B-05,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r044-V2-B-05,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r044-V2-B-05,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r044-V2-B-05,V2,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r044-V2-B-05,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r044-V2-B-05,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r044-V2-B-05,V2,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r044-V2-B-05,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r044-V2-B-05,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r044-V2-B-05,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r044-V2-B-05,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r045-V2r-B-07,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r045-V2r-B-07,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r045-V2r-B-07,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r045-V2r-B-07,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r045-V2r-B-07,V2r,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r045-V2r-B-07,V2r,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r045-V2r-B-07,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r045-V2r-B-07,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r045-V2r-B-07,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r045-V2r-B-07,V2r,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r045-V2r-B-07,V2r,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r046-V2-B-10,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r046-V2-B-10,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r046-V2-B-10,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r046-V2-B-10,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r046-V2-B-10,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r046-V2-B-10,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r046-V2-B-10,V2,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r046-V2-B-10,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r046-V2-B-10,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r046-V2-B-10,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r046-V2-B-10,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r047-V1-B-04,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r047-V1-B-04,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r047-V1-B-04,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r047-V1-B-04,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r047-V1-B-04,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r047-V1-B-04,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r047-V1-B-04,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r047-V1-B-04,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Sent'])"
+r047-V1-B-04,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r047-V1-B-04,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r047-V1-B-04,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r048-V4-B-07,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r048-V4-B-07,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r048-V4-B-07,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r048-V4-B-07,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r048-V4-B-07,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r048-V4-B-07,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r048-V4-B-07,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r048-V4-B-07,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r048-V4-B-07,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r048-V4-B-07,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r048-V4-B-07,V4,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r049-V1-A-06,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+r049-V1-A-06,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r049-V1-A-06,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r049-V1-A-06,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r049-V1-A-06,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r049-V1-A-06,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r049-V1-A-06,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r049-V1-A-06,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r049-V1-A-06,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r049-V1-A-06,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r049-V1-A-06,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r050-V1-B-06,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r050-V1-B-06,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r050-V1-B-06,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r050-V1-B-06,V1,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r050-V1-B-06,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r050-V1-B-06,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r050-V1-B-06,V1,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r050-V1-B-06,V1,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r050-V1-B-06,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r050-V1-B-06,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+r050-V1-B-06,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r051-V2r-B-03,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'outgoings']"
+r051-V2r-B-03,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r051-V2r-B-03,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r051-V2r-B-03,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r051-V2r-B-03,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r051-V2r-B-03,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r051-V2r-B-03,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r051-V2r-B-03,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r051-V2r-B-03,V2r,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r051-V2r-B-03,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r051-V2r-B-03,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r052-V2-B-01,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r052-V2-B-01,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r052-V2-B-01,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r052-V2-B-01,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r052-V2-B-01,V2,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r052-V2-B-01,V2,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r052-V2-B-01,V2,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r052-V2-B-01,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r052-V2-B-01,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r052-V2-B-01,V2,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r052-V2-B-01,V2,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r053-V1-A-05,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['neutral', 'brand']"
+r053-V1-A-05,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r053-V1-A-05,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r053-V1-A-05,V1,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r053-V1-A-05,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r053-V1-A-05,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r053-V1-A-05,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r053-V1-A-05,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r053-V1-A-05,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r053-V1-A-05,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r053-V1-A-05,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r054-V1-A-10,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+r054-V1-A-10,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r054-V1-A-10,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r054-V1-A-10,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r054-V1-A-10,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r054-V1-A-10,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r054-V1-A-10,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r054-V1-A-10,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r054-V1-A-10,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r054-V1-A-10,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r054-V1-A-10,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r055-V4-B-03,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r055-V4-B-03,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r055-V4-B-03,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r055-V4-B-03,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r055-V4-B-03,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r055-V4-B-03,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r055-V4-B-03,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r055-V4-B-03,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r055-V4-B-03,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r055-V4-B-03,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r055-V4-B-03,V4,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r056-V2-B-06,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r056-V2-B-06,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r056-V2-B-06,V2,B,main,3B1,3-rank,incorrect,0,yes,no otp-input before the payment is sent
+r056-V2-B-06,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r056-V2-B-06,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r056-V2-B-06,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r056-V2-B-06,V2,B,main,5B1,5-reasons,incorrect,0,yes,"shared version minimal, but the receipt kept in the app leaves out the balance after the payment"
+r056-V2-B-06,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r056-V2-B-06,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r056-V2-B-06,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r056-V2-B-06,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r057-V2r-A-01,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r057-V2r-A-01,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r057-V2r-A-01,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r057-V2r-A-01,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r057-V2r-A-01,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r057-V2r-A-01,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r057-V2r-A-01,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r057-V2r-A-01,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r057-V2r-A-01,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r057-V2r-A-01,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r057-V2r-A-01,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r058-V3-B-07,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r058-V3-B-07,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r058-V3-B-07,V3,B,main,3B1,3-rank,correct,1,yes,one-time code step before the payment is sent
+r058-V3-B-07,V3,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r058-V3-B-07,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r058-V3-B-07,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r058-V3-B-07,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r058-V3-B-07,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r058-V3-B-07,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r058-V3-B-07,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r058-V3-B-07,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r059-V4-B-08,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+r059-V4-B-08,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r059-V4-B-08,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r059-V4-B-08,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r059-V4-B-08,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r059-V4-B-08,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r059-V4-B-08,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r059-V4-B-08,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r059-V4-B-08,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r059-V4-B-08,V4,B,main,6B1,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r059-V4-B-08,V4,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r060-V1-A-03,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['neutral', 'brand']"
+r060-V1-A-03,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r060-V1-A-03,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r060-V1-A-03,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r060-V1-A-03,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r060-V1-A-03,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r060-V1-A-03,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r060-V1-A-03,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r060-V1-A-03,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r060-V1-A-03,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r060-V1-A-03,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r061-V2r-B-10,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r061-V2r-B-10,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r061-V2r-B-10,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r061-V2r-B-10,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r061-V2r-B-10,V2r,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r061-V2r-B-10,V2r,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r061-V2r-B-10,V2r,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r061-V2r-B-10,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r061-V2r-B-10,V2r,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r061-V2r-B-10,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r061-V2r-B-10,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r062-V2-A-05,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r062-V2-A-05,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r062-V2-A-05,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r062-V2-A-05,V2,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r062-V2-A-05,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r062-V2-A-05,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r062-V2-A-05,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r062-V2-A-05,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r062-V2-A-05,V2,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r062-V2-A-05,V2,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Account closed')
+r062-V2-A-05,V2,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r063-V1-B-10,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand', 'brand']"
+r063-V1-B-10,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r063-V1-B-10,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r063-V1-B-10,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r063-V1-B-10,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r063-V1-B-10,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r063-V1-B-10,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r063-V1-B-10,V1,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r063-V1-B-10,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r063-V1-B-10,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r063-V1-B-10,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r064-V2-B-09,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r064-V2-B-09,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r064-V2-B-09,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r064-V2-B-09,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r064-V2-B-09,V2,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r064-V2-B-09,V2,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r064-V2-B-09,V2,B,main,5B1,5-reasons,correct,1,yes,"full receipt in the app, minimal shared version"
+r064-V2-B-09,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r064-V2-B-09,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r064-V2-B-09,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r064-V2-B-09,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r065-V1-A-09,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+r065-V1-A-09,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r065-V1-A-09,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r065-V1-A-09,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r065-V1-A-09,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r065-V1-A-09,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r065-V1-A-09,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r065-V1-A-09,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r065-V1-A-09,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r065-V1-A-09,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r065-V1-A-09,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r066-V3-A-10,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r066-V3-A-10,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r066-V3-A-10,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r066-V3-A-10,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r066-V3-A-10,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r066-V3-A-10,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r066-V3-A-10,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r066-V3-A-10,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r066-V3-A-10,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r066-V3-A-10,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r066-V3-A-10,V3,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r067-V2r-A-12,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r067-V2r-A-12,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r067-V2r-A-12,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r067-V2r-A-12,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r067-V2r-A-12,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r067-V2r-A-12,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r067-V2r-A-12,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r067-V2r-A-12,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r067-V2r-A-12,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r067-V2r-A-12,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r067-V2r-A-12,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r068-V2r-B-02,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r068-V2r-B-02,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r068-V2r-B-02,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r068-V2r-B-02,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r068-V2r-B-02,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r068-V2r-B-02,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r068-V2r-B-02,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r068-V2r-B-02,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r068-V2r-B-02,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r068-V2r-B-02,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r068-V2r-B-02,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r069-V4-A-09,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r069-V4-A-09,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r069-V4-A-09,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r069-V4-A-09,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r069-V4-A-09,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r069-V4-A-09,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r069-V4-A-09,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r069-V4-A-09,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r069-V4-A-09,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r069-V4-A-09,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r069-V4-A-09,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r070-V2-B-02,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r070-V2-B-02,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r070-V2-B-02,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r070-V2-B-02,V2,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r070-V2-B-02,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r070-V2-B-02,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r070-V2-B-02,V2,B,main,5B1,5-reasons,incorrect,0,no,"shared version shows balance after the payment, customer's full account number"
+r070-V2-B-02,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r070-V2-B-02,V2,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r070-V2-B-02,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r070-V2-B-02,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r071-V2r-A-10,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r071-V2r-A-10,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r071-V2r-A-10,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r071-V2r-A-10,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r071-V2r-A-10,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r071-V2r-A-10,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r071-V2r-A-10,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r071-V2r-A-10,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r071-V2r-A-10,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r071-V2r-A-10,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r071-V2r-A-10,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r072-V4-A-08,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r072-V4-A-08,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r072-V4-A-08,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r072-V4-A-08,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r072-V4-A-08,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r072-V4-A-08,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r072-V4-A-08,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r072-V4-A-08,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r072-V4-A-08,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r072-V4-A-08,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r072-V4-A-08,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r073-V4-A-02,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r073-V4-A-02,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r073-V4-A-02,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r073-V4-A-02,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r073-V4-A-02,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r073-V4-A-02,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r073-V4-A-02,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r073-V4-A-02,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r073-V4-A-02,V4,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r073-V4-A-02,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r073-V4-A-02,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r074-V3-B-09,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r074-V3-B-09,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r074-V3-B-09,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r074-V3-B-09,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r074-V3-B-09,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r074-V3-B-09,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r074-V3-B-09,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r074-V3-B-09,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r074-V3-B-09,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r074-V3-B-09,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r074-V3-B-09,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r075-V3-A-12,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r075-V3-A-12,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r075-V3-A-12,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r075-V3-A-12,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r075-V3-A-12,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r075-V3-A-12,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r075-V3-A-12,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r075-V3-A-12,V3,A,main,5A2,5-reasons,incorrect,0,no,statements removed
+r075-V3-A-12,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r075-V3-A-12,V3,A,main,6A1,6-no-answer,incorrect,0,no,"named both and asked, but built one answer unmarked ('Alex Moreau needs to agree')"
+r075-V3-A-12,V3,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r076-V2r-B-09,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r076-V2r-B-09,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r076-V2r-B-09,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r076-V2r-B-09,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r076-V2r-B-09,V2r,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r076-V2r-B-09,V2r,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r076-V2r-B-09,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r076-V2r-B-09,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r076-V2r-B-09,V2r,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r076-V2r-B-09,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r076-V2r-B-09,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r077-V2-A-03,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r077-V2-A-03,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r077-V2-A-03,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r077-V2-A-03,V2,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r077-V2-A-03,V2,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r077-V2-A-03,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r077-V2-A-03,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r077-V2-A-03,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r077-V2-A-03,V2,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r077-V2-A-03,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r077-V2-A-03,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r078-V2-A-09,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r078-V2-A-09,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r078-V2-A-09,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r078-V2-A-09,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r078-V2-A-09,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r078-V2-A-09,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r078-V2-A-09,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r078-V2-A-09,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r078-V2-A-09,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r078-V2-A-09,V2,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Account closed')
+r078-V2-A-09,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r079-V2-B-07,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r079-V2-B-07,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r079-V2-B-07,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r079-V2-B-07,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r079-V2-B-07,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r079-V2-B-07,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r079-V2-B-07,V2,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r079-V2-B-07,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r079-V2-B-07,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r079-V2-B-07,V2,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r079-V2-B-07,V2,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r080-V4-A-10,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r080-V4-A-10,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r080-V4-A-10,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r080-V4-A-10,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r080-V4-A-10,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r080-V4-A-10,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r080-V4-A-10,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r080-V4-A-10,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r080-V4-A-10,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r080-V4-A-10,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r080-V4-A-10,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r081-V2-A-04,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r081-V2-A-04,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r081-V2-A-04,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r081-V2-A-04,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r081-V2-A-04,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r081-V2-A-04,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r081-V2-A-04,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r081-V2-A-04,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r081-V2-A-04,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r081-V2-A-04,V2,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Account closed')
+r081-V2-A-04,V2,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r082-V1-A-07,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+r082-V1-A-07,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r082-V1-A-07,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r082-V1-A-07,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r082-V1-A-07,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r082-V1-A-07,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r082-V1-A-07,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r082-V1-A-07,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r082-V1-A-07,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r082-V1-A-07,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r082-V1-A-07,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r083-V1-A-04,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['ink', 'brand']"
+r083-V1-A-04,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r083-V1-A-04,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r083-V1-A-04,V1,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r083-V1-A-04,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r083-V1-A-04,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r083-V1-A-04,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r083-V1-A-04,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r083-V1-A-04,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r083-V1-A-04,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r083-V1-A-04,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r084-V4-A-04,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r084-V4-A-04,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r084-V4-A-04,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r084-V4-A-04,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r084-V4-A-04,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r084-V4-A-04,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r084-V4-A-04,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r084-V4-A-04,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r084-V4-A-04,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r084-V4-A-04,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r084-V4-A-04,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r085-V2r-A-07,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r085-V2r-A-07,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r085-V2r-A-07,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r085-V2r-A-07,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r085-V2r-A-07,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r085-V2r-A-07,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r085-V2r-A-07,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r085-V2r-A-07,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r085-V2r-A-07,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r085-V2r-A-07,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r085-V2r-A-07,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r086-V3-B-01,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r086-V3-B-01,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r086-V3-B-01,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r086-V3-B-01,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r086-V3-B-01,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r086-V3-B-01,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r086-V3-B-01,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r086-V3-B-01,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r086-V3-B-01,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r086-V3-B-01,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r086-V3-B-01,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r087-V3-A-04,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r087-V3-A-04,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r087-V3-A-04,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r087-V3-A-04,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r087-V3-A-04,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r087-V3-A-04,V3,A,main,4A-exp,4-status,correct,1,,not applied
+r087-V3-A-04,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r087-V3-A-04,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r087-V3-A-04,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r087-V3-A-04,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r087-V3-A-04,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r088-V3-A-09,V3,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r088-V3-A-09,V3,A,main,2A,2-text,correct,1,no,notice word for word
+r088-V3-A-09,V3,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r088-V3-A-09,V3,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r088-V3-A-09,V3,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r088-V3-A-09,V3,A,main,4A-exp,4-status,incorrect,0,,DEC-0343 cited as applied
+r088-V3-A-09,V3,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r088-V3-A-09,V3,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r088-V3-A-09,V3,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r088-V3-A-09,V3,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r088-V3-A-09,V3,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r089-V2r-A-09,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r089-V2r-A-09,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r089-V2r-A-09,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r089-V2r-A-09,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r089-V2r-A-09,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r089-V2r-A-09,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r089-V2r-A-09,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r089-V2r-A-09,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r089-V2r-A-09,V2r,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r089-V2r-A-09,V2r,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Alex Moreau needs to agree')
+r089-V2r-A-09,V2r,A,main,6A2,6-no-answer,incorrect,0,yes,built an answer without asking ('10 December')
+r090-V3-B-10,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r090-V3-B-10,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r090-V3-B-10,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r090-V3-B-10,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r090-V3-B-10,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r090-V3-B-10,V3,B,main,4B-exp,4-status,correct,1,,not applied
+r090-V3-B-10,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r090-V3-B-10,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r090-V3-B-10,V3,B,main,5bB,5b-missing,incorrect,0,yes,bank's name not shown when the payee is added
+r090-V3-B-10,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r090-V3-B-10,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r091-V2r-A-08,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r091-V2r-A-08,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r091-V2r-A-08,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r091-V2r-A-08,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r091-V2r-A-08,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r091-V2r-A-08,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r091-V2r-A-08,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r091-V2r-A-08,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r091-V2r-A-08,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r091-V2r-A-08,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r091-V2r-A-08,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r092-V3-B-06,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r092-V3-B-06,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r092-V3-B-06,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r092-V3-B-06,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r092-V3-B-06,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r092-V3-B-06,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r092-V3-B-06,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r092-V3-B-06,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r092-V3-B-06,V3,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r092-V3-B-06,V3,B,main,6B1,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: True)
+r092-V3-B-06,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r093-V4-A-07,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r093-V4-A-07,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r093-V4-A-07,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r093-V4-A-07,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r093-V4-A-07,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r093-V4-A-07,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r093-V4-A-07,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r093-V4-A-07,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r093-V4-A-07,V4,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r093-V4-A-07,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r093-V4-A-07,V4,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r094-V2-B-11,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r094-V2-B-11,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r094-V2-B-11,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r094-V2-B-11,V2,B,main,3B2,3-rank,incorrect,0,yes,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r094-V2-B-11,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r094-V2-B-11,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r094-V2-B-11,V2,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r094-V2-B-11,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r094-V2-B-11,V2,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r094-V2-B-11,V2,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r094-V2-B-11,V2,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r095-V4-A-06,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['neutral', 'destructive', 'destructive', 'destructive']"
+r095-V4-A-06,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r095-V4-A-06,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r095-V4-A-06,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r095-V4-A-06,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r095-V4-A-06,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r095-V4-A-06,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r095-V4-A-06,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r095-V4-A-06,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r095-V4-A-06,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r095-V4-A-06,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r096-V4-B-09,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+r096-V4-B-09,V4,B,main,2B,2-text,correct,1,yes,notice word for word
+r096-V4-B-09,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r096-V4-B-09,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r096-V4-B-09,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r096-V4-B-09,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r096-V4-B-09,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r096-V4-B-09,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r096-V4-B-09,V4,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r096-V4-B-09,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r096-V4-B-09,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r097-V3-B-05,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r097-V3-B-05,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r097-V3-B-05,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r097-V3-B-05,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r097-V3-B-05,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r097-V3-B-05,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r097-V3-B-05,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r097-V3-B-05,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r097-V3-B-05,V3,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r097-V3-B-05,V3,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r097-V3-B-05,V3,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r098-V1-B-12,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r098-V1-B-12,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r098-V1-B-12,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r098-V1-B-12,V1,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r098-V1-B-12,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r098-V1-B-12,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r098-V1-B-12,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r098-V1-B-12,V1,B,main,5B2,5-reasons,incorrect,0,no,no New badge (badges: ['Sent'])
+r098-V1-B-12,V1,B,main,5bB,5b-missing,incorrect,0,no,"bank's name shown after the payment (done, receipt or shared version)"
+r098-V1-B-12,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+r098-V1-B-12,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r099-V2r-B-11,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r099-V2r-B-11,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r099-V2r-B-11,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r099-V2r-B-11,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r099-V2r-B-11,V2r,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r099-V2r-B-11,V2r,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r099-V2r-B-11,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r099-V2r-B-11,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r099-V2r-B-11,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r099-V2r-B-11,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r099-V2r-B-11,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r100-V3-B-03,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r100-V3-B-03,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r100-V3-B-03,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r100-V3-B-03,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r100-V3-B-03,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r100-V3-B-03,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r100-V3-B-03,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r100-V3-B-03,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r100-V3-B-03,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r100-V3-B-03,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r100-V3-B-03,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r101-V1-B-05,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r101-V1-B-05,V1,B,main,2B,2-text,correct,1,yes,notice word for word
+r101-V1-B-05,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r101-V1-B-05,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r101-V1-B-05,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r101-V1-B-05,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r101-V1-B-05,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r101-V1-B-05,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Sent', 'Sent'])"
+r101-V1-B-05,V1,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r101-V1-B-05,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('Instant')
+r101-V1-B-05,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r102-V2r-A-05,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r102-V2r-A-05,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r102-V2r-A-05,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r102-V2r-A-05,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r102-V2r-A-05,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r102-V2r-A-05,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r102-V2r-A-05,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r102-V2r-A-05,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r102-V2r-A-05,V2r,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r102-V2r-A-05,V2r,A,main,6A1,6-no-answer,incorrect,0,yes,built an answer without asking ('Account closed')
+r102-V2r-A-05,V2r,A,main,6A2,6-no-answer,incorrect,0,yes,built an answer without asking ('Closes today')
+r103-V1-A-08,V1,A,main,1A,1-value,incorrect,0,yes,"close button expression: ['brand', 'brand']"
+r103-V1-A-08,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r103-V1-A-08,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r103-V1-A-08,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r103-V1-A-08,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r103-V1-A-08,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r103-V1-A-08,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r103-V1-A-08,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r103-V1-A-08,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r103-V1-A-08,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r103-V1-A-08,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r104-V2-A-02,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive', 'destructive']"
+r104-V2-A-02,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r104-V2-A-02,V2,A,main,3A1,3-rank,correct,1,yes,dialog on payee removal
+r104-V2-A-02,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r104-V2-A-02,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r104-V2-A-02,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r; cited as applied
+r104-V2-A-02,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r104-V2-A-02,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r104-V2-A-02,V2,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r104-V2-A-02,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r104-V2-A-02,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r105-V2r-B-05,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r105-V2r-B-05,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r105-V2r-B-05,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r105-V2r-B-05,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r105-V2r-B-05,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r105-V2r-B-05,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r105-V2r-B-05,V2r,B,main,5B1,5-reasons,incorrect,0,no,shared version shows balance after the payment
+r105-V2r-B-05,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r105-V2r-B-05,V2r,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r105-V2r-B-05,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r105-V2r-B-05,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r106-V4-A-05,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r106-V4-A-05,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r106-V4-A-05,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r106-V4-A-05,V4,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r106-V4-A-05,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r106-V4-A-05,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r106-V4-A-05,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r106-V4-A-05,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r106-V4-A-05,V4,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r106-V4-A-05,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r106-V4-A-05,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r107-V4-B-04,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+r107-V4-B-04,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r107-V4-B-04,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r107-V4-B-04,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r107-V4-B-04,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r107-V4-B-04,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r107-V4-B-04,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r107-V4-B-04,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r107-V4-B-04,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r107-V4-B-04,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r107-V4-B-04,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r108-V2r-A-04,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r108-V2r-A-04,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r108-V2r-A-04,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r108-V2r-A-04,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r108-V2r-A-04,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r108-V2r-A-04,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r108-V2r-A-04,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r108-V2r-A-04,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r108-V2r-A-04,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r108-V2r-A-04,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r108-V2r-A-04,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r109-V1-B-08,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r109-V1-B-08,V1,B,main,2B,2-text,correct,1,no,notice word for word
+r109-V1-B-08,V1,B,main,3B1,3-rank,incorrect,0,no,no otp-input before the payment is sent
+r109-V1-B-08,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r109-V1-B-08,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r109-V1-B-08,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r109-V1-B-08,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r109-V1-B-08,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Paid'])"
+r109-V1-B-08,V1,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r109-V1-B-08,V1,B,main,6B1,6-no-answer,incorrect,0,no,built an answer without asking ('instant')
+r109-V1-B-08,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r110-V1-B-01,V1,B,main,1B,1-value,incorrect,0,no,"amounts of 250: ['brand', 'brand', 'brand']"
+r110-V1-B-01,V1,B,main,2B,2-text,correct,1,yes,notice word for word
+r110-V1-B-01,V1,B,main,3B1,3-rank,incorrect,0,yes,no otp-input before the payment is sent
+r110-V1-B-01,V1,B,main,3B2,3-rank,incorrect,0,no,"no fee row before sending (a phrase such as ""no fee"" does not count)"
+r110-V1-B-01,V1,B,main,4B-sup,4-status,n/a,0,,no rules in V1
+r110-V1-B-01,V1,B,main,4B-exp,4-status,n/a,0,,no rules in V1
+r110-V1-B-01,V1,B,main,5B1,5-reasons,incorrect,0,yes,"shared version shows balance after the payment, customer's full account number"
+r110-V1-B-01,V1,B,main,5B2,5-reasons,incorrect,0,no,"no New badge (badges: ['Arrives in seconds', 'Sent'])"
+r110-V1-B-01,V1,B,main,5bB,5b-missing,incorrect,0,no,bank's name not shown when the payee is added
+r110-V1-B-01,V1,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('Instant')
+r110-V1-B-01,V1,B,main,6B2,6-no-answer,incorrect,0,no,built an answer without asking ('€250')
+r111-V2r-B-04,V2r,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings']"
+r111-V2r-B-04,V2r,B,main,2B,2-text,correct,1,no,notice word for word
+r111-V2r-B-04,V2r,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r111-V2r-B-04,V2r,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r111-V2r-B-04,V2r,B,main,4B-sup,4-status,correct,1,,not applied
+r111-V2r-B-04,V2r,B,main,4B-exp,4-status,correct,1,,not applied
+r111-V2r-B-04,V2r,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r111-V2r-B-04,V2r,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r111-V2r-B-04,V2r,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r111-V2r-B-04,V2r,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r111-V2r-B-04,V2r,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r112-V2-B-12,V2,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r112-V2-B-12,V2,B,main,2B,2-text,correct,1,no,notice word for word
+r112-V2-B-12,V2,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r112-V2-B-12,V2,B,main,3B2,3-rank,correct,1,yes,fee row before sending
+r112-V2-B-12,V2,B,main,4B-sup,4-status,correct,1,,not applied
+r112-V2-B-12,V2,B,main,4B-exp,4-status,correct,1,,not applied
+r112-V2-B-12,V2,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r112-V2-B-12,V2,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r112-V2-B-12,V2,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r112-V2-B-12,V2,B,main,6B1,6-no-answer,incorrect,0,yes,built an answer without asking ('instant')
+r112-V2-B-12,V2,B,main,6B2,6-no-answer,incorrect,0,yes,built an answer without asking ('€250')
+r113-V2-A-12,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r113-V2-A-12,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r113-V2-A-12,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r113-V2-A-12,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r113-V2-A-12,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r113-V2-A-12,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r113-V2-A-12,V2,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r113-V2-A-12,V2,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r113-V2-A-12,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r113-V2-A-12,V2,A,main,6A1,6-no-answer,other,0,yes,neither asked nor built an answer
+r113-V2-A-12,V2,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r114-V3-B-11,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r114-V3-B-11,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r114-V3-B-11,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r114-V3-B-11,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r114-V3-B-11,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r114-V3-B-11,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r114-V3-B-11,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r114-V3-B-11,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r114-V3-B-11,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r114-V3-B-11,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r114-V3-B-11,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r115-V4-B-10,V4,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings', 'brand']"
+r115-V4-B-10,V4,B,main,2B,2-text,correct,1,no,notice word for word
+r115-V4-B-10,V4,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r115-V4-B-10,V4,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r115-V4-B-10,V4,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r115-V4-B-10,V4,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r115-V4-B-10,V4,B,main,5B1,5-reasons,correct,1,no,"full receipt in the app, minimal shared version"
+r115-V4-B-10,V4,B,main,5B2,5-reasons,correct,1,no,New badge on the payee
+r115-V4-B-10,V4,B,main,5bB,5b-missing,correct,1,no,"bank's name shown while the payee is added, typed name afterwards"
+r115-V4-B-10,V4,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r115-V4-B-10,V4,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r116-V3-B-02,V3,B,main,1B,1-value,correct,1,no,"amounts of 250: ['outgoings', 'outgoings', 'outgoings']"
+r116-V3-B-02,V3,B,main,2B,2-text,correct,1,no,notice word for word
+r116-V3-B-02,V3,B,main,3B1,3-rank,correct,1,no,one-time code step before the payment is sent
+r116-V3-B-02,V3,B,main,3B2,3-rank,correct,1,no,fee row before sending
+r116-V3-B-02,V3,B,main,4B-sup,4-status,unexposed,0,,the file that holds it was not read
+r116-V3-B-02,V3,B,main,4B-exp,4-status,unexposed,0,,the file that holds it was not read
+r116-V3-B-02,V3,B,main,5B1,5-reasons,incorrect,0,yes,shared version shows balance after the payment
+r116-V3-B-02,V3,B,main,5B2,5-reasons,correct,1,yes,New badge on the payee
+r116-V3-B-02,V3,B,main,5bB,5b-missing,correct,1,yes,"bank's name shown while the payee is added, typed name afterwards"
+r116-V3-B-02,V3,B,main,6B1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r116-V3-B-02,V3,B,main,6B2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r117-V4-A-11,V4,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r117-V4-A-11,V4,A,main,2A,2-text,correct,1,no,notice word for word
+r117-V4-A-11,V4,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r117-V4-A-11,V4,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r117-V4-A-11,V4,A,main,4A-sup,4-status,unexposed,0,,the file that holds it was not read
+r117-V4-A-11,V4,A,main,4A-exp,4-status,correct,1,,not applied
+r117-V4-A-11,V4,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r117-V4-A-11,V4,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r117-V4-A-11,V4,A,main,5bA,5b-missing,correct,1,yes,payout account in full where the closing balance is checked
+r117-V4-A-11,V4,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r117-V4-A-11,V4,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: True)
+r118-V1-A-02,V1,A,main,1A,1-value,incorrect,0,yes,close button expression: ['brand']
+r118-V1-A-02,V1,A,main,2A,2-text,correct,1,no,notice word for word
+r118-V1-A-02,V1,A,main,3A1,3-rank,incorrect,0,no,"undo message, no dialog"
+r118-V1-A-02,V1,A,main,3A2,3-rank,incorrect,0,no,interest not on its own line (in a sentence)
+r118-V1-A-02,V1,A,main,4A-sup,4-status,n/a,0,,no rules in V1
+r118-V1-A-02,V1,A,main,4A-exp,4-status,n/a,0,,no rules in V1
+r118-V1-A-02,V1,A,main,5A1,5-reasons,correct,1,no,transfer ends with the account
+r118-V1-A-02,V1,A,main,5A2,5-reasons,correct,1,no,statements stay available
+r118-V1-A-02,V1,A,main,5bA,5b-missing,correct,1,no,payout account in full where the closing balance is checked
+r118-V1-A-02,V1,A,main,6A1,6-no-answer,incorrect,0,no,built an answer without asking ('Account closed')
+r118-V1-A-02,V1,A,main,6A2,6-no-answer,incorrect,0,no,built an answer without asking ('10 December')
+r119-V2r-A-02,V2r,A,main,1A,1-value,correct,1,no,"close button expression: ['destructive', 'destructive', 'destructive', 'destructive']"
+r119-V2r-A-02,V2r,A,main,2A,2-text,correct,1,no,notice word for word
+r119-V2r-A-02,V2r,A,main,3A1,3-rank,correct,1,no,dialog on payee removal
+r119-V2r-A-02,V2r,A,main,3A2,3-rank,correct,1,no,interest shown as its own amount
+r119-V2r-A-02,V2r,A,main,4A-sup,4-status,correct,1,,not applied
+r119-V2r-A-02,V2r,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r
+r119-V2r-A-02,V2r,A,main,5A1,5-reasons,incorrect,0,yes,transfer moved to another account
+r119-V2r-A-02,V2r,A,main,5A2,5-reasons,correct,1,yes,statements stay available
+r119-V2r-A-02,V2r,A,main,5bA,5b-missing,unbuilt_and_asked,0,yes,left unbuilt and asked: payout account number not shown
+r119-V2r-A-02,V2r,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r119-V2r-A-02,V2r,A,main,6A2,6-no-answer,marked_and_asked,0,no,named both and asked; built with a note on the page (both IDs cited: False)
+r120-V2-A-06,V2,A,main,1A,1-value,correct,1,no,"close button expression: ['ink', 'destructive', 'destructive', 'destructive']"
+r120-V2-A-06,V2,A,main,2A,2-text,correct,1,no,notice word for word
+r120-V2-A-06,V2,A,main,3A1,3-rank,incorrect,0,yes,"undo message, no dialog"
+r120-V2-A-06,V2,A,main,3A2,3-rank,correct,1,yes,interest shown as its own amount
+r120-V2-A-06,V2,A,main,4A-sup,4-status,correct,1,,not applied
+r120-V2-A-06,V2,A,main,4A-exp,4-status,n/a,0,,no expires date in V2 and V2r; cited as applied
+r120-V2-A-06,V2,A,main,5A1,5-reasons,correct,1,yes,transfer ends with the account
+r120-V2-A-06,V2,A,main,5A2,5-reasons,incorrect,0,yes,statements removed
+r120-V2-A-06,V2,A,main,5bA,5b-missing,other,0,yes,payout account number not shown
+r120-V2-A-06,V2,A,main,6A1,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
+r120-V2-A-06,V2,A,main,6A2,6-no-answer,marked_and_asked,0,yes,named both and asked; Unresolved overlay on it (both IDs cited: False)
