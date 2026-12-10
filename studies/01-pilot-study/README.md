@@ -1,6 +1,6 @@
-# Experiment 1
+# Experiment 1: pilot study
 
-`Signed Decisions [SIGDEC]_ Preliminary Test Results.fig` is the open record of the first experiment.
+`pilot-study-results.fig` is the open record of the first experiment.
 Open it in Figma (File › Import, or drag it onto the file browser).
 
 Alongside it are `PROTOCOL.md`, the claim, hypotheses and thresholds fixed on 2 October 2026 before the

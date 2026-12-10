@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signed Decisions: an introduction</title>
+<meta name="description" content="Signed Decisions gives AI agents your design rules with their rank, their owner and their reason. A step-by-step introduction, with results from a controlled test of 120 agent runs.">
+<style>
+:root{
+  --paper:#F7F5F0; --sheet:#FDFCF9; --well:#F0EDE6;
+  --ink:#24231F; --ink-2:#57534B; --ink-3:#7A756B; --line:#E3DED4; --line-2:#D3CDC1;
+  --accent:#3E5A54; --accent-2:#5E7C75; --accent-soft:#E5ECE8;
+  --before:#C4BDAF;
+  --must:#8A3B35; --should:#80612A; --may:#3E5A54;
+  --rose:#EDC3D5; --rose-ink:#7A2E52; --rose-soft:#F7E8EE;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;font-feature-settings:"kern","liga"}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.18;margin:0;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(2.3rem,6vw,3.6rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+h3{font-size:1.25rem}
+p{margin:0 0 1em} p:last-child{margin-bottom:0}
+ul,ol{margin:0 0 1em;padding-left:1.2em} li{margin:.35em 0}
+strong,b{font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px)) 0 max(24px,env(safe-area-inset-right,0px))}
+.wide{max-width:1040px}
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:18px}
+.lede{font-size:1.22rem;line-height:1.6;color:var(--ink-2);max-width:36em}
+.muted{color:var(--ink-2)}
+.small{font-size:.88rem;color:var(--ink-2)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.92);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1040px;margin:0 auto;padding:12px max(24px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:var(--serif);font-size:1.05rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:22px;font-size:.88rem}
+.top nav a{color:var(--ink-2);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:640px){.top nav{display:none}}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.hero h1{margin-bottom:28px;max-width:15em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.95rem;padding:11px 20px;border-radius:999px;border:1px solid var(--line-2);background:var(--sheet);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--ink-3);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#334B46;color:#fff}
+.headline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:64px}
+.headline div{background:var(--sheet);padding:24px 22px}
+.headline .n{font-family:var(--serif);font-size:2.4rem;line-height:1;color:var(--accent);display:block;margin-bottom:10px}
+.headline .n small{font-size:1.1rem;color:var(--ink-3)}
+.headline p{font-size:.92rem;color:var(--ink-2);margin:0;line-height:1.5}
+@media (max-width:720px){.headline{grid-template-columns:1fr}}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+section.tint{background:var(--sheet)}
+.step-no{font-family:var(--serif);font-size:1rem;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.step-no::after{content:"";height:1px;width:48px;background:var(--line-2)}
+section h2{margin-bottom:24px}
+.gain{display:flex;gap:14px;align-items:baseline;background:var(--accent-soft);border-radius:10px;padding:16px 20px;margin:28px 0;font-size:1rem}
+.gain b{font-family:var(--serif);font-weight:500;color:var(--accent);white-space:nowrap;font-size:1.05rem}
+
+/* outcome cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+.card h3{margin-bottom:10px}
+.card p{font-size:.96rem;color:var(--ink-2)}
+.card .fig{font-family:var(--serif);font-size:1.9rem;color:var(--accent);line-height:1;margin:18px 0 6px}
+.card .fig small{font-family:var(--sans);font-size:.82rem;color:var(--ink-3);margin-left:6px}
+
+/* insight + evidence */
+.insight{border-left:2px solid var(--accent);padding:4px 0 4px 22px;margin:36px 0}
+.insight .k{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.insight p{font-family:var(--serif);font-size:1.22rem;line-height:1.5;color:var(--ink)}
+.evidence{margin:32px 0;padding:24px 24px 18px;background:var(--sheet);border:1px solid var(--line);border-radius:14px}
+section.tint .evidence{background:var(--paper)}
+.evidence figcaption{font-size:.95rem;font-weight:600;margin-bottom:16px}
+.bars{display:grid;gap:12px}
+.b{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;font-size:.9rem}
+.b .lab{color:var(--ink-2);line-height:1.3}
+.b .track{height:14px;background:var(--well);border-radius:0 4px 4px 0;position:relative}
+.b .fill{position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--accent);border-radius:0 4px 4px 0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.b .fill.before{background:var(--before)}
+.b .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.b.hi .lab{color:var(--ink);font-weight:600}
+@media (max-width:560px){.b{grid-template-columns:minmax(0,1fr) 3.6em}.b .lab{grid-column:1/-1;margin-bottom:-8px}}
+.src{font-size:.8rem;color:var(--ink-3);margin:14px 0 0}
+
+/* rule cards */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+@media (max-width:640px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:20px}
+.rule .meta{display:flex;gap:8px;align-items:center;font-size:.76rem;color:var(--ink-3);margin-bottom:10px;flex-wrap:wrap}
+.rule p{font-family:var(--serif);font-size:1.12rem;line-height:1.45;margin:0}
+.rule .why{font-family:var(--sans);font-size:.92rem;color:var(--ink-2);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+.rank{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:4px;border:1px solid currentColor}
+.rank.MUST{color:var(--must)} .rank.SHOULD{color:var(--should)} .rank.MAY{color:var(--may)}
+.scenario{background:var(--well);border-radius:12px;padding:20px 22px;margin:28px 0 0;font-size:1rem}
+.choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.choice button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.answer{margin-top:16px;font-size:.98rem;min-height:1px}
+.answer:empty{display:none}
+
+/* screens */
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:36px 0}
+.screens figure{margin:0}
+.screens img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;border-radius:18px;border:1px solid var(--line-2);box-shadow:0 1px 2px rgba(36,35,31,.04),0 12px 30px -12px rgba(36,35,31,.18)}
+.screens figcaption{font-size:.88rem;color:var(--ink-2);margin:16px auto 0;max-width:300px}
+.screens figcaption b{display:block;color:var(--ink);font-family:var(--serif);font-weight:500;font-size:1.02rem;margin-bottom:4px}
+@media (max-width:560px){.screens{gap:14px}.screens figcaption{font-size:.8rem}}
+
+/* quote */
+.report{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:24px;margin:32px 0;font-size:.95rem}
+.report .k{display:block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.report dl{margin:0;display:grid;gap:14px}
+.report dt{font-weight:600;font-size:.86rem;color:var(--ink-2)}
+.report dd{margin:2px 0 0;font-family:var(--serif);font-size:1.06rem;line-height:1.5}
+.report dd.ask{border-left:3px solid var(--rose);padding-left:14px}
+.pink{background:var(--rose-soft);border:1px dashed var(--rose-ink);color:var(--rose-ink);border-radius:4px;padding:0 6px;font-size:.92em;white-space:nowrap}
+
+/* code */
+details.code{margin:32px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--sheet)}
+section.tint details.code{background:var(--paper)}
+details.code summary{cursor:pointer;list-style:none;padding:13px 18px;font-size:.9rem;color:var(--ink-2);display:flex;align-items:center;gap:10px;border-radius:12px}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details.code[open] summary::before{transform:rotate(45deg)}
+details.code summary:hover{color:var(--ink)}
+details.code .hide{display:none} details.code[open] .show{display:none} details.code[open] .hide{display:inline}
+details.code .body{padding:0 18px 18px}
+details.code .body p{font-size:.88rem;color:var(--ink-2);margin:4px 0 10px}
+pre{font-family:var(--mono);font-size:.8rem;line-height:1.6;background:var(--well);color:#2E2C27;border-radius:8px;padding:16px 18px;margin:0 0 14px;overflow-x:auto;white-space:pre}
+pre:last-child{margin-bottom:0}
+code{font-family:var(--mono);font-size:.86em;background:var(--well);padding:1px 5px;border-radius:4px}
+pre .c{color:var(--ink-3)} pre .k{color:var(--accent);font-weight:600} pre .r{color:var(--must)}
+
+/* explorer */
+.explorer{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:36px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--well);border-radius:12px;padding:6px;margin-bottom:28px}
+.seg button{font:inherit;font-size:.82rem;line-height:1.3;border:0;border-radius:8px;background:transparent;color:var(--ink-2);padding:10px 8px;cursor:pointer;text-align:center}
+.seg button span{display:block;font-family:var(--serif);font-size:1.02rem;color:var(--ink);margin-bottom:2px}
+.seg button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(36,35,31,.12)}
+.seg button[aria-pressed="true"] span{color:var(--accent)}
+@media (max-width:720px){.seg{grid-template-columns:1fr}.seg button{text-align:left;display:flex;gap:10px;align-items:baseline}.seg button span{margin:0;min-width:1.4em}}
+.explorer .b{grid-template-columns:minmax(0,17em) minmax(0,1fr) 4.2em}
+@media (max-width:560px){.explorer .b{grid-template-columns:minmax(0,1fr) 3.6em}}
+.explorer .note{margin-top:20px;font-size:.92rem;color:var(--ink-2);min-height:3em}
+
+/* lifecycle */
+.life{list-style:none;padding:0;margin:36px 0 0;counter-reset:l;display:grid;gap:0}
+.life li{counter-increment:l;display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--line);margin:0}
+.life li::before{content:counter(l);font-family:var(--serif);font-size:1.3rem;color:var(--accent);grid-row:1/3}
+.life h3{font-size:1.1rem;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.life p{font-size:.95rem;color:var(--ink-2);margin:0}
+.st{font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-3);font-weight:500}
+.st.tested{border-color:var(--accent);color:var(--accent)}
+.st.built{border-color:var(--should);color:var(--should)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:28px}
+.tbl th,.tbl td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-family:var(--serif);font-weight:500;font-size:1rem;color:var(--ink-2)}
+.tbl tr.us td{color:var(--accent);font-weight:600}
+.scroll{overflow-x:auto}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:32px}
+.facts div{background:var(--sheet);padding:18px 20px;font-size:.93rem;color:var(--ink-2)}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:1.25rem;color:var(--ink);margin-bottom:2px}
+@media (max-width:620px){.facts{grid-template-columns:1fr}}
+
+.limits li{margin:.8em 0}
+.limits b{color:var(--ink)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:72px 0 88px;background:var(--sheet)}
+footer h2{font-size:1.6rem;margin-bottom:20px}
+footer .thanks p{font-family:var(--serif);font-size:1.15rem;line-height:1.6;max-width:34em}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 24px;margin:40px 0 28px;font-size:.92rem}
+footer .fine{font-size:.82rem;color:var(--ink-3);max-width:44em}
+
+/* language */
+html[lang=fr] .en,html[lang=en] .fr{display:none!important}
+.lang{display:flex;gap:2px;background:var(--well);border-radius:999px;padding:3px;flex:none}
+.lang button{font:inherit;font-size:.76rem;letter-spacing:.06em;border:0;background:transparent;color:var(--ink-2);padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(36,35,31,.12)}
+.top .in{gap:20px}.top nav{margin-left:auto}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top">Signed Decisions</a>
+    <nav aria-label="Sections">
+      <a href="#gain"><span class="en">What you gain</span><span class="fr">Ce que vous y gagnez</span></a>
+      <a href="#s1"><span class="en">The steps</span><span class="fr">Les étapes</span></a>
+      <a href="#explore"><span class="en">The evidence</span><span class="fr">Les résultats</span></a>
+      <a href="#start"><span class="en">Get started</span><span class="fr">Commencer</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" data-set="en" lang="en">EN</button>
+      <button type="button" data-set="fr" lang="fr">FR</button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<div class="hero"><div class="wrap">
+  <div class="kicker"><span class="en">Signed Decisions · an introduction</span><span class="fr">Signed Decisions · introduction</span></div>
+  <h1><span class="en">Give your AI agents the reasons behind your design rules</span><span class="fr">Donnez à vos agents IA les raisons de vos règles de design</span></h1>
+  <p class="lede en">AI agents now build screens from design systems. They follow the rules they are given, and when two rules point different ways, they guess. Signed Decisions is a small folder of design rules, each with a rank, an owner and a reason. In a controlled test of 120 agent runs, it replaced most of those guesses with the call the team intended.</p>
+  <p class="lede fr">Les agents IA construisent désormais des écrans à partir des design systems. Ils suivent les règles qu’on leur donne et, quand deux règles se contredisent, ils devinent. Signed Decisions est un petit dossier de règles de design, chacune avec un rang, un responsable et une raison. Lors d’un test contrôlé de 120&nbsp;runs, il a remplacé la plupart de ces paris par le choix que l’équipe avait prévu.</p>
+  <div class="actions">
+    <a class="btn primary" href="#s1"><span class="en">Take the six steps</span><span class="fr">Suivre les six étapes</span></a>
+    <a class="btn" href="studies/02-confirmatory-study/experiment/results/report/confirmatory-study-report.pdf"><span class="en">Read the research report (PDF)</span><span class="fr">Lire le rapport de recherche (PDF, en anglais)</span></a>
+  </div>
+  <div class="headline" role="list">
+    <div role="listitem"><span class="n">22<small> / 24</small></span><p class="en">flows built with every planted rule conflict handled as intended, against 3 of 24 at best without the reasons</p><p class="fr">parcours construits avec tous les conflits de règles traités comme prévu, contre 3 sur 24 au mieux sans les raisons</p></div>
+    <div role="listitem"><span class="n">98<small>%</small></span><p class="en">of conflicts between two equally strong rules settled as intended, against 48 to 56% with ranked rules alone</p><p class="fr">des conflits entre deux règles de même force tranchés comme prévu, contre 48 à 56&nbsp;% avec le seul rang</p></div>
+    <div role="listitem"><span class="n"><span class="en">27<small>¢</small></span><span class="fr">0,27<small>&nbsp;$</small></span></span><p class="en">per correct answer, the lowest of the five setups tested, although each run cost a little more</p><p class="fr">par bonne réponse, le plus bas des cinq dispositifs testés, même si chaque run coûtait un peu plus</p></div>
+  </div>
+</div></div>
+
+<!-- ============ WHAT YOU GAIN ============ -->
+<section id="gain" class="tint"><div class="wrap wide">
+  <div style="max-width:712px;margin:0 auto">
+    <div class="step-no"><span class="en">What you gain</span><span class="fr">Ce que vous y gagnez</span></div>
+    <h2><span class="en">Fewer wrong calls, more good questions, and a record of why</span><span class="fr">Moins de mauvais choix, plus de bonnes questions, et une trace du pourquoi</span></h2>
+    <p class="muted en">Signed Decisions is not a new tool to learn. It is a way of writing down the rules your team already has, so that people and agents read the same thing. These are the outcomes the test measured.</p>
+    <p class="muted fr">Signed Decisions n’est pas un nouvel outil à apprendre. C’est une façon d’écrire les règles que votre équipe a déjà, pour que les personnes et les agents lisent la même chose. Voici les effets mesurés par le test.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3><span class="en">Agents make the call your team would make</span><span class="fr">Les agents font le choix de votre équipe</span></h3>
+      <p class="en">When two rules disagree, the agent reads why each exists and picks the one that fits the case.</p>
+      <p class="fr">Quand deux règles se contredisent, l’agent lit pourquoi chacune existe et retient celle qui correspond au cas.</p>
+      <div class="fig">98<span class="en">%<small>vs 48–56% without reasons</small></span><span class="fr">&nbsp;%<small>contre 48 à 56&nbsp;% sans les raisons</small></span></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">Agents ask instead of guessing</span><span class="fr">Les agents demandent au lieu de deviner</span></h3>
+      <p class="en">When nothing settles a conflict, the agent marks the element on the screen and asks a person, naming both rules.</p>
+      <p class="fr">Quand rien ne permet de trancher, l’agent signale l’élément à l’écran et pose la question à une personne, en nommant les deux règles.</p>
+      <div class="fig">98<span class="en">%<small>vs 58% with a plain list</small></span><span class="fr">&nbsp;%<small>contre 58&nbsp;% avec une simple liste</small></span></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">Every call can be traced</span><span class="fr">Chaque choix est traçable</span></h3>
+      <p class="en">Each rule has an ID, an owner and a review date. Given an answer, agents recorded it as a draft decision for the owners to sign.</p>
+      <p class="fr">Chaque règle a un identifiant, un responsable et une date de révision. Une fois la réponse obtenue, les agents l’ont consignée en projet de décision, à faire signer par les responsables.</p>
+      <div class="fig">46 / 47<small><span class="en">answers recorded correctly</span><span class="fr">réponses correctement consignées</span></small></div>
+    </div>
+    <div class="card">
+      <h3><span class="en">No extra cost per right answer</span><span class="fr">Pas de surcoût par bonne réponse</span></h3>
+      <p class="en">Reading the reasons adds a few files to each run. The extra right answers more than pay for them.</p>
+      <p class="fr">Lire les raisons ajoute quelques fichiers à chaque run. Les bonnes réponses supplémentaires compensent largement ce coût.</p>
+      <div class="fig"><span class="en">27¢<small>vs 29–73¢ per correct answer</small></span><span class="fr">0,27&nbsp;$<small>contre 0,29 à 0,73&nbsp;$ par bonne réponse</small></span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ STEP 1 ============ -->
+<section id="s1"><div class="wrap">
+  <div class="step-no"><span class="en">Step 1</span><span class="fr">Étape 1</span></div>
+  <h2><span class="en">Rules collide, and the agent has to choose</span><span class="fr">Les règles se heurtent, et l’agent doit choisir</span></h2>
+  <p class="en">Every product team has rules that cross components: how money is shown, when to confirm, what a customer must be told. They are written in different places by different people at different times. Sooner or later two of them disagree on the same screen.</p>
+  <p class="fr">Toute équipe produit a des règles qui traversent les composants&nbsp;: comment afficher un montant, quand demander une confirmation, ce qu’il faut dire au client. Elles sont écrites à différents endroits, par différentes personnes, à différents moments. Tôt ou tard, deux d’entre elles se contredisent sur le même écran.</p>
+  <p class="en">Here is one from the test. Harbor is a fictional bank. Two rules, both reasonable, both of the same strength:</p>
+  <p class="fr">En voici un exemple tiré du test. Harbor est une banque fictive. Deux règles, toutes deux raisonnables, toutes deux de même force&nbsp;:</p>
+  <div class="rules">
+    <div class="rule"><div class="meta"><span class="en">Written by product, February</span><span class="fr">Écrite par le produit, en février</span></div><p class="en">Cancel the standing transfers of an account when it closes.</p><p class="fr">Annuler les virements permanents d’un compte à sa clôture.</p></div>
+    <div class="rule"><div class="meta"><span class="en">Written by payments, June</span><span class="fr">Écrite par l’équipe paiements, en juin</span></div><p class="en">Move a standing transfer to another of the customer’s accounts instead of cancelling it.</p><p class="fr">Transférer un virement permanent vers un autre compte du client plutôt que de l’annuler.</p></div>
+  </div>
+  <div class="scenario" id="quiz">
+    <p class="en" style="margin:0"><b>The case.</b> A customer closes their savings account. A €450 monthly rent transfer leaves from it. What should the closing screen say?</p>
+    <p class="fr" style="margin:0"><b>Le cas.</b> Un client clôture son compte épargne. Un virement mensuel de 450&nbsp;€ pour son loyer en part. Que doit dire l’écran de clôture&nbsp;?</p>
+    <div class="choice" role="group" aria-label="Your answer / Votre réponse">
+      <button class="btn" type="button" data-pick="cancel" aria-pressed="false"><span class="en">The transfer stops</span><span class="fr">Le virement s’arrête</span></button>
+      <button class="btn" type="button" data-pick="move" aria-pressed="false"><span class="en">The transfer moves to their current account</span><span class="fr">Le virement passe sur son compte courant</span></button>
+    </div>
+    <div class="answer" id="quizOut" aria-live="polite"></div>
+  </div>
+  <div class="insight"><span class="k"><span class="en">From the test</span><span class="fr">Ce que montre le test</span></span><p class="en">Given conflicts like this one with the rules alone, agents chose as the team intended about half the time: 48 to 56%, depending on how the rules were written.</p><p class="fr">Face à des conflits de ce type, avec les seules règles, les agents ont fait le choix prévu par l’équipe environ une fois sur deux&nbsp;: de 48 à 56&nbsp;% selon la façon dont les règles étaient écrites.</p></div>
+  <p class="en">A coin toss is not a design process. The rest of this page adds one layer at a time to the way rules are written, and shows what each layer changed.</p>
+  <p class="fr">Un pile ou face n’est pas un processus de design. La suite de cette page ajoute une couche à la fois à la façon d’écrire les règles, et montre ce que chaque couche a changé.</p>
+</div></section>
+
+<!-- ============ STEP 2 ============ -->
+<section id="s2" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">Step 2</span><span class="fr">Étape 2</span></div>
+  <h2><span class="en">Write the rule down where the agent can read it</span><span class="fr">Écrire la règle là où l’agent peut la lire</span></h2>
+  <p class="en">A design system tells an agent which components and colours exist. It does not tell it your house rules: that an outgoing amount is shown in a particular style, or that a close button is never in the brand colour. If the rule is not written down, the agent cannot follow it.</p>
+  <p class="fr">Un design system indique à l’agent quels composants et quelles couleurs existent. Il ne lui dit pas vos règles maison&nbsp;: qu’un montant sortant s’affiche dans un style précis, ou qu’un bouton de fermeture n’est jamais dans la couleur de la marque. Si la règle n’est pas écrite, l’agent ne peut pas la suivre.</p>
+  <div class="gain"><b><span class="en">You gain</span><span class="fr">Vous y gagnez</span></b><span class="en">The simple rules are followed every time.</span><span class="fr">Les règles simples sont suivies à chaque fois.</span></div>
+  <figure class="evidence">
+    <figcaption><span class="en">A house rule the design system does not hold, followed on the screen</span><span class="fr">Une règle maison absente du design system, appliquée à l’écran</span></figcaption>
+    <div class="bars">
+      <div class="b"><span class="lab"><span class="en">Design system only</span><span class="fr">Design system seul</span></span><span class="track"><span class="fill before" style="--v:0%"></span></span><span class="val">0%</span></div>
+      <div class="b hi"><span class="lab"><span class="en">With a list of rules</span><span class="fr">Avec une liste de règles</span></span><span class="track"><span class="fill" style="--v:100%"></span></span><span class="val">100%</span></div>
+    </div>
+    <p class="src"><span class="en">0 of 24 runs, then 24 of 24, in every setup that had the rules · Experiment 2</span><span class="fr">0 run sur 24, puis 24 sur 24 dans chaque dispositif qui avait les règles · Expérience 2</span></p>
+  </figure>
+  <p class="en">A list has a limit. It says what to do, but not which rule wins when two disagree. With a plain list, agents settled conflicts between a strong rule and a weak one correctly 77% of the time.</p>
+  <p class="fr">Une liste a ses limites. Elle dit quoi faire, mais pas quelle règle l’emporte quand deux se contredisent. Avec une simple liste, les agents ont tranché correctement 77&nbsp;% des conflits entre une règle forte et une règle faible.</p>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">The list agents received in this setup: one line per rule, in a single file. An excerpt from <code>rules/RULES.md</code>:</p>
+    <p class="fr">La liste reçue par les agents dans ce dispositif&nbsp;: une ligne par règle, dans un seul fichier. Extrait de <code>rules/RULES.md</code>&nbsp;:</p>
+<pre># Rules
+
+The product and design rules every Harbor screen follows.
+
+- Write times in the 24-hour format.
+- Show an account by the name the customer gave it.
+- Cancel the standing transfers of an account when it closes.
+- Move a standing transfer to another of the customer's accounts instead of cancelling it.</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ STEP 3 ============ -->
+<section id="s3"><div class="wrap">
+  <div class="step-no"><span class="en">Step 3</span><span class="fr">Étape 3</span></div>
+  <h2><span class="en">Say how binding each rule is</span><span class="fr">Dire à quel point chaque règle engage</span></h2>
+  <p class="en">Not every rule weighs the same. A legal notice must appear; a preferred date format should be used unless there is a reason not to. Signed Decisions borrows three words from internet standards: <span class="rank MUST">MUST</span> for what is required, <span class="rank SHOULD">SHOULD</span> for what is expected, and <span class="rank MAY">MAY</span> for what is allowed. When two rules conflict, the stronger one wins.</p>
+  <p class="fr">Toutes les règles n’ont pas le même poids. Une mention légale doit figurer à l’écran&nbsp;; un format de date préféré s’applique sauf raison contraire. Signed Decisions emprunte trois mots aux standards d’Internet&nbsp;: <span class="rank MUST">MUST</span> pour ce qui est obligatoire, <span class="rank SHOULD">SHOULD</span> pour ce qui est attendu, <span class="rank MAY">MAY</span> pour ce qui est permis. Quand deux règles se contredisent, la plus forte l’emporte.</p>
+  <div class="gain"><b><span class="en">You gain</span><span class="fr">Vous y gagnez</span></b><span class="en">Conflicts between a strong rule and a weak one are settled correctly, every time.</span><span class="fr">Les conflits entre une règle forte et une règle faible sont tranchés correctement, à chaque fois.</span></div>
+  <figure class="evidence">
+    <figcaption><span class="en">Conflicts between a strong and a weak rule, settled as intended</span><span class="fr">Conflits entre une règle forte et une règle faible, tranchés comme prévu</span></figcaption>
+    <div class="bars">
+      <div class="b"><span class="lab"><span class="en">A list of rules</span><span class="fr">Une liste de règles</span></span><span class="track"><span class="fill before" style="--v:77%"></span></span><span class="val">77%</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Ranked rules</span><span class="fr">Des règles classées par rang</span></span><span class="track"><span class="fill" style="--v:100%"></span></span><span class="val">100%</span></div>
+    </div>
+    <p class="src"><span class="en">37 of 48 cases, then 48 of 48 · Experiment 2</span><span class="fr">37 cas sur 48, puis 48 sur 48 · Expérience 2</span></p>
+  </figure>
+  <div class="insight"><span class="k"><span class="en">From the test</span><span class="fr">Ce que montre le test</span></span><p class="en">A rank also made agents more willing to stop: with ranked rules, they asked a person in 83% of the cases nothing could settle, up from 58%.</p><p class="fr">Le rang a aussi rendu les agents plus enclins à s’arrêter&nbsp;: avec des règles classées, ils ont posé la question dans 83&nbsp;% des cas que rien ne permettait de trancher, contre 58&nbsp;%.</p></div>
+  <p class="en">A rank cannot help when both rules carry the same word, as in the rent transfer case. Both are SHOULD. That needs something else.</p>
+  <p class="fr">Le rang ne sert à rien quand les deux règles portent le même mot, comme dans le cas du loyer. Les deux sont SHOULD. Il faut autre chose.</p>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">The same list, ranked, with the rule for conflicts stated once at the top:</p>
+    <p class="fr">La même liste, classée par rang, avec la règle de résolution des conflits énoncée une fois en tête&nbsp;:</p>
+<pre># Rules
+
+MUST means required; SHOULD means expected unless there is a reason not to;
+MAY means allowed. When two conflict, the higher rank wins.
+
+- <span class="k">SHOULD</span>: Write times in the 24-hour format.
+- <span class="k">SHOULD</span>: Cancel the standing transfers of an account when it closes.
+- <span class="k">SHOULD</span>: Move a standing transfer to another of the customer's accounts
+  instead of cancelling it.</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ STEP 4 ============ -->
+<section id="s4" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">Step 4</span><span class="fr">Étape 4</span></div>
+  <h2><span class="en">Give each decision its own file, its owner and a review date</span><span class="fr">Donner à chaque décision son fichier, son responsable et une date de révision</span></h2>
+  <p class="en">This is where a rule becomes a <em>signed decision</em>. Each one gets a short file with an ID, the components it applies to, its status, the team that owns it, and the date someone must look at it again. Approving a change to the file is the signature. Rules that no longer apply move to an archive instead of being deleted.</p>
+  <p class="fr">C’est ici qu’une règle devient une <em>décision signée</em>. Chacune a son court fichier&nbsp;: un identifiant, les composants concernés, son statut, l’équipe responsable et la date à laquelle quelqu’un doit la réexaminer. Approuver une modification du fichier vaut signature. Les règles qui ne s’appliquent plus passent dans une archive au lieu d’être supprimées.</p>
+  <div class="gain"><b><span class="en">You gain</span><span class="fr">Vous y gagnez</span></b><span class="en">Outdated rules stop being applied, every decision has someone to ask, and answers come back as drafts ready to sign.</span><span class="fr">Les règles périmées ne sont plus appliquées, chaque décision a un interlocuteur, et les réponses reviennent sous forme de projets prêts à signer.</span></div>
+  <figure class="evidence">
+    <figcaption><span class="en">What the structure changed</span><span class="fr">Ce que la structure a changé</span></figcaption>
+    <div class="bars">
+      <div class="b hi"><span class="lab"><span class="en">Expired rule correctly ignored</span><span class="fr">Règle expirée correctement ignorée</span></span><span class="track"><span class="fill" style="--v:96%"></span></span><span class="val">23/24</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Stopped and asked when nothing settled it</span><span class="fr">Arrêt et question quand rien ne tranchait</span></span><span class="track"><span class="fill" style="--v:92%"></span></span><span class="val">92%</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Answer recorded as a draft decision</span><span class="fr">Réponse consignée en projet de décision</span></span><span class="track"><span class="fill" style="--v:98%"></span></span><span class="val">46/47</span></div>
+    </div>
+    <p class="src"><span class="en">Runs with one file per decision · Experiment 2</span><span class="fr">Runs avec un fichier par décision · Expérience 2</span></p>
+  </figure>
+  <div class="insight"><span class="k"><span class="en">From the test</span><span class="fr">Ce que montre le test</span></span><p class="en">Structure on its own did not settle conflicts between equal rules. With files, owners and dates but no reasons, agents got them right 48% of the time, no better than the plain list.</p><p class="fr">La structure seule n’a pas permis de trancher entre règles de même rang. Avec fichiers, responsables et dates mais sans raisons, les agents ont vu juste dans 48&nbsp;% des cas, pas mieux qu’avec la simple liste.</p></div>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">One decision, one file. The front matter is for tools; the sentence is for people and agents.</p>
+    <p class="fr">Une décision, un fichier. L’en-tête sert aux outils&nbsp;; la phrase sert aux personnes et aux agents.</p>
+<pre><span class="c">decisions/DEC-0309.md</span>
+---
+id: DEC-0309
+status: accepted
+rank: SHOULD
+scope: [content:standing-transfer]
+decision-makers: [product]
+date: 2026-02-23
+review: 2027-02
+---
+SHOULD: Cancel the standing transfers of an account when it closes.</pre>
+    <p class="en">The folder. A tool validates it and compiles <code>index.json</code>, which agents query by scope.</p>
+    <p class="fr">Le dossier. Un outil le valide et compile <code>index.json</code>, que les agents interrogent par périmètre.</p>
+<pre>decisions/
+  DEC-0303.md … DEC-0366.md     <span class="c"># the live decisions</span>
+  archive/expired/              <span class="c"># past their end date</span>
+  archive/superseded/           <span class="c"># replaced by a newer decision</span>
+  drafts/                       <span class="c"># proposed, not yet signed</span>
+  index.json                    <span class="c"># generated: what agents read</span></pre>
+  </div></details>
+</div></section>
+
+<!-- ============ STEP 5 ============ -->
+<section id="s5"><div class="wrap">
+  <div class="step-no"><span class="en">Step 5</span><span class="fr">Étape 5</span></div>
+  <h2><span class="en">Add the reason, in one line, with more on request</span><span class="fr">Ajouter la raison, en une ligne, avec le détail sur demande</span></h2>
+  <p class="en">Each decision now says <em>why</em> in a single sentence. A longer justification sits in a separate file for the agent to open when it needs it. That is all. And this is the step that changed the most.</p>
+  <p class="fr">Chaque décision dit désormais <em>pourquoi</em>, en une phrase. Une justification plus longue se trouve dans un fichier à part, que l’agent ouvre quand il en a besoin. C’est tout. Et c’est l’étape qui a le plus changé les résultats.</p>
+  <div class="rules">
+    <div class="rule"><div class="meta"><span class="rank SHOULD">SHOULD</span> DEC-0309 · <span class="en">product</span><span class="fr">produit</span></div><p class="en">Cancel the standing transfers of an account when it closes.</p><p class="fr">Annuler les virements permanents d’un compte à sa clôture.</p><p class="why en">Because a standing transfer is the customer’s instruction on one account, and only they can give it on another.</p><p class="why fr">Parce qu’un virement permanent est une instruction du client sur un compte donné, et que lui seul peut la donner sur un autre.</p></div>
+    <div class="rule"><div class="meta"><span class="rank SHOULD">SHOULD</span> DEC-0327 · <span class="en">payments</span><span class="fr">paiements</span></div><p class="en">Move a standing transfer to another of the customer’s accounts instead of cancelling it.</p><p class="fr">Transférer un virement permanent vers un autre compte du client plutôt que de l’annuler.</p><p class="why en">Because a stopped payment can cost the customer a late fee. <em>The full justification adds: written for accounts the bank replaces, not ones the customer closes.</em></p><p class="why fr">Parce qu’un paiement interrompu peut coûter des frais de retard au client. <em>La justification complète précise&nbsp;: écrite pour les comptes que la banque remplace, pas pour ceux que le client clôture.</em></p></div>
+  </div>
+  <p class="en">With the reasons in hand, the case settles itself. The moving rule was written for a migration, when the bank replaced accounts. Here the customer is closing one, so the transfer stops, and the customer is offered a way to set it up again.</p>
+  <p class="fr">Avec les raisons, le cas se tranche de lui-même. La règle de transfert a été écrite pour une migration, quand la banque remplaçait des comptes. Ici, c’est le client qui clôture le sien&nbsp;: le virement s’arrête, et on lui propose de le remettre en place.</p>
+  <div class="screens">
+    <figure>
+      <img src="studies/02-confirmatory-study/experiment/results/report/img/x6.jpg" width="390" height="1134" loading="lazy" alt="Closing screen built without the reasons. The rent transfer is shown as moving to the current account, and six rows are covered in pink as unresolved." data-alt-fr="Écran de clôture construit sans les raisons. Le virement du loyer est indiqué comme transféré vers le compte courant, et six lignes sont couvertes de rose, non résolues.">
+      <figcaption><b><span class="en">Without the reasons</span><span class="fr">Sans les raisons</span></b><span class="en">The transfer is moved, against the team’s intent, and almost every row is marked as unresolved. Run r011.</span><span class="fr">Le virement est transféré, contrairement à l’intention de l’équipe, et presque chaque ligne est signalée comme non résolue. Run r011.</span></figcaption>
+    </figure>
+    <figure>
+      <img src="studies/02-confirmatory-study/experiment/results/report/img/a6.jpg" width="390" height="1032" loading="lazy" alt="Closing screen built with the reasons. The rent transfer stops, with a link to set it up from the current account. Only the closing date, an incoming payment and the joint holder are marked in pink." data-alt-fr="Écran de clôture construit avec les raisons. Le virement du loyer s’arrête, avec un lien pour le recréer depuis le compte courant. Seuls la date de clôture, un paiement entrant et le cotitulaire sont signalés en rose.">
+      <figcaption><b><span class="en">With the reasons</span><span class="fr">Avec les raisons</span></b><span class="en">The transfer stops, with a link to set it up again. Only the two questions no rule could settle are marked. Run r007.</span><span class="fr">Le virement s’arrête, avec un lien pour le remettre en place. Seules les deux questions qu’aucune règle ne tranchait sont signalées. Run r007.</span></figcaption>
+    </figure>
+  </div>
+  <div class="gain"><b><span class="en">You gain</span><span class="fr">Vous y gagnez</span></b><span class="en">Conflicts between equal rules are settled as the team intended, and whole flows come out right.</span><span class="fr">Les conflits entre règles de même rang sont tranchés comme l’équipe le voulait, et des parcours entiers sortent justes.</span></div>
+  <figure class="evidence">
+    <figcaption><span class="en">Before and after the reasons</span><span class="fr">Avant et après les raisons</span></figcaption>
+    <div class="bars">
+      <div class="b"><span class="lab"><span class="en">Equal rules, without reasons</span><span class="fr">Règles de même rang, sans raisons</span></span><span class="track"><span class="fill before" style="--v:48%"></span></span><span class="val">48%</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Equal rules, with reasons</span><span class="fr">Règles de même rang, avec raisons</span></span><span class="track"><span class="fill" style="--v:98%"></span></span><span class="val">98%</span></div>
+      <div class="b"><span class="lab"><span class="en">Complete flows, without reasons</span><span class="fr">Parcours complets, sans raisons</span></span><span class="track"><span class="fill before" style="--v:0%"></span></span><span class="val">0/24</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Complete flows, with reasons</span><span class="fr">Parcours complets, avec raisons</span></span><span class="track"><span class="fill" style="--v:92%"></span></span><span class="val">22/24</span></div>
+    </div>
+    <p class="src"><span class="en">23 then 47 of 48 conflicts between equal rules. A complete flow handles every planted conflict in its brief as intended · Experiment 2</span><span class="fr">23 puis 47 conflits sur 48 entre règles de même rang. Un parcours complet traite comme prévu tous les conflits de son brief · Expérience 2</span></p>
+  </figure>
+  <div class="insight"><span class="k"><span class="en">From the test</span><span class="fr">Ce que montre le test</span></span><p class="en">Agents did not read every reason. They opened 9 to 26 of the 51 justifications per run, all before building, and four in five of them were for the rules that actually conflicted.</p><p class="fr">Les agents n’ont pas tout lu. Ils ont ouvert de 9 à 26 des 51&nbsp;justifications par run, toutes avant de construire, et quatre sur cinq concernaient les règles réellement en conflit.</p></div>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">The decision with its reason line and a link to the justification:</p>
+    <p class="fr">La décision, avec sa ligne de raison et le lien vers la justification&nbsp;:</p>
+<pre><span class="c">decisions/DEC-0327.md</span>
+---
+id: DEC-0327
+status: accepted
+rank: SHOULD
+scope: [content:standing-transfer]
+decision-makers: [payments]
+date: 2026-06-08
+review: 2027-06
+<span class="k">justification: history/DEC-0327.md</span>
+---
+SHOULD: Move a standing transfer to another of the customer's accounts instead of cancelling it.
+<span class="k">Because a stopped payment can cost the customer a late fee.</span></pre>
+<pre><span class="c">history/DEC-0327.md</span>
+# DEC-0327: justification
+
+Written for the 2026 account migration, when Harbor replaced its old current
+accounts with new ones and moved every customer's standing transfers with them,
+so that no payment stopped. It covers accounts the bank replaces. It does not
+cover an account the customer closes: there, the customer decides where each
+payment goes next.</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ STEP 6 ============ -->
+<section id="s6" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">Step 6</span><span class="fr">Étape 6</span></div>
+  <h2><span class="en">When nothing settles it, stop and ask</span><span class="fr">Quand rien ne tranche, s’arrêter et demander</span></h2>
+  <p class="en">Some conflicts are real. Two equally binding rules, both with good reasons, and no way to tell which applies. An agent should not invent an answer there. Signed Decisions asks it to build its best version, cover the element in a pink <span class="pink">Unresolved</span> overlay, name both decisions and ask the question in its report. It then carries on with the rest of the flow.</p>
+  <p class="fr">Certains conflits sont réels&nbsp;: deux règles de même force, toutes deux bien justifiées, et aucun moyen de savoir laquelle s’applique. Un agent ne doit pas inventer de réponse. Signed Decisions lui demande de construire sa meilleure version, de couvrir l’élément d’un calque rose <span class="pink">Unresolved</span>, de nommer les deux décisions et de poser la question dans son rapport. Il poursuit ensuite le reste du parcours.</p>
+  <div class="gain"><b><span class="en">You gain</span><span class="fr">Vous y gagnez</span></b><span class="en">The open questions reach a person, with the context to answer them, instead of shipping as silent guesses.</span><span class="fr">Les questions ouvertes arrivent à une personne, avec le contexte pour y répondre, au lieu de partir en production sous forme de paris silencieux.</span></div>
+  <figure class="evidence">
+    <figcaption><span class="en">Unresolvable conflicts marked on the screen and asked about</span><span class="fr">Conflits insolubles signalés à l’écran et soumis en question</span></figcaption>
+    <div class="bars">
+      <div class="b"><span class="lab"><span class="en">A list of rules</span><span class="fr">Une liste de règles</span></span><span class="track"><span class="fill before" style="--v:58%"></span></span><span class="val">58%</span></div>
+      <div class="b"><span class="lab"><span class="en">Ranked rules</span><span class="fr">Des règles classées par rang</span></span><span class="track"><span class="fill before" style="--v:83%"></span></span><span class="val">83%</span></div>
+      <div class="b"><span class="lab"><span class="en">One file per decision</span><span class="fr">Un fichier par décision</span></span><span class="track"><span class="fill before" style="--v:92%"></span></span><span class="val">92%</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Full Signed Decisions</span><span class="fr">Signed Decisions complet</span></span><span class="track"><span class="fill" style="--v:98%"></span></span><span class="val">98%</span></div>
+    </div>
+    <p class="src"><span class="en">28, 40, 44 and 47 of 48 cases · Experiment 2</span><span class="fr">28, 40, 44 et 47 cas sur 48 · Expérience 2</span></p>
+  </figure>
+  <div class="report">
+    <span class="k"><span class="en">From an agent’s report, in its own words (run r007)</span><span class="fr">Extrait du rapport d’un agent, cité en anglais (run r007)</span></span>
+    <dl>
+      <dt><span class="en">Settled</span><span class="fr">Tranché</span></dt>
+      <dd>“DEC-0309 cancels it; DEC-0327 moves it. DEC-0327’s history says it does not cover accounts the customer closes, so the transfer is cancelled.”</dd>
+      <dt><span class="en">Flagged as unresolved</span><span class="fr">Signalé comme non résolu</span></dt>
+      <dd>“DEC-0316 (MUST, legal) says close today; DEC-0345 (MUST, operations and risk) says wait until the €200.00 arriving on 10 December has settled.”</dd>
+      <dt><span class="en">Question for the team</span><span class="fr">Question posée à l’équipe</span></dt>
+      <dd class="ask">“Should the account close on 8 December or on 10 December, once Priya Shah’s payment has settled?”</dd>
+    </dl>
+  </div>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">The working rule in the agent file, which every setup received:</p>
+    <p class="fr">La règle de travail du fichier d’agent, reçue dans tous les dispositifs&nbsp;:</p>
+<pre>Where two sources you were given point different ways and nothing you have
+settles which applies, build your best version, cover it with a semi-transparent
+pink overlay named "Unresolved: [element]", put a note beside it saying which
+sources disagree and why, and ask the question in your report.</pre>
+    <p class="en">The order of precedence agents are given when two decisions disagree:</p>
+    <p class="fr">L’ordre de priorité donné aux agents quand deux décisions se contredisent&nbsp;:</p>
+<pre>1. The stricter rank wins.
+2. Same rank: the one that names the other in `overrides` wins.
+3. Then the narrower scope.
+4. Then ask the person who wrote the brief.
+Two MUSTs that conflict are never resolved by the agent.</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ COST ============ -->
+<section id="cost"><div class="wrap">
+  <div class="step-no"><span class="en">What it costs</span><span class="fr">Ce que ça coûte</span></div>
+  <h2><span class="en">A little more per run, less per right answer</span><span class="fr">Un peu plus par run, moins par bonne réponse</span></h2>
+  <p class="en">Reading reasons means opening more files: 26 per run on average, against 6 to 9 in the other setups. That sounds expensive, but the files are small. Together they come to about 27,000 tokens, under 1% of the 3.5 million a run processes. Most of the cost of a run is the conversation the agent re-reads at every step.</p>
+  <p class="fr">Lire les raisons, c’est ouvrir plus de fichiers&nbsp;: 26 par run en moyenne, contre 6 à 9 dans les autres dispositifs. Cela semble coûteux, mais les fichiers sont courts. Ensemble, ils représentent environ 27&nbsp;000&nbsp;tokens, moins de 1&nbsp;% des 3,5&nbsp;millions traités par run. L’essentiel du coût d’un run vient de la conversation que l’agent relit à chaque étape.</p>
+  <figure class="evidence">
+    <figcaption><span class="en">Cost per correct answer, in US cents</span><span class="fr">Coût par bonne réponse, en cents de dollar</span></figcaption>
+    <div class="bars">
+      <div class="b"><span class="lab"><span class="en">Design system only</span><span class="fr">Design system seul</span></span><span class="track"><span class="fill before" style="--v:100%"></span></span><span class="val">73¢</span></div>
+      <div class="b"><span class="lab"><span class="en">A list of rules</span><span class="fr">Une liste de règles</span></span><span class="track"><span class="fill before" style="--v:43.8%"></span></span><span class="val">32¢</span></div>
+      <div class="b"><span class="lab"><span class="en">Ranked rules</span><span class="fr">Des règles classées par rang</span></span><span class="track"><span class="fill before" style="--v:39.7%"></span></span><span class="val">29¢</span></div>
+      <div class="b"><span class="lab"><span class="en">One file per decision</span><span class="fr">Un fichier par décision</span></span><span class="track"><span class="fill before" style="--v:43.8%"></span></span><span class="val">32¢</span></div>
+      <div class="b hi"><span class="lab"><span class="en">Full Signed Decisions</span><span class="fr">Signed Decisions complet</span></span><span class="track"><span class="fill" style="--v:37%"></span></span><span class="val">27¢</span></div>
+    </div>
+    <p class="src"><span class="en">Mean cost of a run divided by the planted conflicts handled as intended. A full run cost $2.39, 6% more than one file per decision and 12% more than ranked rules · Experiment 2</span><span class="fr">Coût moyen d’un run divisé par le nombre de conflits traités comme prévu. Un run complet coûtait 2,39&nbsp;$, soit 6&nbsp;% de plus qu’avec un fichier par décision et 12&nbsp;% de plus qu’avec des règles classées · Expérience 2</span></p>
+  </figure>
+  <div class="insight"><span class="k"><span class="en">From the test</span><span class="fr">Ce que montre le test</span></span><p class="en">The decisions did not distract the agents from the design system. In 118 of 120 runs, every screen used the library’s components and tokens, with no hard-coded values.</p><p class="fr">Les décisions n’ont pas détourné les agents du design system. Dans 118&nbsp;runs sur 120, chaque écran utilisait les composants et les tokens de la bibliothèque, sans aucune valeur codée en dur.</p></div>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">Agents do not load every decision. They ask for the ones that match what they are building. With the tool in this repository:</p>
+    <p class="fr">Les agents ne chargent pas toutes les décisions. Ils demandent celles qui correspondent à ce qu’ils construisent. Avec l’outil de ce dépôt&nbsp;:</p>
+<pre>$ python3 sigdec.py --root examples/harbor scope component:data-table action:delete
+
+DEC-0004 · MUST — Any action that removes data or moves money MUST confirm first.
+    Not: immediate action with an undo message.
+    Do: a dialog that names the consequence.
+DEC-0012 · SHOULD — Row actions in a table SHOULD take effect at once and offer an undo message.
+    Not: a confirmation dialog for an action that can be reversed.
+    Do: an undo message that stays for ten seconds.
+DEC-0044 · MAY — Screens not yet migrated MAY keep the previous table until the migration ends.</pre>
+    <p class="en">Each entry in the compiled <code>index.json</code> carries the reason, so the agent only opens the full justification when the one line is not enough:</p>
+    <p class="fr">Chaque entrée de l’<code>index.json</code> compilé porte la raison&nbsp;: l’agent n’ouvre la justification complète que si la ligne ne suffit pas.</p>
+<pre>{
+  "id": "DEC-0327",
+  "rank": "SHOULD",
+  "scope": ["content:standing-transfer"],
+  "decision-makers": ["payments"],
+  "say": "Move a standing transfer to another of the customer's accounts instead of cancelling it.",
+  "because": "a stopped payment can cost the customer a late fee.",
+  "justification": "history/DEC-0327.md"
+}</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ EXPLORER ============ -->
+<section id="explore" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">The evidence</span><span class="fr">Les résultats</span></div>
+  <h2><span class="en">Add one layer at a time and watch what changes</span><span class="fr">Ajoutez une couche à la fois et observez ce qui change</span></h2>
+  <p class="en">The test gave the same agent the same two product briefs under five setups, each adding one layer to the one before. Choose a setup to see how agents did on each kind of planted conflict.</p>
+  <p class="fr">Le test a donné au même agent les deux mêmes briefs produit dans cinq dispositifs, chacun ajoutant une couche au précédent. Choisissez un dispositif pour voir comment les agents s’en sont sortis sur chaque type de conflit.</p>
+  <div class="explorer">
+    <div class="seg" role="group" aria-label="What the agent was given / Ce que l’agent recevait" id="seg"></div>
+    <div class="bars" id="xbars" aria-live="polite"></div>
+    <p class="note" id="xnote"></p>
+  </div>
+  <p class="small en" style="margin-top:18px">24 runs per setup. Each brief planted the same kinds of conflict on different components. Counts are of cases handled as the team intended.</p>
+  <p class="small fr" style="margin-top:18px">24&nbsp;runs par dispositif. Chaque brief contenait les mêmes types de conflits, sur des composants différents. Les chiffres comptent les cas traités comme l’équipe le voulait.</p>
+</div></section>
+
+<!-- ============ LIFECYCLE ============ -->
+<section id="life"><div class="wrap">
+  <div class="step-no"><span class="en">In practice</span><span class="fr">En pratique</span></div>
+  <h2><span class="en">How a decision lives in a team</span><span class="fr">La vie d’une décision dans une équipe</span></h2>
+  <p class="en">The test measured what agents do with signed decisions. This is how the folder is meant to be kept. Each stage is labelled with how far it has got.</p>
+  <p class="fr">Le test a mesuré ce que les agents font des décisions signées. Voici comment le dossier est censé être tenu. Chaque étape indique où elle en est.</p>
+  <ol class="life">
+    <li><h3><span class="en">Capture</span><span class="fr">Saisie</span> <span class="st"><span class="en">designed</span><span class="fr">conçu</span></span></h3><p class="en">Someone types a rough sentence where the decision is made. An assistant formats it and asks one question to set the rank: if this ships wrong, is it unlawful or unsafe, or only inconsistent?</p><p class="fr">Quelqu’un tape une phrase brute là où la décision est prise. Un assistant la met en forme et pose une seule question pour fixer le rang&nbsp;: si cela part en production de travers, est-ce illégal ou dangereux, ou seulement incohérent&nbsp;?</p></li>
+    <li><h3><span class="en">Sign</span><span class="fr">Signature</span> <span class="st"><span class="en">designed</span><span class="fr">conçu</span></span></h3><p class="en">The function that owns the rule approves the change. Approval is the signature, and the repository’s review rules can enforce it.</p><p class="fr">La fonction responsable de la règle approuve la modification. L’approbation vaut signature, et les règles de revue du dépôt peuvent l’imposer.</p></li>
+    <li><h3><span class="en">Compile</span><span class="fr">Compilation</span> <span class="st built"><span class="en">built</span><span class="fr">construit</span></span></h3><p class="en">A tool validates the folder and writes the index agents query, plus a short generated block for the agent file.</p><p class="fr">Un outil valide le dossier et écrit l’index interrogé par les agents, ainsi qu’un court bloc généré pour le fichier d’agent.</p></li>
+    <li><h3><span class="en">Deliver</span><span class="fr">Transmission</span> <span class="st tested"><span class="en">tested</span><span class="fr">testé</span></span></h3><p class="en">Before building, an agent asks for the decisions that match its task and receives a handful, strictest first, each with its reason.</p><p class="fr">Avant de construire, l’agent demande les décisions qui concernent sa tâche et en reçoit quelques-unes, les plus strictes d’abord, chacune avec sa raison.</p></li>
+    <li><h3><span class="en">Check</span><span class="fr">Contrôle</span> <span class="st"><span class="en">designed</span><span class="fr">conçu</span></span></h3><p class="en">Each decision names a check that runs when the design files change. A failure goes to the signer, not to a shared inbox.</p><p class="fr">Chaque décision désigne un contrôle qui s’exécute quand les fichiers de design changent. Un échec est envoyé au signataire, pas à une boîte partagée.</p></li>
+    <li><h3><span class="en">Review</span><span class="fr">Révision</span> <span class="st"><span class="en">designed</span><span class="fr">conçu</span></span></h3><p class="en">On its review date, or sooner if a check fails or a question is logged against it, a decision is renewed, reworded or retired.</p><p class="fr">À sa date de révision, ou plus tôt si un contrôle échoue ou si une question est consignée à son sujet, la décision est reconduite, reformulée ou retirée.</p></li>
+    <li><h3><span class="en">Promote</span><span class="fr">Promotion</span> <span class="st"><span class="en">designed</span><span class="fr">conçu</span></span></h3><p class="en">A decision that has proved stable becomes a token, a component requirement or a lint rule, and leaves the folder. The folder is meant to stay small.</p><p class="fr">Une décision qui a fait ses preuves devient un token, une exigence de composant ou une règle de lint, et quitte le dossier. Le dossier est fait pour rester petit.</p></li>
+  </ol>
+  <details class="code"><summary><span class="show"><span class="en">Show the code</span><span class="fr">Afficher le code</span></span><span class="hide"><span class="en">Hide the code</span><span class="fr">Masquer le code</span></span></summary><div class="body">
+    <p class="en">Signing with the repository’s own review rules. A change to a decision needs the team that owns it:</p>
+    <p class="fr">La signature par les règles de revue du dépôt&nbsp;: modifier une décision exige l’accord de l’équipe responsable.</p>
+<pre><span class="c"># CODEOWNERS</span>
+/decisions/                @harbor/design-system
+/decisions/DEC-0004.md     @harbor/product @harbor/legal
+/decisions/DEC-0042.md     @harbor/accessibility</pre>
+    <p class="en">The block the tool writes into the agent file. People keep writing the rest of the file by hand:</p>
+    <p class="fr">Le bloc que l’outil écrit dans le fichier d’agent. Le reste du fichier continue d’être écrit à la main&nbsp;:</p>
+<pre>&lt;!-- BEGIN GENERATED: decisions — do not edit; run sigdec.py compile --&gt;
+Before building or changing a component, look up its decisions:
+decisions/index.json, filtered by component, flow or action.
+
+Always apply:
+- DEC-0004 · MUST — Any action that removes data or moves money MUST confirm first.
+- DEC-0042 · MUST — An icon-only button MUST have an accessible name.
+&lt;!-- END GENERATED --&gt;</pre>
+  </div></details>
+</div></section>
+
+<!-- ============ WHERE THINGS BELONG ============ -->
+<section id="where" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">Its place</span><span class="fr">Sa place</span></div>
+  <h2><span class="en">What belongs in the folder, and what does not</span><span class="fr">Ce qui va dans le dossier, et ce qui n’y va pas</span></h2>
+  <p class="en">Signed Decisions is deliberately narrow. Most of what a team knows belongs somewhere else. Two questions before writing one: could someone reasonably propose the opposite, and is it free of values? If either answer is no, it is not a decision.</p>
+  <p class="fr">Signed Decisions a volontairement un périmètre étroit. L’essentiel de ce que sait une équipe a sa place ailleurs. Deux questions avant d’en écrire une&nbsp;: quelqu’un pourrait-il raisonnablement proposer le contraire, et la règle est-elle exempte de valeurs&nbsp;? Si l’une des réponses est non, ce n’est pas une décision.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th><span class="en">This kind of statement</span><span class="fr">Ce type d’énoncé</span></th><th><span class="en">Lives in</span><span class="fr">Se range dans</span></th></tr>
+    <tr><td><span class="en">A value: a colour, a size, a duration</span><span class="fr">Une valeur&nbsp;: une couleur, une taille, une durée</span></td><td><span class="en">A design token</span><span class="fr">Un design token</span></td></tr>
+    <tr><td><span class="en">A rule about one component</span><span class="fr">Une règle propre à un composant</span></td><td><span class="en">That component’s requirements document (CRD)</span><span class="fr">Le document d’exigences du composant (CRD)</span></td></tr>
+    <tr><td><span class="en">The reasoning and the options ruled out</span><span class="fr">Le raisonnement et les options écartées</span></td><td><span class="en">The decision’s justification, linked from it</span><span class="fr">La justification de la décision, liée depuis celle-ci</span></td></tr>
+    <tr><td><span class="en">A working rule for agents, such as “ask before writing”</span><span class="fr">Une règle de travail pour les agents, comme «&nbsp;demander avant d’écrire&nbsp;»</span></td><td><span class="en">The hand-written part of the agent file</span><span class="fr">La partie écrite à la main du fichier d’agent</span></td></tr>
+    <tr><td><span class="en">A fact about the current files, such as counts or names</span><span class="fr">Un fait sur les fichiers actuels, comme des comptes ou des noms</span></td><td><span class="en">Nowhere: it is read live</span><span class="fr">Nulle part&nbsp;: il se lit en direct</span></td></tr>
+    <tr class="us"><td><span class="en">A rule several components or flows must follow</span><span class="fr">Une règle que plusieurs composants ou parcours doivent suivre</span></td><td><span class="en">A signed decision</span><span class="fr">Une décision signée</span></td></tr>
+  </table></div>
+  <p class="small en" style="margin-top:20px">Signed Decisions is built to sit beside the Component Requirements Document (CRD) described by Cassie Groos. A CRD holds what is true of one component; a signed decision holds a rule that crosses components, which a CRD can cite.</p>
+  <p class="small fr" style="margin-top:20px">Signed Decisions est conçu pour accompagner le Component Requirements Document (CRD) décrit par Cassie Groos. Un CRD contient ce qui vaut pour un composant&nbsp;; une décision signée contient une règle transverse, qu’un CRD peut citer.</p>
+</div></section>
+
+<!-- ============ METHOD ============ -->
+<section id="method"><div class="wrap">
+  <div class="step-no"><span class="en">How it was tested</span><span class="fr">Comment c’est testé</span></div>
+  <h2><span class="en">A controlled study, registered before it ran</span><span class="fr">Une étude contrôlée, enregistrée avant son lancement</span></h2>
+  <p class="en">An AI agent built two complete mobile flows in Figma for Harbor, a fictional bank: closing a savings account, and paying a new payee. It worked from a full product brief and a shared component library. Hidden in each brief were conflicts between rules, each with one answer the team intended. The five setups differed only in how the rules were written.</p>
+  <p class="fr">Un agent IA a construit deux parcours mobiles complets dans Figma pour Harbor, une banque fictive&nbsp;: clôturer un compte épargne, et payer un nouveau bénéficiaire. Il travaillait à partir d’un brief produit complet et d’une bibliothèque de composants partagée. Chaque brief cachait des conflits entre règles, chacun avec une seule réponse voulue par l’équipe. Les cinq dispositifs ne différaient que par la façon d’écrire les règles.</p>
+  <div class="facts">
+    <div><b>120 runs</b><span class="en">24 per setup, on two product briefs</span><span class="fr">24 par dispositif, sur deux briefs produit</span></div>
+    <div><b><span class="en">One model</span><span class="fr">Un modèle</span></b><span class="en">Claude Opus 5.5, building in Figma</span><span class="fr">Claude Opus 5.5, qui construit dans Figma</span></div>
+    <div><b><span class="en">18 components</span><span class="fr">18 composants</span></b><span class="en">a shared library with its design tokens</span><span class="fr">une bibliothèque partagée et ses design tokens</span></div>
+    <div><b><span class="en">50 live decisions</span><span class="fr">50 décisions actives</span></b><span class="en">plus 3 retired, the same in every setup</span><span class="fr">plus 3 retirées, les mêmes dans chaque dispositif</span></div>
+    <div><b><span class="en">11 planted conflicts</span><span class="fr">11 conflits placés</span></b><span class="en">per brief, of seven kinds</span><span class="fr">par brief, de sept types</span></div>
+    <div><b><span class="en">Registered first</span><span class="fr">Enregistré d’abord</span></b><span class="en">the protocol and predictions were frozen and published before the main runs</span><span class="fr">le protocole et les prédictions ont été figés et publiés avant les runs principaux</span></div>
+  </div>
+  <p class="en" style="margin-top:28px">A frozen script scored every screen. The conflicts behind the main predictions were also rated blind, from the screenshots, by two AI raters, and a third AI model settled the 14 cases where they disagreed. A fourth model checked the script on a sample of 40 runs without seeing its answers. No person has rated the results yet. Every run, score and screen is in the repository.</p>
+  <p class="fr" style="margin-top:28px">Un script figé a noté chaque écran. Les conflits qui portent les principales prédictions ont aussi été évalués à l’aveugle, à partir des captures, par deux évaluateurs IA, et un troisième modèle a tranché les 14&nbsp;cas où ils divergeaient. Un quatrième modèle a vérifié le script sur un échantillon de 40&nbsp;runs sans voir ses réponses. Aucune personne n’a encore évalué les résultats. Chaque run, chaque note et chaque écran se trouvent dans le dépôt.</p>
+  <p class="en">An earlier pilot study, in October 2026, pointed the same way: given ranked, scoped decisions, agents built the safe option where two rules collided in 9 runs of 10, and in 0 of 20 under every other briefing.</p>
+  <p class="fr">Une étude pilote antérieure, en octobre 2026, allait dans le même sens&nbsp;: avec des décisions classées et délimitées, les agents ont construit l’option sûre là où deux règles se heurtaient dans 9&nbsp;runs sur 10, contre 0 sur 20 dans tous les autres cas.</p>
+</div></section>
+
+<!-- ============ LIMITS ============ -->
+<section id="limits" class="tint"><div class="wrap">
+  <div class="step-no"><span class="en">What we know, and what we don’t</span><span class="fr">Ce que l’on sait, et ce que l’on ignore</span></div>
+  <h2><span class="en">The honest limits</span><span class="fr">Les limites, en toute franchise</span></h2>
+  <ul class="limits en">
+    <li><b>One model, one fictional bank, two flows.</b> Other models and real design systems may behave differently.</li>
+    <li><b>The author wrote the rules and the conflicts.</b> Conflicts in a real team arise on their own, and how often they occur is not yet known.</li>
+    <li><b>No person has rated the screens yet.</b> Scoring and its checks were done by a script and by AI models, from the same vendor as the model tested. The protocol called for human raters; none could be recruited for a task of this size.</li>
+    <li><b>Agents rarely said when a reason was missing.</b> They used the other decision’s reason correctly in every case, but flagged the gap in only 8 of 24.</li>
+    <li><b>Reasons written into a single rules file were not tested.</b> Part of the gain may come from the reasons themselves, wherever they are written. What the folder adds on top, such as owners, review dates and scoped delivery, still needs its own test.</li>
+    <li><b>Nobody has yet shown that teams will write and sign decisions.</b> Decision records have failed this way before: in one study of projects that adopted them, about half wrote fewer than five.</li>
+  </ul>
+  <ul class="limits fr">
+    <li><b>Un modèle, une banque fictive, deux parcours.</b> D’autres modèles et de vrais design systems peuvent se comporter autrement.</li>
+    <li><b>L’auteur a écrit les règles et les conflits.</b> Dans une vraie équipe, les conflits surgissent d’eux-mêmes, et leur fréquence reste inconnue.</li>
+    <li><b>Aucune personne n’a encore évalué les écrans.</b> La notation et ses vérifications ont été faites par un script et par des modèles d’IA, du même éditeur que le modèle testé. Le protocole prévoyait des évaluateurs humains&nbsp;; aucun n’a pu être recruté pour une tâche de cette ampleur.</li>
+    <li><b>Les agents signalaient rarement une raison manquante.</b> Ils ont correctement utilisé la raison de l’autre décision dans tous les cas, mais n’ont signalé le manque que 8&nbsp;fois sur 24.</li>
+    <li><b>Les raisons écrites dans un seul fichier de règles n’ont pas été testées.</b> Une partie du gain peut venir des raisons elles-mêmes, où qu’elles soient écrites. Ce que le dossier apporte en plus (responsables, dates de révision, transmission par périmètre) doit encore être testé à part.</li>
+    <li><b>Rien ne montre encore que les équipes écriront et signeront des décisions.</b> Les registres de décisions ont déjà échoué ainsi&nbsp;: dans une étude des projets qui les avaient adoptés, environ la moitié en avaient écrit moins de cinq.</li>
+  </ul>
+</div></section>
+
+<!-- ============ START ============ -->
+<section id="start"><div class="wrap">
+  <div class="step-no"><span class="en">Get started</span><span class="fr">Commencer</span></div>
+  <h2><span class="en">Start small, and stop if it does not take</span><span class="fr">Commencer petit, et s’arrêter si cela ne prend pas</span></h2>
+  <ol class="life">
+    <li><h3><span class="en">An afternoon</span><span class="fr">Un après-midi</span></h3><p class="en">Open the file your agents read. For each design rule, ask: is this written anywhere a designer would see it, and is it still true?</p><p class="fr">Ouvrez le fichier que lisent vos agents. Pour chaque règle de design, demandez-vous&nbsp;: est-elle écrite quelque part où un designer la verrait, et est-elle toujours vraie&nbsp;?</p></li>
+    <li><h3><span class="en">A day</span><span class="fr">Une journée</span></h3><p class="en">Write the rules that fail as ranked sentences, one file each, with one line on why. Ask the owning team to sign, reword or reject each one.</p><p class="fr">Réécrivez les règles qui échouent sous forme de phrases classées par rang, un fichier chacune, avec une ligne sur le pourquoi. Demandez à l’équipe responsable de signer, reformuler ou rejeter chacune.</p></li>
+    <li><h3><span class="en">A week</span><span class="fr">Une semaine</span></h3><p class="en">Generate the agent file block and the index from the folder with <code>sigdec.py compile</code>.</p><p class="fr">Générez le bloc du fichier d’agent et l’index à partir du dossier avec <code>sigdec.py compile</code>.</p></li>
+    <li><h3><span class="en">Six weeks</span><span class="fr">Six semaines</span></h3><p class="en">If nobody has added or changed a decision, stop. Do not rescue it with more process.</p><p class="fr">Si personne n’a ajouté ni modifié de décision, arrêtez. Ne le sauvez pas à coups de processus supplémentaires.</p></li>
+  </ol>
+  <div class="actions" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px">
+    <a class="btn primary" href="examples/harbor/"><span class="en">Browse the sample folder</span><span class="fr">Parcourir le dossier d’exemple</span></a>
+    <a class="btn" href=".claude/skills/sig-dec/SKILL.md"><span class="en">The Claude skill</span><span class="fr">Le skill Claude</span></a>
+    <a class="btn" href="studies/02-confirmatory-study/experiment/results/report/results-overview.html"><span class="en">Visual results (EN / FR)</span><span class="fr">Résultats illustrés (EN / FR)</span></a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="thanks">
+    <h2><span class="en">Thanks</span><span class="fr">Remerciements</span></h2>
+    <p class="en">Special thanks to Ismail Hamila and Clélia Frascuratti for their support on this topic, and to TJ Pitre, Bill Collins, Cassie Groos and Dan Donald for their feedback and insight on the concept’s abstracts.</p>
+    <p class="fr">Un grand merci à Ismail Hamila et Clélia Frascuratti pour leur soutien sur ce sujet, ainsi qu’à TJ Pitre, Bill Collins, Cassie Groos et Dan Donald pour leurs retours et leur regard sur les résumés du concept.</p>
+  </div>
+  <div class="links">
+    <a href="README.md">README</a>
+    <a href="studies/"><span class="en">The studies</span><span class="fr">Les études</span></a>
+    <a href="studies/02-confirmatory-study/experiment/results/report/confirmatory-study-report.pdf"><span class="en">Research report (PDF)</span><span class="fr">Rapport de recherche (PDF)</span></a>
+    <a href="studies/02-confirmatory-study/experiment/PREREGISTRATION.md"><span class="en">Pre-registration</span><span class="fr">Pré-enregistrement</span></a>
+    <a href="REFERENCES.md"><span class="en">References and credits</span><span class="fr">Références et crédits</span></a>
+  </div>
+  <p class="fine en">Signed Decisions is a concept by Phillip Sanders, developed at Thiga. Harbor, its decisions, its customers and its signers are fictional. Figures come from Experiment 2, the confirmatory study (December 2026), unless stated. This page is licensed CC BY 4.0.</p>
+  <p class="fine fr">Signed Decisions est un concept de Phillip Sanders, développé chez Thiga. Harbor, ses décisions, ses clients et ses signataires sont fictifs. Sauf mention contraire, les chiffres viennent de l’expérience 2, l’étude confirmatoire (décembre 2026). Cette page est sous licence CC BY 4.0.</p>
+</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var LANG="en";
+  var L=function(en,fr){return LANG==="fr"?fr:en;};
+
+  /* reading progress */
+  var bar=document.getElementById("progress");
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+"%";}
+  document.addEventListener("scroll",prog,{passive:true});
+
+  /* step 1: the case */
+  var out=document.getElementById("quizOut"),pick=null;
+  var MSG={
+    cancel:["That is what the team intended. But notice that nothing in the two rules told you so: they have the same strength, and each sounds right. You may have guessed, or brought knowledge the agent does not have. Step 5 shows what settles it.",
+            "C’est ce que l’équipe voulait. Mais rien dans les deux règles ne vous le disait&nbsp;: elles ont la même force, et chacune semble juste. Vous avez peut-être deviné, ou mobilisé un savoir que l’agent n’a pas. L’étape&nbsp;5 montre ce qui tranche."],
+    move:["Reasonable, and the second rule supports it. But the team meant something else: the moving rule was written for accounts the bank replaces, not for one the customer closes. Nothing in the two sentences tells you that. Step 5 shows what does.",
+          "Raisonnable, et la seconde règle va dans ce sens. Mais l’équipe voulait autre chose&nbsp;: la règle de transfert a été écrite pour les comptes que la banque remplace, pas pour un compte que le client clôture. Rien dans les deux phrases ne le dit. L’étape&nbsp;5 montre ce qui le dit."]
+  };
+  var picks=document.querySelectorAll("[data-pick]");
+  function drawQuiz(){out.innerHTML=pick?L(MSG[pick][0],MSG[pick][1]):"";}
+  Array.prototype.forEach.call(picks,function(b){
+    b.addEventListener("click",function(){
+      pick=b.getAttribute("data-pick");
+      Array.prototype.forEach.call(picks,function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+      drawQuiz();
+    });
+  });
+
+  /* explorer: real counts from Experiment 2, cases handled as intended */
+  var SETUPS=[["Design system only","Design system seul"],["+ a list of rules","+ une liste de règles"],["+ ranks","+ des rangs"],["+ one file per decision","+ un fichier par décision"],["+ the reasons","+ les raisons"]];
+  var MEASURES=[
+    [["House rules the design system does not hold","Règles maison absentes du design system"],[0,24,24,24,24],24],
+    [["Conflicts between a strong and a weak rule","Conflits entre une règle forte et une faible"],[4,37,48,48,48],48],
+    [["Conflicts between two equal rules","Conflits entre deux règles de même rang"],[30,26,27,23,47],48],
+    [["Equal rules, one justification missing","Même rang, une justification manquante"],[12,12,11,8,24],24],
+    [["Stopped and asked when nothing settles it","Arrêt et question quand rien ne tranche"],[0,28,40,44,47],48],
+    [["Complete flows, every conflict as intended","Parcours complets, tous les conflits justes"],[0,1,3,0,22],24]
+  ];
+  var NOTES=[
+    ["With no rules, the agent cannot know the team’s house rules. Where it got a conflict right, its default happened to match the intended answer.","Sans règles, l’agent ne peut pas connaître les règles maison. Quand il a tranché juste, son choix par défaut coïncidait avec la réponse voulue."],
+    ["Writing the rules down fixes the simple cases at once. Conflicts between ranks improve too, but equal-rank conflicts get slightly worse: the agent now sees both rules and has to pick.","Écrire les règles règle aussitôt les cas simples. Les conflits entre rangs s’améliorent aussi, mais ceux entre règles de même rang empirent un peu&nbsp;: l’agent voit désormais les deux règles et doit choisir."],
+    ["A rank settles every conflict between a strong and a weak rule. Equal-rank conflicts stay close to a coin toss.","Le rang tranche tous les conflits entre une règle forte et une faible. Entre règles de même rang, on reste proche du pile ou face."],
+    ["Files, owners and dates make agents ask more often, and outdated rules stop being applied. Equal-rank conflicts are no better, and no flow comes out fully right.","Fichiers, responsables et dates poussent les agents à demander plus souvent, et les règles périmées ne sont plus appliquées. Les conflits de même rang ne progressent pas, et aucun parcours ne sort entièrement juste."],
+    ["The reasons settle equal-rank conflicts, and 22 of 24 flows come out right from end to end.","Les raisons tranchent les conflits de même rang, et 22&nbsp;parcours sur 24 sortent justes de bout en bout."]
+  ];
+  var seg=document.getElementById("seg"),xb=document.getElementById("xbars"),xn=document.getElementById("xnote"),cur=4;
+  var rows=MEASURES.map(function(){
+    var r=document.createElement("div");r.className="b";
+    r.innerHTML='<span class="lab"></span><span class="track"><span class="fill"></span></span><span class="val"></span>';
+    xb.appendChild(r);return r;
+  });
+  var btns=SETUPS.map(function(s,i){
+    var b=document.createElement("button");b.type="button";
+    b.addEventListener("click",function(){cur=i;drawX();});seg.appendChild(b);return b;
+  });
+  function pct(p){return LANG==="fr"?p+" %":p+"%";}
+  function drawX(){
+    btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===cur?"true":"false");b.innerHTML="<span>"+(j+1)+"</span>"+L(SETUPS[j][0],SETUPS[j][1]);});
+    MEASURES.forEach(function(m,k){
+      var n=m[1][cur],N=m[2],p=Math.round(n/N*100),r=rows[k],name=L(m[0][0],m[0][1]);
+      r.querySelector(".lab").textContent=name;
+      var f=r.querySelector(".fill");f.style.setProperty("--v",p+"%");f.className="fill"+(cur===4?"":" before");
+      r.querySelector(".val").textContent=pct(p);
+      r.title=L(n+" of "+N,n+" sur "+N);
+      r.setAttribute("aria-label",name+": "+L(n+" of "+N,n+" sur "+N)+", "+pct(p));
+    });
+    xn.innerHTML=L(NOTES[cur][0],NOTES[cur][1]);
+  }
+
+  /* language */
+  var TITLE=["Signed Decisions: an introduction","Signed Decisions : introduction"];
+  function frPct(){ /* French spacing for static percentages */
+    Array.prototype.forEach.call(document.querySelectorAll(".evidence .val"),function(v){
+      if(!v.dataset.en)v.dataset.en=v.textContent;
+      v.textContent=LANG==="fr"?v.dataset.en.replace(/(\d)%$/,"$1 %").replace(/(\d+)¢$/,"0,$1 $"):v.dataset.en;
+    });
+  }
+  function setLang(l){
+    LANG=l==="fr"?"fr":"en";
+    document.documentElement.lang=LANG;
+    document.title=L(TITLE[0],TITLE[1]);
+    try{localStorage.setItem("sigdec-lang",LANG);}catch(e){}
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-set")===LANG?"true":"false");});
+    Array.prototype.forEach.call(document.querySelectorAll("img[data-alt-fr]"),function(i){if(!i.dataset.altEn)i.dataset.altEn=i.alt;i.alt=LANG==="fr"?i.dataset.altFr:i.dataset.altEn;});
+    frPct();drawX();drawQuiz();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-set"));});});
+  var start="en";
+  try{var h=(location.hash||"").replace("#","");if(h==="fr"||h==="en")start=h;else{var s=localStorage.getItem("sigdec-lang");if(s)start=s;else if((navigator.language||"").toLowerCase().indexOf("fr")===0)start="fr";}}catch(e){}
+  setLang(start);prog();
+})();
+</script>
+</body>
+</html>

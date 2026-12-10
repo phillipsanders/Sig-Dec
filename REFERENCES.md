@@ -3,8 +3,8 @@
 Signed Decisions is a concept by Phillip Sanders. No single part of it is new. This file lists the work it
 stands on and the people who shaped it.
 
-Citations are given as they appear in the project's working documents. Entries marked *to verify* have not
-yet been checked against the published source; check them before you cite them.
+Entries marked *to verify* have not yet been checked against the published source; check them before
+you cite them.
 
 ## The work it supports
 
@@ -71,7 +71,7 @@ yet been checked against the published source; check them before you cite them.
   *Link to verify.*
 - D'Amato, D. and Baldwin, N.: writing on token architecture and colour systems. *Links to verify.*
 - Fusilier, D. and Bent, S. (Spotify): conversation on design system practice.
-- Named in the working documents for specific techniques: Atlassian (agent files, context cost), Astryx
+- Cited for specific techniques: Atlassian (agent files, context cost), Astryx
   (rank by consequence, deterministic checks), Shopify Polaris (delivery telemetry), Supernova (AI context
   management), Mantine and Cloudscape (compiled context). *Links to verify.*
 
@@ -97,6 +97,7 @@ yet been checked against the published source; check them before you cite them.
 
 ## Thanks
 
-- **Ismail Hamila**, for his continued support of this work and for the questions that made it sharper.
-- **Thiga**, for the time and resources to develop the concept and run the experiment.
-- **Cassie Groos**, whose CRD made this idea smaller and more useful.
+- **Ismail Hamila** and **Clélia Frascuratti**, for their support on this topic.
+- **TJ Pitre, Bill Collins, Cassie Groos and Dan Donald**, for their feedback and insight on the concept's
+  abstracts.
+- **Thiga**, for the time and resources to develop the concept and run the experiments.

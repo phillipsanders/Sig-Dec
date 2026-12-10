@@ -10,7 +10,7 @@ contrast against black of 21^(shade/200), with shade = 200 - name/5, found by a
 binary search on OKLCH lightness with the seed hue fixed and the seed chroma kept
 where sRGB allows it (reduced only as far as the gamut requires).
 
-Run: python3 -I scripts/build_tokens.py   (from phase-2/design-system)
+Run: python3 -I scripts/build_tokens.py   (from studies/02-confirmatory-study/design-system)
 No third-party packages.
 """
 import json, math, re, sys

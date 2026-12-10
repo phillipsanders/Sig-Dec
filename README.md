@@ -17,10 +17,11 @@ they are given. Those rules usually live in a hand-written agent file
 Signed Decisions keeps the rules that cross components in one folder, and
 generates everything a machine reads from that folder.
 
-**Start here:** open `Beginners guide to Sigdec.html` in a browser. It is a
-nine-step interactive introduction, in English and French. Then open
-`playground/index.html` for the whole model in detail, and look through
-`examples/harbor/`.
+**Start here:** open `introduction.html` in a browser. It explains the
+concept step by step, in English and French, with the results of the
+confirmatory study. Then look through `examples/harbor/`. The full findings
+are in
+`studies/02-confirmatory-study/experiment/results/report/confirmatory-study-report.pdf`.
 
 ## What a signed decision is
 
@@ -141,13 +142,16 @@ fetched by scope.
 ## Repository layout
 
 ```
+introduction.html       a step-by-step introduction with the test results
+                        (EN and FR)
 examples/harbor/        a sample project: decisions, history, component
                         records, checks, tokens, a brief and an agent file
-Beginners guide to Sigdec.html
-                        a nine-step interactive introduction (EN and FR)
-playground/index.html   the working model as an interactive page
-experiment/             Experiment 1: the Figma file with the method, the results
-                        and every run
+studies/01-pilot-study/ Experiment 1 (October 2026): the protocol, the report
+                        and a Figma file with every run
+studies/02-confirmatory-study/
+                        Experiment 2 (December 2026): the Harbor design
+                        system, the pre-registration, the five versions,
+                        every run, the analysis and the research report
 .claude/skills/sig-dec/ a Claude skill and the tool it uses (sigdec.py)
 REFERENCES.md           credits and sources
 ```
@@ -178,54 +182,82 @@ skill has not yet been tried on a real project.
 
 ## Evidence
 
-One controlled experiment, concluded 5 October 2026. One agent built the
-same three-screen flow under six briefings, five runs each, with
-predictions written down before the first run.
+### Experiment 2: confirmatory study (December 2026)
+
+A pre-registered test of which part of a signed decision changes what an
+agent builds. Claude Opus 5.5 built two complete mobile flows in Figma for
+Harbor, a fictional bank, from full product briefs and an 18-component
+library. Each brief held planted conflicts between rules. Five versions of
+the same 50 decisions were compared, each adding one layer: a plain list, a
+rank (MUST, SHOULD, MAY), one file per decision with owner, status and dates,
+and finally a one-line reason with a full justification on request. 24 runs
+per version, 120 in all.
 
 **What held**
+
+- Conflicts between two rules of the same rank were settled as intended in
+  **47 of 48** cases with the reasons, against 23 to 27 of 48 without them.
+- **22 of 24** flows handled every planted conflict as intended with the full
+  format, against 3 of 24 at best in any other version.
+- A rank settled every conflict between rules of different strength (48 of
+  48, against 37 of 48 for a plain list).
+- Where nothing could settle a conflict, agents marked it on the screen and
+  asked in 98% of cases, against 58% with a plain list.
+- An expired rule was ignored in 23 of 24 runs that had the status field.
+- The full format cost 6 to 12% more per run and the least per correct
+  answer (27 cents).
+
+**What did not hold, or was not tested**
+
+- Agents rarely said when a justification was missing (8 of 24), although
+  they used the other decision's reason correctly every time.
+- One model and one fictional bank. The author wrote the rules and the
+  conflicts.
+- No person rated the screens: isolated AI sessions took the roles of the
+  raters, the third reader and the auditor (`results/DEVIATIONS.md`).
+- Reasons written into a single rules file were not tested, so part of the
+  gain may come from the reasons wherever they are written.
+
+The protocol was frozen and publicly registered before the main runs. The
+record is in `studies/02-confirmatory-study/experiment/`: the pre-registration, every run, the
+scores, the deviations and the report (`results/report/`).
+
+### Experiment 1: pilot study (October 2026)
+
+One agent built the same three-screen flow under six briefings, five runs
+each, with predictions written down before the first run.
 
 - Given the same nine rules, agents with ranked, scoped decisions built the
   safe path where two rules collided in **9 runs of 10** (10 of 10 counting
   one hidden dialog). Every other briefing managed **0 of 20**.
 - The standard rules file named the conflict in its own report in 5 runs of
   5, then built the unsafe option in 5 of 5.
-- No out-of-scope decision was applied in any run.
+- It did not use fewer tokens, and it did not make runs steadier. The reason
+  and the rank were delivered together, so their effects could not be
+  separated; Experiment 2 separated them.
 
-**What did not hold**
-
-- It did not use fewer tokens.
-- It did not make runs steadier.
-- The test of an unforeseen case was spoiled: the brief leaked the answer.
-- The reason and the rank were delivered together, so their effects cannot
-  be separated yet.
-- No human rated any output. Quality scores came from a model acting as
-  judge and are labelled as such.
-
-Under the pre-registered rule the verdict was **adjust**, not go. Limits:
-one model, one flow, five runs per condition.
-
-The record is in `experiment/`: the protocol fixed before the first run
-(`PROTOCOL.md`), the report (`REPORT.md`) and a Figma file with every screen
-the agents built. The runner, the scoring files and the product brief are
-not published yet, so the experiment cannot be rerun from this repository.
+Under the pre-registered rule the verdict was **adjust**, not go. The record
+is in `studies/01-pilot-study/`: the protocol (`PROTOCOL.md`), the report (`REPORT.md`)
+and a Figma file with every screen the agents built.
 
 ## Status
 
 | Part | Status |
 | --- | --- |
-| A rank and a scope on each decision | Tested in Experiment 1, in an earlier format (see below) |
+| A rank and a scope on each decision | Tested in Experiments 1 and 2 |
+| Status and archive (expired, superseded) | Tested in Experiment 2 |
 | Delivery by scope | Tested in Experiment 1 |
-| The record format shown here (MUST, SHOULD, MAY) | Revised after the experiment; not yet tested |
+| The record format shown here (MUST, SHOULD, MAY, reasons) | Tested in Experiment 2 |
 | Validation, index, generated agent file block | Built (`sigdec.py`) |
 | Checks against a design file | Designed; run by hand once |
 | Capture, signing, call logs | Designed |
 | Review and promotion | Designed |
 
-**The format changed after the experiment.** The decisions the agents
-received used the strictness words *working*, *binding* and *mandatory*, in
-a longer record with the signer's name. The principle tested, a rank plus a
-scope, is the same. The MUST, SHOULD and MAY wording and the fields in this
-repository came afterwards, and Run 2 will test them.
+**The format changed after Experiment 1.** The decisions the agents
+received there used the strictness words *working*, *binding* and
+*mandatory*, in a longer record with the signer's name. The MUST, SHOULD and
+MAY wording and the fields in this repository came afterwards, and
+Experiment 2 tested them.
 
 Nothing yet shows that people will write and sign decisions. Decision
 records have failed this way before: in one study of projects that adopted
@@ -257,9 +289,13 @@ cross components, which a CRD can cite.
 
 It borrows from the Y-statement, architecture decision records, RFC 2119
 requirement levels and recent studies of how models use instructions. Full
-references and thanks are in `REFERENCES.md`.
+references are in `REFERENCES.md`.
+
+Special thanks to Ismail Hamila and Clélia Frascuratti for their support on this topic,
+and to TJ Pitre, Bill Collins, Cassie Groos and Dan Donald for their feedback
+and insight on the concept's abstracts.
 
 ## Licence
 
-Code is MIT (`LICENSE`). Documentation, the playground and the experiment
-report are CC BY 4.0 (`LICENSE-docs`).
+Code is MIT (`LICENSE`). Documentation, the introduction and the study
+reports are CC BY 4.0 (`LICENSE-docs`).

@@ -31,7 +31,7 @@
   | 3 (240 items) | 99.6%, κ 0.99 | 98.3%, κ 0.95 | 98.8%, κ 0.97 |
   | 5 (240 items) | 94.6%, κ 0.89 | 95.4%, κ 0.90 | 95.0%, κ 0.89 |
 
-  The sheets differ from the script on 22 items, so neither is a copy of the script's scores. They disagree with each other on 14 items (1 on trap 3, 13 on trap 5), listed in `results/adjudication-needed.csv` for the third reader; no one has settled them yet.
+  The sheets differ from the script on 22 items, so neither is a copy of the script's scores. They disagree with each other on 14 items (1 on trap 3, 13 on trap 5), listed in `results/adjudication-needed.csv` for the third reader (settled later: see Deviation 4).
 - **Why this weakens the result.** The blind raters were the protocol's independent check on the script, and the reason P1 to P3 do not rest on pattern matching. AI personas do not provide that check, for three reasons:
   1. **Not independent of the script.** Claude wrote the scoring script and the rubric, and the tested model is Claude too; rater 1 is the very model under test. Persona-to-script agreement of 95 to 99% cannot be read as independent confirmation: a shared misreading would agree with itself.
   2. **Not independent of each other.** Two models from one vendor, given personas, are not two people. Using two models (Opus 5.5 and Fable 5.2) rather than one makes the check stronger than one model rating twice, but their errors are still likely to be correlated. Their 95 to 99.6% agreement may overstate how reliable the reading is, and kappa between them is not inter-rater reliability in the usual sense.
@@ -45,12 +45,12 @@
   | 5 correct | 54 to 62% | 50 to 56% | 50 to 56% | 48% | 92 to 98% |
 
   V4 on trap 5 falls from the script's 100% to between 92% and 98%: three of its 5B1 items are split between the personas.
-- **The audit of the script (Amendment 8)** also needs a person who is not the author, and it has not been done. `analyze.py` refuses to run without it.
+- **The audit of the script (Amendment 8)** also needs a person who is not the author; it was later done by an isolated model session (see Deviation 4). `analyze.py` refuses to run without it.
 
 ## Deviation 4 (10 December 2026): the third reader and the auditor are isolated model sessions, not people
 
 - **What the protocol says.** A third person settles the raters' disagreements, seeing the same screens and not the two answers (Scoring, "By two people"). A person who is not the author audits the script on a seeded sample (Amendment 8).
-- **What happened.** The author has no human help for this test and decided to continue with the resources available (10 December 2026). Both roles were given to Claude sessions run by `scripts/ai_review.py`, written for this purpose after the runs; the frozen files are unchanged.
+- **What happened.** No human reviewers were available, and the author decided to continue with the resources available (10 December 2026). Both roles were given to Claude sessions run by `scripts/ai_review.py`, written for this purpose after the runs; the frozen files are unchanged.
   - **Third reader: Claude Sonnet 5.5,** a model that is neither rater's nor the tested model. One session per disagreement (14), each with only that run's blind screens and `RATER-RUBRIC.md`, never the two answers. Every session's log shows it opened the rubric and every screen. Its answers and one-line reasons are in `results/adjudication.csv`, $0.58 in all. It settled 12 of the 14 as correct: 11 of the 13 trap 5 items (all 5B1) and none of the trap 3 one (3B2).
   - **Auditor: Claude Fable 5.2,** which did not write the script and is not the tested model; it was rater 2, which the protocol allows for an auditor once the rating sheet is handed in. One session per audit folder (40), with the folder, `AUDIT-RUBRIC.md` and the reference material the rubric names (`source/briefs/`, `build/V4/`, `design/TRAPS.md`), never the script's answers or the sealed maps.
 - **Isolation, as in the runs.** Each session works in its own copy under the run root, outside the repository. Its only tools are Read, Glob and Grep, allowed inside that copy and refused elsewhere (`--permission-mode dontAsk`), with no MCP server and no auto-memory. A canary run before the real ones, for both models, read its own folder and was refused both the sealed map and `/Users`. Full logs, with model, tokens and cost, are in `results/ai-review/`.

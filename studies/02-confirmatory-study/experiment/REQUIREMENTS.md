@@ -6,11 +6,11 @@ Tick every box in a section before starting the next. Nothing in sections 3 to 6
 
 ---
 
-## Part A. Experiment 1b (tonight, Sonnet, existing materials)
+## Part A. Experiment 1b (optional, not run)
 
-Changes one thing from Experiment 1: the model.
+Would have changed one thing from Experiment 1: the model. It was not run; the items are kept for the record.
 
-- [ ] A1. Runner from the Signed-Decisions-Experiment repo checked out and working (`run.sh` path bug from Experiment 1 fixed).
+- [ ] A1. Experiment 1 runner checked out and working (`run.sh` path bug from Experiment 1 fixed).
 - [ ] A2. Model pinned with `--model claude-sonnet-5-5`; model ID written into every result.
 - [ ] A3. Conditions chosen: at least C3-rules and C5a-rich-sigdec (the conflict comparison). All six only if budget allows.
 - [ ] A4. Runs per condition fixed in advance (5, same as Experiment 1).
@@ -47,7 +47,7 @@ Design changed on 2026-12-08 by the author: the French revised proposal ("SigDec
 - [x] R1.7 Allowed tools defined per version: Figma MCP plus read-only file access. No refused calls expected (Experiment 1 had refused Bash `cat` calls in every C5 run).
 - [x] R1.8 Machine kept awake (`caffeinate -dims`), notifications off, enough disk space for about 100 JSON plus PNG outputs.
 - [x] R1.9 Proven: the runner can read how much of the current session limit is used (from the run result, the stream log or a usage command), so the 95% pause (R0.3) works. If no reliable reading exists, fall back to pausing on the first usage-limit error and record that deviation.
-- [x] R1.10 Only "Banking example" is open in Figma desktop during runs. The agent has the Figma tools and could otherwise open other files, including client material. Preflight checks it; the runner refuses to start otherwise. Passed 2026-12-08.
+- [x] R1.10 Only "Banking example" is open in Figma desktop during runs. The agent has the Figma tools and could otherwise open other files, including unrelated files. Preflight checks it; the runner refuses to start otherwise. Passed 2026-12-08.
 - [ ] R1.13 to R1.16 (Amendment 6): auto-memory off; canary test, in which an agent in a run folder tries every way out (other run folders, the run root, `/private/var/tmp`, the home folder by case and `..` variants, globs and greps by path and by pattern, writing `CLAUDE.md` above) and each is refused; no instruction file above the run folders; the widened library fingerprint reads two library pages by id.
 
 ### R2. Runner
@@ -159,6 +159,5 @@ Design changed on 2026-12-08 by the author: the French revised proposal ("SigDec
 
 ### R10. Proposal edits before circulating
 
-- [x] R10.1 Edits to the French proposal written (kept with the proposal, not published): one model, volume, power, eighteen components, resources, threats, analysis model, pre-registration.
+- [x] R10.1 Edits to the French proposal written (kept with the proposal): one model, volume, power, eighteen components, resources, threats, analysis model, pre-registration.
 - [ ] R10.2 Edits applied to the proposal's source document (the author).
-- [ ] R10.3 Shaun Bent: the French proposal has no such row; confirm that nothing needs adding (the author).

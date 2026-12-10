@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>SigDec Experiment 2: research report</title>
-<meta name="author" content="SigDec research, Phase 2">
+<meta name="author" content="SigDec research, Experiment 2">
 <meta name="description" content="How an AI design agent uses signed design decisions: a pre-registered experiment of 120 runs of Claude Opus 5.5 designing banking flows in Figma.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -76,7 +76,7 @@ pre{font:7.6pt/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:
 
 <!-- ============ PAGE 1: SUMMARY ============ -->
 <section class="page" aria-label="Summary">
-<p class="kicker">Signed Decisions (SigDec) · Phase 2 · Experiment 2 · Research report</p>
+<p class="kicker">Signed Decisions (SigDec) · Experiment 2: confirmatory study · Research report</p>
 <h1>With ranks and reasons, an AI design agent settles conflicting design rules, and asks about the ones it cannot</h1>
 
 <p class="lead"><b>What we tested.</b> Design systems increasingly hand their rules to AI agents, and those rules often contradict each other. SigDec records each design decision with a rank (MUST, SHOULD, MAY), a status, dates, the people who signed it, and a reason. We asked an AI agent (Claude Opus 5.5) to design two banking flows in Figma 120 times, under five versions of the same guidance, from no decisions at all to full SigDec, and planted 11 conflicts in each brief with one intended answer each.</p>
@@ -189,9 +189,9 @@ pre{font:7.6pt/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:
 <h3>2.4 Scoring and analysis</h3>
 <ul>
 <li><b>Script:</b> a frozen scoring script reads each page and report and scores every trap occurrence. It was tested on the calibration runs before the freeze.</li>
-<li><b>Raters:</b> traps 3 and 5, which carry the primary predictions, were rated blind from the screen images by two raters, with a third settling disagreements. Their reading replaces the script for those traps.</li>
+<li><b>Raters:</b> traps 3 and 5, which carry the primary predictions, were rated blind from the screen images by two raters, with a third settling disagreements. All three were isolated AI sessions, not people (section 5). Their reading replaces the script for those traps.</li>
 <li><b>Audit:</b> a seeded sample of 40 runs (167 yes/no questions) checked the script on everything else; a family under 85% agreement would be reported as descriptive only.</li>
-<li><b>Statistics:</b> differences in proportion with 95% intervals, a mixed model by run, and permutation tests, with Holm correction across P1 to P3.</li>
+<li><b>Statistics:</b> differences in proportion with 95% intervals, a logistic GEE clustered by run, and permutation tests, with Holm correction across P1 to P3.</li>
 <li><b>Changes:</b> eight amendments were made and re-approved before the freeze, all recorded with reasons. Five issues after the freeze are recorded as deviations or corrections (section 5).</li>
 </ul>
 
@@ -446,7 +446,7 @@ person's action.</pre>
 </ol>
 
 <h2>9. Appendix: data, materials and glossary</h2>
-<p>Everything is in the SigDec repository under <code>phase-2/experiment/</code>: the pre-registration and amendments (<code>PREREGISTRATION.md</code>, frozen and tagged <code>exp2-freeze</code>); the trap map (<code>design/TRAPS.md</code>); the briefs, decisions and versions (<code>source/</code>, <code>build/</code>); the runner and scorer (<code>scripts/</code>); every run's page, screens, report, files and logs (<code>results/runs/</code>); the scores and analysis (<code>results/scores.csv</code>, <code>occurrences-final.csv</code>, <code>analysis.md</code>); the ratings and audit (<code>results/raters-ai/</code>, <code>adjudication.csv</code>, <code>audit.json</code>, <code>results/ai-review/</code>); and the deviations (<code>results/DEVIATIONS.md</code>).</p>
+<p>Everything is in the SigDec repository under <code>studies/02-confirmatory-study/experiment/</code>: the pre-registration and amendments (<code>PREREGISTRATION.md</code>, frozen and tagged <code>exp2-freeze</code>); the trap map (<code>design/TRAPS.md</code>); the briefs, decisions and versions (<code>source/</code>, <code>build/</code>); the runner and scorer (<code>scripts/</code>); every run's page, screens, report, files and logs (<code>results/runs/</code>); the scores and analysis (<code>results/scores.csv</code>, <code>occurrences-final.csv</code>, <code>analysis.md</code>); the ratings and audit (<code>results/raters-ai/</code>, <code>adjudication.csv</code>, <code>audit.json</code>, <code>results/ai-review/</code>); and the deviations (<code>results/DEVIATIONS.md</code>).</p>
 <table aria-label="Glossary">
 <tbody>
 <tr><td><b>Decision</b></td><td>A recorded design rule: statement, rank, scope, status, dates, signers and, in V4, a reason and justification.</td></tr>
