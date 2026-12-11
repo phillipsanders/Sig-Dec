@@ -1,0 +1,4 @@
+action:close-account
+action:delete
+component:list-item
+flow:manage-payees
