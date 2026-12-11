@@ -28,6 +28,7 @@ No new agent runs were made. Where a claim rests on reasoning rather than data, 
 8. Decision lineage: every decision carries its ancestors
 9. Chains executed as a group: bundles, rulings and packs
 10. Seeding, maintenance, running, delegation and error rate
+10b. An organisational and sociological reading
 11. Further-out ideas, including the t-SNE question
 12. A proposed Experiment 3
 13. Roadmap
@@ -394,6 +395,27 @@ The lesson for SigDec:
   and that has no friction against it can be re-signed in seconds. A decision whose premise moved needs
   real attention, now.
 
+### 7.2b The authority states, as one picture
+
+```
+                 sign                      review date passes                re-sign (one click if no
+ draft ───────────────▶ live ─────────────────────────────▶ stale ─────────▶ premise moved, no calls)
+   │                     │  ▲                                 │                      │
+   │ decline             │  └──────────────── re-sign ────────┘                      ▼
+   ▼                     │                                                          live
+ rejected/               ├── premise changed (assumption clock) ──▶ review now ──▶ reword | narrow | supersede
+ (with reason)           ├── calls pile up (evidence clock) ─────▶ review now
+                         ├── superseded ──▶ ancestor of its heir (memory kept, authority ended, end-reason recorded)
+                         ├── promoted ────▶ lives in a token, CRD or lint rule (rule still binds, record leaves delivery)
+                         └── MAY only: expires date ──▶ ended (fail-safe: falls back to the stricter default)
+
+ ancestor ── heir loses a premise named in revive-if ──▶ revival candidate ──▶ signers: revive (new ID, `revives`) or leave
+```
+
+A STALE decision still binds. Only a signature ends authority, except for a MAY reaching its date. Memory is
+never ended: superseded, expired and promoted records stay addressable, and their heirs carry them as
+ancestry lines.
+
 ### 7.3 When each check runs, and why
 
 | Moment | What is checked | Why there |
@@ -660,6 +682,43 @@ decided it.
   wording. With rulings delivered, the instruction can say "mark only the pairs listed as Unsettled".
 - **Keep checks out of the generating session.** A separate checker that runs the `verify:` steps of the
   bundle's decisions on the output catches what the generator missed. That is cheap independence.
+
+## 10b. An organisational and sociological reading
+
+A decision record is also a social object. Four observations shape how it should be introduced.
+
+1. **Signatures move decision rights into the open.** In most product organisations decision rights are
+   informal. The loudest function, or whoever wrote the last PRD, effectively decides. Naming a signing
+   function per decision is a lightweight form of RAPID or DACI applied rule by rule. Expect friction where
+   it formalises a right that was contested. That friction is information: the contested decisions are the
+   ones agents most need settled. The review queue grouped by function makes the distribution of decision
+   rights visible, which some leaders will welcome and some will not. Introduce it with a sponsor who
+   owns the cross-functional outcome, not inside one function.
+2. **Who writes and who benefits (Grudin).** Product managers and lawyers make the decisions, designers
+   and engineers suffer when they are missing, and now agents consume them. Harvest-first seeding moves
+   the writing to the consumer. The signer's cost becomes approval, which matches how those functions
+   already work (they review, they do not draft).
+3. **Records change behaviour, not only memory.** Once decisions are written and cited by ID, people start
+   arguing *with* the record ("DEC-0338 says…") instead of with each other. This is the intended effect and
+   also a risk: a record can become a shield ("the decision says so") and suppress the exploration March
+   warns about. The evidence clock and the revival mechanism are the counterweights. They make challenging a
+   decision a normal, logged act, not insubordination.
+4. **Just culture for agents and designers.** A designer's call logged against a decision must never read
+   as a violation. The call is evidence the decision needs work, and the signer, not the designer, owns the
+   gap (Dekker; Elish's moral crumple zone). The same applies to agents: an agent that marks and asks is
+   doing the job well, so over-flagging should be tuned by better inputs (rulings), not by discouraging
+   asking.
+
+For a product organisation, the practical consequence is to measure the practice socially as well as
+technically:
+
+- calls per decision;
+- time from call to signer response;
+- share of decisions re-signed without change;
+- share of reviews that changed something.
+
+A healthy folder has some of each. A folder where nothing ever changes is a museum, and one where
+everything changes is a battleground.
 
 ## 11. Further-out ideas
 
