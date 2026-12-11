@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed Decisions in plain words</title>
+<meta name="claude:search" content="A plain-language explainer of three ideas for Signed Decisions: when a decision should expire or be checked again, how each decision keeps a chain of the decisions it replaced, and six new ways to use the framework. Calm white page with a yellow highlight and simple card diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient colleague explaining at a whiteboard. IDEA: three short lessons, each with one picture.
+   COLOUR and TYPE: white, black, concrete grey, safety yellow for "live"; Hanken Grotesk. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ecece8);--mute:light-dark(#55554f,#a9a9a2);--plane:light-dark(#ecece8,#2c2c2a);--line:light-dark(#c4c4bf,#3a3a37);--acc:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(24px,5vw,64px) max(5vw,18px)}
+.k{color:var(--mute);font-size:14px;margin:0 0 10px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:500;margin:0 0 18px;text-wrap:balance}
+.lede{font-size:20px;max-width:58ch}
+h2{font-size:30px;line-height:1.12;font-weight:500;margin:72px 0 6px;padding-top:22px;border-top:3px solid var(--ink);text-wrap:balance}
+h2 span{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px}
+h3{font-size:19px;margin:30px 0 4px}
+p{margin:10px 0}
+.box{background:var(--plane);border-radius:6px;padding:18px 20px;margin:18px 0}
+.box b:first-child{display:block;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px;background:var(--bg)}
+.card .t{font-weight:700;font-size:15px;margin-bottom:4px}
+.card .big{font-size:19px;line-height:1.25;margin-bottom:8px}
+.card small{color:var(--mute);font-size:14.5px;display:block;line-height:1.45}
+.chain{display:flex;align-items:stretch;gap:0;margin:22px 0 6px;background:var(--plane);padding:18px;border-radius:6px}
+.chain .card{flex:1}
+.chain .live{background:var(--acc);color:#111;border-color:#111}.chain .live small{color:#333}
+.arrow{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 10px;font-size:13.5px;color:var(--mute);text-align:center;flex:0 0 96px;line-height:1.25}
+.arrow i{font-style:normal;font-size:24px;color:var(--ink);line-height:1}
+.cap{font-size:14.5px;color:var(--mute);margin:6px 0 18px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 12px;margin:3px 4px 3px 0;font-size:15px}
+.pill.w{background:var(--acc);color:#111;border-color:#111}
+ol.ideas{list-style:none;padding:0;margin:20px 0;counter-reset:n}
+ol.ideas li{counter-increment:n;border-top:1px solid var(--line);padding:16px 0 12px 54px;position:relative}
+ol.ideas li::before{content:counter(n);position:absolute;left:0;top:14px;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#111;font-weight:700;display:grid;place-items:center}
+ol.ideas b{display:block;font-size:19px}
+ol.ideas em{font-style:normal;color:var(--mute);font-size:15px;display:block;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:16px 0}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 12px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:64px;padding-top:16px}
+@media(max-width:680px){.cards{grid-template-columns:1fr}.chain{flex-direction:column}.arrow{flex:0 0 auto;padding:10px 0}.arrow i{transform:rotate(90deg)}body{font-size:16.5px}}
+</style></head><body><div class="wrap">
+
+<p class="k">Signed Decisions · plain-language guide · December 2026</p>
+<h1>Expiry dates, decision chains and new uses, in plain words</h1>
+<p class="lede">A signed decision is a short written rule about a product ("ask before deleting anything"), with a strength, a reason, and the names of the teams who agreed to it. People and AI assistants both read it before they build. This guide explains three ideas for making those decisions age well.</p>
+
+<h2><span>Part 1</span>When should a decision expire?</h2>
+<p>Today every decision carries a review date. That sounds sensible, but it has two problems. A safety rule should not quietly stop counting because a date went by. And when everything has a date, the review list gets so long that people approve it without reading.</p>
+<p>The proposal: stop treating every decision like a carton of milk. Use three different alarms, and use the calendar only where the calendar is the right alarm.</p>
+
+<div class="cards">
+<div class="card"><div class="t">Alarm 1 · The calendar</div><div class="big">A date arrives</div><small>Only for two kinds of decision. <b>Firm rules</b> get a check-up date, like a car inspection: the rule still applies, and the teams who signed it get a reminder to confirm it. <b>Temporary permissions</b> ("you may use the festive banner") truly end on their date.</small></div>
+<div class="card"><div class="t">Alarm 2 · The ground moved</div><div class="big">Something it relied on changed</div><small>Each decision can name what it relies on. If that thing ends, or a newer decision lands on the same subject, the decision is flagged for a fresh look straight away, whatever the calendar says.</small></div>
+<div class="card"><div class="t">Alarm 3 · It keeps causing trouble</div><div class="big">People keep asking about it</div><small>If a decision keeps producing questions, exceptions or failed checks, that is the sign it no longer fits. It goes on the review list.</small></div>
+</div>
+
+<div class="box"><b>Why this is better</b>Most decisions are everyday preferences. They do not go off with time; they go off when the world around them changes. So they get no date at all, and the review list stays short enough for people to read.</div>
+
+<h3>Who hears the alarm?</h3>
+<p>The people who signed the decision, not the AI. The AI is simply given the decisions that are in force today. An ended permission is left out; a firm rule awaiting its check-up is still handed over as a rule.</p>
+<h3>What the tests showed</h3>
+<p>When a temporary permission had passed its date, the AI left it alone in 23 of 24 attempts. So dates do work for the one thing they are good at: switching off something that was only ever meant to be temporary.</p>
+
+<h2><span>Part 2</span>The chain of decisions</h2>
+<p>When a decision is replaced, most teams move the old one into a big archive "so we don't make the same mistake twice". That treats every old decision as a mistake. Often it was not. It was the right call for its time, and its time passed.</p>
+<p>The proposal: no big archive. Each decision carries its own short family history, the line of decisions it replaced. Every old decision in the line keeps three things: <b>what it said</b>, <b>what it relied on</b>, and <b>why it ended</b>.</p>
+
+<div class="chain">
+<div class="card"><div class="t">First decision</div><div class="big">Close the account with one click</div><small>Relied on: most closures happened in a branch, with staff present.</small></div>
+<div class="arrow"><i>→</i>ended because the evidence changed</div>
+<div class="card"><div class="t">Second decision</div><div class="big">Type the word CLOSE to close</div><small>Relied on: there was no "are you sure?" step in the app.</small></div>
+<div class="arrow"><i>→</i>ended because the context changed</div>
+<div class="card live"><div class="t">In force today</div><div class="big">One tap on the confirm button</div><small>Relies on: the rule that an "are you sure?" step always appears first.</small></div>
+</div>
+<p class="cap">An example chain. Neither old decision was wrong. Each fitted the situation it was made in.</p>
+
+<h3>Why an ending needs a reason</h3>
+<p>Every ended decision is labelled with one of seven reasons. Only one of them means "we got it wrong".</p>
+<p><span class="pill">the context changed</span><span class="pill">the evidence changed</span><span class="pill">our priorities changed</span><span class="pill">it was reorganised</span><span class="pill">it ran out</span><span class="pill">it became standard practice</span><span class="pill w">it was a mistake</span></p>
+
+<h3>What the chain is for</h3>
+<p>Look at the example again. Today's decision is only safe because an "are you sure?" step exists. Suppose that step is removed next year. Alarm 2 rings, and the chain points the team straight at the second decision, "type CLOSE", which was made for exactly that situation and may be right again.</p>
+<div class="box"><b>In one line</b>The chain tells you what to reconsider when things change, and it stops a good old decision being buried as if it were a failure.</div>
+
+<h3>What the tests showed</h3>
+<p>In a small trial of 12 attempts, showing the AI a decision's history did not confuse it: it never followed an old decision by accident. It also did not change what the AI built. So the chain is mainly a tool for people, at the moment they revisit a decision. That is still worth having, but it is the honest size of the claim.</p>
+
+<h2><span>Part 3</span>New ideas and uses</h2>
+<p>The experiments mostly tested decisions that clash. Looking again at the results, the larger benefit is simpler: decisions tell the AI things it could not have guessed. These ideas follow from that.</p>
+<ol class="ideas">
+<li><b>Write down only what the AI gets wrong</b>Let the AI attempt a few real tasks with no decisions. Have the team mark what is wrong. Sign only those corrections. Everything it already gets right stays unwritten.<em>Why: in the tests, one such correction took the AI from 0 right out of 25 to 25 out of 25. Rules about things it already did well added nothing.</em></li>
+<li><b>Add an "applies when" line</b>One sentence saying when the rule counts: "applies when something saved would be lost".<em>Why: a rule written too broadly made the AI worse, from always right to almost never right. Saying when it applies fixes that more cheaply than a long explanation.</em></li>
+<li><b>Hand over the whole folder as one page</b>For up to about a hundred decisions, give the AI all of them in one tidy, generated page instead of making it search.<em>Why: it is simpler, nothing gets missed, and the cost is small.</em></li>
+<li><b>Let a second AI look for clashes first</b>Before any work starts, a fresh AI reads the decisions in pairs and points out the ones that contradict each other, so people can settle them once.<em>Why: in one trial it found all 14 hidden clashes, plus two real ones nobody had planted.</em></li>
+<li><b>The AI drafts, people sign</b>When someone settles an open question mid-task, the AI writes it up as a draft decision. It only becomes real when the right teams sign it.<em>Why: in the tests the AI did this in 46 of 47 cases. A decision made in conversation stops being lost.</em></li>
+<li><b>Try it with a real team before testing more</b>Every test so far used AI writers and AI judges. Whether busy people will keep the folder up to date is the question that matters most, and it is still unanswered.</li>
+</ol>
+
+<h3>Ideas considered and set aside</h3>
+<table>
+<tr><th>Idea</th><th>Verdict</th></tr>
+<tr><td>A visual map of all decisions, with similar ones clustered together</td><td>Useful as a picture for people to spot gaps and crowded areas. Not a reliable way to choose which decisions the AI receives: similarity found only half of the hidden clashes.</td></tr>
+<tr><td>Bundling decisions into packs that are applied as a group</td><td>Set aside. Handing over the whole folder (idea 3) gives the same saving with nothing extra to maintain.</td></tr>
+<tr><td>Old decisions that switch themselves back on automatically</td><td>Set aside. The chain shows people the old decision; a person should decide whether it returns.</td></tr>
+<tr><td>Telling the AI a rule is "out of date"</td><td>Set aside. A firm rule stays a rule until its signers say otherwise.</td></tr>
+</table>
+
+<h2><span>Summary</span>The three ideas in three sentences</h2>
+<p><b>Expiry:</b> only firm rules and temporary permissions get dates; everything else is rechecked when something it relies on changes or when it keeps causing trouble.</p>
+<p><b>Chain:</b> each decision keeps the line of decisions it replaced, each with what it relied on and why it ended, so old decisions are remembered as right for their time and can be reconsidered when times change back.</p>
+<p><b>New uses:</b> write only the corrections the AI needs, say when each rule applies, check for clashes up front, and let the AI draft what people then sign.</p>
+
+<footer>A plain-language companion to the full review of Signed Decisions. The test figures come from the framework's confirmatory study and from small follow-up trials; the trials are small and the ideas have not yet been tried with a real team.</footer>
+</div></body></html>
