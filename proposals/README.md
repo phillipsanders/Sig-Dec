@@ -1,14 +1,17 @@
 # Proposals
 
 An evaluation of Signed Decisions with proposals for expiry, archival, decision lineage, grouped delivery
-(bundles, rulings, packs) and further-out ideas. December 2026. Not part of the tested framework.
+and further-out ideas. December 2026, second version: the first version's proposals were challenged,
+tested where a quick test was possible, and revised. Not part of the tested framework.
 
 | Path | What it holds |
 |---|---|
-| `REPORT.md` | The report: a plain-language part, then the technical evaluation |
-| `analysis/` | Re-analysis of Experiment 2 data (standard library Python; run from anywhere) |
-| `prototype/sigdec_lineage.py` | Prototype of `chain`, `clocks`, `conflicts` and `bundle` |
-| `prototype/demo/` | A small decisions folder with lineage fields, an ancestor chain and a ruling |
+| `REPORT.md` | The report: what changed, a plain-language part, then the technical evaluation |
+| `analysis/*.py` | Re-analysis of Experiment 2 data (standard library Python; run from anywhere) |
+| `analysis/blind-triage/` | The 58 overlapping pairs given to a blind model session, and what it flagged |
+| `analysis/lineage-pilot/` | A 12-run pilot of ancestry lines: the four prompts and the coded results |
+| `prototype/sigdec_lineage.py` | Prototype of `chain`, `clocks`, `conflicts` and `deliver` |
+| `prototype/demo/` | A small decisions folder with `applies-when`, `relies-on`, ancestors and an ended decision with no heir |
 
 ```
 python3 proposals/analysis/reading_and_sizes.py
@@ -17,5 +20,6 @@ P="python3 proposals/prototype/sigdec_lineage.py --root proposals/prototype/demo
 $P chain DEC-0358
 $P clocks
 $P conflicts
-$P bundle action:close-account flow:manage-payees
+$P deliver
+$P deliver flow:manage-payees
 ```

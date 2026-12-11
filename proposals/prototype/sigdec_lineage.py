@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Prototype for the proposals in proposals/REPORT.md. Not part of the tested framework.
+"""Prototype for the revised proposals in proposals/REPORT.md. Not part of the tested framework.
 
 Adds to sigdec.py:
-    chain ID              the decision's lineage: every ancestor, with the context it was right in
-    clocks [--today D]    the three review clocks: calendar, assumption, evidence
-    conflicts             overlapping pairs, classified, minus those already settled by a ruling
-    bundle KEY [KEY...]   one file an agent reads once: live decisions in scope, strictest first,
-                          reasons, rulings, ancestry lines and flags (stale, no justification)
+    chain ID              the decision's lineage: each ancestor, what it relied on, why it ended
+    clocks [--today D]    review clocks: calendar (MUST, MAY), premise, friction. Output is a signers' queue
+    conflicts             live pairs that share a scope key, for a model or a person to read
+    deliver [KEY...]      one file an agent reads once. No keys: the whole folder. With keys: every MUST,
+                          plus the rest by scope. Ends with decisions that ended in scope and have no heir.
 
-Standard library only. Reuses the record parser of .claude/skills/sig-dec/scripts/sigdec.py.
+A person writes three new fields: `applies-when` and `relies-on` on a live decision, `end-reason` on an
+ended one. Everything printed here is derived. Standard library only; reuses sigdec.py's record parser.
 """
 import argparse
 import datetime
+import hashlib
 import importlib.util
 import itertools
 import sys
@@ -31,13 +33,17 @@ def as_list(v):
 
 
 def load_all(root):
-    """Live records, archived ancestors and rulings, keyed by ID."""
+    """Live records and ended ones, keyed by ID."""
     recs = {}
-    for sub, kind in (("decisions", "live"), ("decisions/archive", "ancestor"), ("decisions/rulings", "ruling")):
+    for sub, kind in (("decisions", "live"), ("decisions/archive", "ended")):
         for p in sorted((root / sub).glob("*.md")):
             meta, body = sd.parse_record(p)
             recs[meta["id"]] = {"meta": meta, "body": body, "kind": kind, "say": sd.statement(body)}
     return recs
+
+
+def is_live(r):
+    return r["kind"] == "live" and r["meta"].get("status") == "accepted"
 
 
 def chain(recs, rid):
@@ -52,125 +58,121 @@ def chain(recs, rid):
     return out
 
 
-def ancestry_line(a):
-    m = a["meta"]
-    line = f"  ← {m['id']} ({m['rank']}, {m.get('date', '?')[:7]} to {m.get('ended', '?')[:7]}): {a['say']['say']}"
-    line += f"\n    Right while: {m.get('valid-in', 'not recorded')}. Ended: {m.get('end-reason', 'not recorded')}."
-    if m.get("revive-if"):
-        line += f" Revive if: {m['revive-if']}."
-    return line
+def relied(m):
+    v = m.get("relies-on")
+    return ", ".join(v) if isinstance(v, list) else (v or "not recorded")
 
 
-def clocks(recs, today):
-    """Return (id, clock, finding). Nothing is deleted: each finding goes to a review queue."""
+def ancestry_line(a, mark="←"):
+    m, s = a["meta"], a["say"]
+    line = f"  {mark} {m['id']} ({m['rank']}, {m.get('date', '?')[:7]} to {m.get('ended', '?')[:7]}): {s['say']}"
+    if "because" in s:
+        line += f"\n    Because: {s['because']}"
+    return line + f"\n    Relied on: {relied(m)}. Ended: {m.get('end-reason', 'not recorded')}."
+
+
+def clocks(recs, root, today):
+    """Return (id, clock, finding, signers). Nothing is deleted and nothing here is shown to agents."""
     ym, rows = today.strftime("%Y-%m"), []
-    live = {i: r for i, r in recs.items() if r["kind"] == "live" and r["meta"].get("status") == "accepted"}
+    live = {i: r for i, r in recs.items() if is_live(r)}
     for i, r in live.items():
-        m = r["meta"]
-        # 1. Calendar clock: neglect. A MAY ends on its date; a MUST or SHOULD goes stale, never silent.
-        if m.get("expires") and m["expires"] <= today.isoformat():
-            rows.append((i, "calendar", f"expired {m['expires']}: stop delivering (MAY only)"))
-        elif str(m.get("review", "9999-99")) <= ym:
-            rows.append((i, "calendar", f"review date {m['review']} passed: deliver flagged STALE, ask signers to re-sign"))
-        # 2. Assumption clock: drift. A decision this one leans on changed or left.
-        for dep in as_list(m.get("holds-while")):
+        m, who = r["meta"], ", ".join(as_list(r["meta"].get("decision-makers")))
+        # Calendar: MUST (audit) and MAY (a permission that ends). A SHOULD has no date.
+        if m["rank"] == "MAY" and m.get("expires") and m["expires"] <= today.isoformat():
+            rows.append((i, "calendar", f"expired {m['expires']}: no longer delivered", who))
+        elif m["rank"] == "MUST" and str(m.get("review", "9999-99")) <= ym:
+            rows.append((i, "calendar", f"review date {m['review']} passed: still binds; re-sign", who))
+        # Premise, written: something this decision relies on changed or left.
+        for dep in [d for d in as_list(m.get("relies-on")) if d.startswith("DEC-")]:
             d = recs.get(dep)
-            if not d or d["kind"] != "live" or d["meta"].get("status") != "accepted":
-                rows.append((i, "assumption", f"holds while {dep}, which is no longer live: review now"))
+            if not d or not is_live(d):
+                old = "; ".join(a["meta"]["id"] for a in chain(recs, i))
+                rows.append((i, "premise", f"relies on {dep}, which is no longer live: review now"
+                             + (f" (ancestors to reread: {old})" if old else ""), who))
             elif d["meta"].get("date", "") > m.get("date", ""):
-                rows.append((i, "assumption", f"{dep} changed after this was signed: confirm it still holds"))
-    # 2b. Revival: an ancestor whose old context points at a live dependency that has gone.
-    for i, r in recs.items():
-        if r["kind"] == "ancestor" and r["meta"].get("revive-if", "").startswith("never"):
-            continue
-        heir = r["meta"].get("superseded-by")
-        if r["kind"] == "ancestor" and heir in live:
-            for dep in as_list(live[heir]["meta"].get("holds-while")):
-                if dep not in live:
-                    rows.append((i, "revival", f"its heir {heir} lost {dep}; its old context may be back: {r['meta'].get('revive-if')}"))
-    # 3. Evidence clock: calls, exceptions and failed checks pile up against a decision.
-    calls = Path(ROOT) / "decisions" / "calls"
+                rows.append((i, "premise", f"{dep} was re-signed after this: confirm it still holds", who))
+        # Premise, free: a newer live decision of the same rank was signed on an overlapping scope.
+        for j, o in live.items():
+            if j != i and set(o["meta"]["scope"]) & set(m["scope"]) and o["meta"].get("date", "") > m.get("date", "") \
+                    and o["meta"]["rank"] == m["rank"] and j not in as_list(m.get("relies-on")) and o["meta"].get("supersedes") != i:
+                rows.append((i, "premise", f"newer decision {j} overlaps its scope: read the pair", who))
+    # Friction: calls logged against a decision.
+    calls = root / "decisions" / "calls"
     if calls.exists():
         for p in calls.glob("*.md"):
             meta, _ = sd.parse_record(p)
             if meta.get("status") == "awaiting review":
-                rows.append((meta.get("decision", "?"), "evidence", f"call logged: {p.name}"))
+                rows.append((meta.get("decision", "?"), "friction", f"call logged: {p.name}",
+                             ", ".join(as_list(meta.get("flagged-to")))))
     return rows
 
 
 def conflicts(recs):
-    live = [r for r in recs.values() if r["kind"] == "live" and r["meta"].get("status") == "accepted"]
-    ruled = {tuple(sorted(as_list(r["meta"].get("between")))) for r in recs.values() if r["kind"] == "ruling"}
+    live = [r for r in recs.values() if is_live(r)]
     out = []
     for a, b in itertools.combinations(live, 2):
         shared = set(a["meta"]["scope"]) & set(b["meta"]["scope"])
-        if not shared:
-            continue
-        pair = tuple(sorted((a["meta"]["id"], b["meta"]["id"])))
-        ra, rb = a["meta"]["rank"], b["meta"]["rank"]
-        kind = ("settled by a ruling" if pair in ruled else
-                "rank settles it" if ra != rb else
-                "two MUSTs: signers must rule before any agent runs" if ra == "MUST" else
-                "same rank: signers should rule, or the reasons must")
-        out.append((pair, sorted(shared), kind))
+        if shared:
+            ra, rb = a["meta"]["rank"], b["meta"]["rank"]
+            kind = ("rank settles it" if ra != rb else
+                    "two MUSTs: signers decide before any agent runs" if ra == "MUST" else
+                    "same rank: read the pair; reword one if they collide")
+            out.append(((a["meta"]["id"], b["meta"]["id"]), sorted(shared), kind))
     return out
 
 
-def bundle(recs, keys, today):
-    flags = {i: f for i, c, f in clocks(recs, today) if c in ("calendar", "assumption")}
-    live = [r for r in recs.values() if r["kind"] == "live" and r["meta"].get("status") == "accepted"
-            and any(sd.matches(d, q) for d in r["meta"]["scope"] for q in keys)]
+def deliver(recs, keys, today):
+    hit = lambda r: any(sd.matches(d, q) for d in r["meta"]["scope"] for q in keys)
+    expired = lambda m: m["rank"] == "MAY" and m.get("expires", "9999") <= today.isoformat()
+    live = [r for r in recs.values() if is_live(r) and not expired(r["meta"])
+            and (not keys or r["meta"]["rank"] == "MUST" or hit(r))]
     live.sort(key=lambda r: (RANKS.index(r["meta"]["rank"]), r["meta"]["id"]))
     ids = {r["meta"]["id"] for r in live}
-    lines = [f"# Decisions for: {' '.join(keys)}", "Strictest first. Apply each; cite its ID. Rulings settle the pairs they name.", ""]
+    lines = ["Strictest first. Apply each; cite its ID in your report." +
+             (" Every MUST is included; the rest match: " + " ".join(keys) if keys else " This is the whole folder."), ""]
     for r in live:
         m, s = r["meta"], r["say"]
         lines.append(f"{m['id']} · {m['rank']} — {s['say']}")
+        if m.get("applies-when"):
+            lines.append(f"  Applies when: {m['applies-when']}")
         for k in ("because", "not", "do"):
             if k in s:
                 lines.append(f"  {k.capitalize()}: {s[k]}")
-        j = m.get("justification")
-        if not j or j == "pending":
-            lines.append("  ! No justification recorded. Do not infer one; say so in your report.")
-        if m["id"] in flags:
-            lines.append(f"  ! {flags[m['id']]}")
+        if m.get("justification", "pending") == "pending":
+            lines.append("  No justification recorded. Do not infer one; say so in your report.")
         lines += [ancestry_line(a) for a in chain(recs, m["id"])]
-    rulings = [r for r in recs.values() if r["kind"] == "ruling" and set(as_list(r["meta"].get("between"))) & ids]
-    if rulings:
-        lines += ["", "## Rulings"]
-        for r in rulings:
-            lines.append(f"{r['meta']['id']} ({' vs '.join(r['meta']['between'])} → {r['meta']['winner']}): {' '.join(r['body'].split())}")
-    open_pairs = [c for c in conflicts(recs) if set(c[0]) <= ids and c[2].startswith("two MUSTs")]
-    if open_pairs:
-        lines += ["", "## Unsettled: mark and ask"] + [f"{a} vs {b}" for (a, b), _, _ in open_pairs]
-    return "\n".join(lines)
-
-
-ROOT = "."
+    heirless = [r for r in recs.values() if r["kind"] == "ended" and not r["meta"].get("superseded-by")
+                and (not keys or hit(r))]
+    if heirless:
+        lines += ["", "Ended here, with nothing in their place (not in force):"] + [ancestry_line(a, "×") for a in heirless]
+    unsettled = [p for p, _, kind in conflicts(recs) if kind.startswith("two MUSTs") and set(p) <= ids]
+    if unsettled:
+        lines += ["", "Unsettled pairs: build your best version, mark it, and ask."] + [f"{a} and {b}" for a, b in unsettled]
+    body = "\n".join(lines)
+    return f"# Decisions (hash {hashlib.sha256(body.encode()).hexdigest()[:12]}; report this hash)\n" + body
 
 
 def main():
-    global ROOT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--root", default=".")
     p.add_argument("--today", default=datetime.date.today().isoformat())
-    p.add_argument("command", choices=["chain", "clocks", "conflicts", "bundle"])
+    p.add_argument("command", choices=["chain", "clocks", "conflicts", "deliver"])
     p.add_argument("args", nargs="*")
     a = p.parse_args()
-    ROOT, root, today = a.root, Path(a.root), datetime.date.fromisoformat(a.today)
+    root, today = Path(a.root), datetime.date.fromisoformat(a.today)
     recs = load_all(root)
     if a.command == "chain":
         r = recs[a.args[0]]
         print(f"{a.args[0]} · {r['meta']['rank']} — {r['say']['say']}")
         print("\n".join(ancestry_line(x) for x in chain(recs, a.args[0])) or "  (no ancestors)")
     elif a.command == "clocks":
-        for i, c, f in clocks(recs, today):
-            print(f"{i:<9} {c:<10} {f}")
+        for i, c, f, who in clocks(recs, root, today):
+            print(f"{i:<9} {c:<9} {f}  → {who}")
     elif a.command == "conflicts":
         for (x, y), shared, kind in conflicts(recs):
-            print(f"{x} vs {y}  on {', '.join(shared)}: {kind}")
+            print(f"{x} and {y}  on {', '.join(shared)}: {kind}")
     else:
-        print(bundle(recs, a.args, today))
+        print(deliver(recs, a.args, today))
 
 
 if __name__ == "__main__":

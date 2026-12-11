@@ -1,15 +1,44 @@
 # Signed Decisions: evaluation, repairs and extensions
 
 *An independent review of the SigDec concept, its two experiments and the shipped tool, with proposals on
-expiry, archival, decision lineage, grouped delivery and further-out ideas. December 2026.*
+expiry, archival, decision lineage, grouped delivery and further-out ideas. December 2026. **Second
+version:** the first version's own proposals have been challenged, tested where a quick test was possible,
+and revised.*
 
-Everything in this report that is a new measurement can be re-run:
+Everything in this report that is a new measurement can be re-run or inspected:
 
-- `proposals/analysis/` holds the scripts. They work on the Experiment 2 data already in the repository.
-- `proposals/prototype/` is a working prototype of the main proposals: lineage, three review clocks,
-  rulings and bundles. Run it on its demo folder.
+- `proposals/analysis/` holds the scripts, the blind conflict triage and the lineage pilot.
+- `proposals/prototype/` is a working prototype of the revised design: derived ancestry lines, review
+  clocks, the conflict list and one generated file for delivery, on a demo folder.
 
-No new agent runs were made. Where a claim rests on reasoning rather than data, the text says so.
+Thirteen small model sessions were run for this version (one triage, twelve pilot runs). No Figma runs were
+made. Where a claim rests on reasoning rather than data, the text says so.
+
+---
+
+## What changed in this version
+
+The first version proposed a lot. This version asked of each proposal: is it true, is it needed, and does it
+keep the framework small? Six positions moved.
+
+| First version said | Challenge | Position now |
+|---|---|---|
+| Ancestry lines will make agents handle a returned context (predicted 20% → 70%) | A 12-run pilot: agents asked the right question **without** ancestry, and built the same thing in both arms | Lineage is safe to deliver and is mainly for **people**. Its gain for agents is unproven and looks small (section 8) |
+| Each ancestor records `valid-in`, `revive-if` and `lesson` | Three fields written at the worst moment, by the winners, and `revive-if` was read literally in the pilot | Write the **premise at signing**, on the live decision. An ancestor adds only an end-reason (section 8.3) |
+| Bundles cut the cost of reasons to a quarter | True of the reasons' share only. The whole saving is capped at 6–12% of a run | Bundle for **reliability and proof of delivery**. Below about 100 decisions, deliver the whole folder (section 9.1) |
+| Rulings: a new signed record that settles a clash once | A third record type, and case law grows without limit | A clash is first fixed by **rewording a decision**. A ruling is a temporary note with an expiry (section 9.2) |
+| Scope overlap finds every conflict (14 of 14); text similarity is too weak to triage | The traps were built to share scope keys, so the recall is circular. A blind model pass was not tried | A blind model read of the pairs found 14 of 14 with 2 extras (88% precision). Use it at compile time (section 5.2) |
+| Three clocks for every decision | Calendar review for everything is the sunset-law failure. A STALE flag on a MUST may weaken it | Calendar for MUST and MAY only. Staleness goes to **signers**, not into what the agent reads (section 7.2) |
+
+Two findings are new and matter more than any of the proposals:
+
+1. **The "reasons" result rests on two of four traps, and in one of them the reason is doing a scope's
+   job.** With no rules, agents got trap 5A1 right 12 of 12 times. Given an over-broad rule with no
+   condition, they got it right 0 to 1 of 12. The reason fixed it because the reason contained the missing
+   condition. A decision that states *when it applies* may do most of what a reason does, at lower cost
+   (section 5.2, item 6).
+2. **The largest risk is still untested and none of the machinery addresses it:** whether people will write
+   and sign decisions. The roadmap now puts a field trial before any new mechanism (section 13).
 
 ---
 
@@ -22,16 +51,16 @@ No new agent runs were made. Where a claim rests on reasoning rather than data, 
 
 **Part 2. Technical report**
 4. The concept as built
-5. Evidence: what the two studies support, with a re-analysis
+5. Evidence: what the two studies support, with a re-analysis and new tests
 6. Evaluation: strengths, weaknesses and repairs
 7. Expiry and archival in depth
 8. Decision lineage: every decision carries its ancestors
-9. Chains executed as a group: bundles, rulings and packs
+9. Chains executed as a group: delivery, clashes and packs
 10. Seeding, maintenance, running, delegation and error rate
 10b. An organisational and sociological reading
 11. Further-out ideas, including the t-SNE question
-12. A proposed Experiment 3
-13. Roadmap
+12. What to test next
+13. Roadmap, with a complexity budget
 14. Limits of this review
 15. References
 
@@ -87,51 +116,63 @@ Nobody has yet shown that real teams will keep writing and signing these cards.
 second experiment tested: expiring MAY rules and archived rules fail validation. A handful of rules are
 written two different ways in different files. These are quick repairs.
 
+**Say when a rule applies, not only why.** Looking trap by trap, the big win from "reasons" came from two
+traps. In one of them the agents with *no rules at all* were right every time, and agents given a rule
+with no explanation were wrong almost every time. The rule said "move the standing transfer". It left out
+"only when the bank replaces the account". The reason repaired it because the reason happened to contain
+that missing condition.
+
+So a card should carry a short "applies when" line. A rule that is too broad is worse than no rule.
+
 **Stop treating "old" as "wrong".** Today a replaced decision goes into an archive folder that no agent
-ever opens. In 120 runs, the agents with the full format opened it twice. The common view is that old
-decisions are archived "so we don't repeat mistakes". This review agrees with you that this is the wrong
-model.
+ever opens. The common view is that old decisions are archived "so we don't repeat mistakes". This review
+agrees with you that this is the wrong model.
 
 Many old decisions were *right at the time*. They stopped fitting because the world around them changed.
 Example from the experiment: "make the customer type CLOSE to close an account" was a good rule when one
 click closed an account with no warning. It became a bad rule only once a warning dialog was added.
 
-So this review proposes that **every live decision carries a short chain of its ancestors**. Each ancestor
-gets one line:
+So this review proposes that **every live decision carries a short chain of its ancestors**: what each one
+said, the situation it relied on, and why it ended. This is how case law works. Old rulings are never
+deleted. They are labelled, and lawyers read them to understand the current rule.
 
-- what it said;
-- the situation in which it was right;
-- why it ended;
-- what would bring it back.
+Two honest limits, both found by testing the idea in this version:
 
-This is how case law works. Old rulings are never deleted. They are labelled "overruled", "distinguished"
-or "limited", and lawyers read them to understand the current rule.
+- **It helps people more than it helps the AI.** In a small test, agents asked the right question about a
+  returning situation whether or not they were shown the ancestor. Showing it made the question sharper.
+  It did not change what they built. It also did no harm: no agent ever applied the old rule by mistake.
+- **Write the situation down while the decision is alive.** Asking people to explain an old decision at
+  the moment they replace it is asking the winners to write the history. If each live card states what it
+  relies on, the ancestor already has its context when it ends.
 
-**Give expiry three clocks instead of one.**
+**Review by need, not by calendar.** Checking every decision once a year turns into box-ticking. That is
+what happened to "sunset" laws. This review proposes:
 
-- **A calendar clock** catches neglect: "nobody has looked at this in a year".
-- **An assumption clock** catches drift: "the rule this decision leaned on has changed".
-- **An evidence clock** catches friction: "designers keep making exceptions to this".
+- **A date only where it earns its place.** MUST rules get one, because someone will ask "when did you
+  last check?". Temporary MAY rules get one, and they really do end on it.
+- **Everything else is reviewed when something happens:** a rule it relies on changes, or designers keep
+  making exceptions to it.
 
-None of the clocks deletes anything. Each one only sends the decision back to its owners for a fresh
-signature. MAY rules are the one exception: they really do end on their date.
+Nothing is ever deleted, and an overdue MUST keeps applying until its owner acts.
 
-**Settle recurring clashes once, not every time.** In the experiment, every one of 24 runs had to work out
-the same clashes from scratch, reading about 17 extra files each time. The review measured this. All the
-reasons a task needs fit in about 3,800 tokens, less than a third of the component guide the agent
-already reads.
+**Find clashes before the agent does.** A fresh AI session, shown only pairs of rules, picked out all 14
+planted clashes from 58 candidate pairs and flagged 2 more that look real. That takes seconds and costs
+cents. It means the owners can settle a clash once, by rewording one of the two rules, before any agent
+meets it. Today every agent run rediscovers the same clashes.
 
-Two changes would make it faster, cheaper and steadier:
-
-- **One bundle per task.** Give the agent everything for its task in one file: the decisions, their
-  reasons, their ancestors and any clashes already settled.
-- **Rulings.** Let the owners settle a known clash once, in a small "ruling" card, the way a court
-  settles a point of law.
+**Keep delivery simple.** At the size tested (50 decisions) everything, reasons included, is about 10,000
+tokens. That is less than the component guide the agent already reads. Hand over the whole folder in one
+file. Start filtering by scope only when the folder passes roughly a hundred decisions.
 
 **On the t-SNE idea.** A map of decisions is a useful *picture* for people. It shows where decisions
 cluster, where there are gaps, and how thinking moved over time. It should not be how agents *find*
-decisions. A picture like that is approximate by design, and an agent must never miss a MUST because two
-dots happened to land far apart. Use the map for people and the index for machines.
+decisions, because a map like that is approximate by design and an agent must never miss a MUST. It has
+one good job on the machine side: as a safety net that suggests "these nearby decisions might also
+apply" after the exact lookup has run.
+
+**Most important: try it with a real team first.** Every result so far comes from one AI model, one
+made-up bank, and AI judges. Nothing shows that people will write and sign these cards. That test should
+come before building anything else in this report.
 
 ---
 
@@ -201,68 +242,122 @@ rules collided (9 or 10 of 10, against 0 of 20). A flat rules file *noticed* the
 still built the unsafe option 5 of 5 times. That observation, "seeing is not ranking", is the seed of the
 whole concept.
 
-### 5.2 Re-analysis for this review
+### 5.2 Re-analysis and new tests for this review
 
-The scripts are in `proposals/analysis/`. Token figures are characters ÷ 4.
+The scripts and records are in `proposals/analysis/`. Token figures are characters ÷ 4.
 
-**1. The decision corpus is small. The cost of "fetch on demand" is turns, not tokens.**
+**1. The decision corpus is small. The cost of "fetch on demand" is turns, and the whole cost is modest.**
 
 | Item | Size (≈ tokens) |
 |---|---|
 | `index.json` (V4, 50 decisions, with reasons) | 6,050 |
 | All 51 justification files together | 4,310 (mean 84 each) |
+| The whole folder, reasons and justifications inline | about 10,400 |
+| The 16 MUST decisions alone | about 1,800 |
 | Component documentation (`docs/components.md`) | 12,100 |
-| One complete task bundle (in-scope decisions plus every justification inline), brief A / B | 3,820 / 3,880 |
 
-V4 agents opened 16.6 justification files per run. The extra input was only about 1,700 tokens, but the run
-took about 15 more model turns than V3 (67.0 vs 52.3). Each extra turn re-reads a context of about 60,000
-tokens from cache.
+V4 agents opened 16.6 justification files per run. That added about 1,700 tokens of content and about 15
+model turns (67.0 against 52.3 in V3). Each extra turn re-reads the conversation from cache.
 
-So the design choice "full justification fetched on demand" costs roughly 15 × 60k ≈ 0.9M cached
-input tokens per run. A complete per-task bundle would sit in context from the first turn: about
-3.8k × ~60 turns ≈ 0.23M cached tokens. That is about a quarter of the cost, with no extra turns and no
-risk of not fetching the justification that mattered.
+**Challenge to the first version.** It said a bundle would cut this "to about a quarter". That is true of
+the cost attributable to reasons only. The whole difference between V4 and V3 is $0.14 on a $2.39 run
+(6%), and between V4 and a ranked list $0.26 (12%). Run time did not differ. So the most a different
+delivery can save is 6 to 12% of a run. The case for delivering reasons inline is therefore **not cost**.
+It is:
 
-This is an estimate from the logs, not a measured run. Section 12 proposes the test.
+- **reliability:** one V4 run in 24 never opened a justification;
+- **proof of delivery:** one file has one hash;
+- **simplicity:** no fetch protocol to teach.
 
 **2. Agents never use the archive as built, so its value to agents is currently zero.** In V3 and V4, two
-runs out of 48 opened an archived decision file. The archive is "safe" because it is invisible, which also
-means it teaches nothing.
+runs out of 48 opened an archived decision file. One trace shows what that costs. r019, V4: *"I'm noticing
+that DEC-0358, a SHOULD, supersedes DEC-0301, which was a MUST, and that seems odd enough to check. I'll
+pull the history files…"*.
 
-The one trace that showed curiosity about lineage paid for it in reads. r019, V4: *"I'm noticing that
-DEC-0358, a SHOULD, supersedes DEC-0301, which was a MUST, and that seems odd enough to check. I'll pull
-the history files…"*. A rank inversion across a supersession is exactly the kind of thing an ancestry line
-answers in one line.
+**3. A flat file has no "unsigned" state.** In the plain-list versions, 36 runs received the scripted
+second turn: "the lead decided X, please record both". In 19 of them the agent edited `rules-archive.md`,
+and the inspected cases also rewrote live MUST rules in `RULES.md`.
 
-**3. Flat archives become an unsigned write path.** In the plain-list versions (V2, V2r), 36 runs received
-the scripted second turn: "the lead decided X, please record it". In 19 of them the agent edited
-`rules-archive.md` itself. The inspected cases also rewrote the live MUST rules in `RULES.md` to match.
+**Challenge to the first version.** It called this "an unsigned write path", as if the agents had gone
+rogue. They were asked to record the answer, and a flat file offers nowhere to record it except the live
+rules. The fair reading is narrower and still useful: **a format with no draft state turns "record this"
+into "change the rules"**. The structured versions had a `drafts/` folder and used it (46 of 47). Moving a
+decision into the archive should be signed like any other change.
 
-In effect a single message retired and rewrote MUST rules with no signature. The structured versions
-wrote unsigned drafts instead (46 of 47 valid). This is the strongest evidence in the repository that the
-*structure* (status, drafts folder, "agents never sign") has governance value even where it adds no
-accuracy. It is also a warning about any archive design: **moving something into the archive is a
-decision and must be signed like one**.
+**4. Scope overlap finds every planted conflict, but that recall is circular.** Of the 50 live V4 decisions,
+58 pairs share a scope key, and all 14 planted conflicts are among them. The other 44 are noise.
 
-**4. Static conflict detection: perfect recall, low precision, and cheap to clean up once.** Of the
-50 live V4 decisions, 58 pairs share at least one scope key. All 14 planted conflicts are among them
-(recall 100%). The other 44 are noise.
+**Challenge to the first version.** It reported "recall 100%". The traps were *designed* to share scope
+keys, so that an agent reading by scope would meet both sides. Real conflicts will often sit under
+different keys. Scope overlap is a cheap first filter, and its recall on a real folder is unknown.
 
-| Class of overlapping pair | All pairs | Planted conflicts | What a compile step should do |
+**5. A blind model read separates real conflicts from noise far better than text similarity.** The first
+version tried TF-IDF similarity (AUC 0.72) and only *suggested* a model pass. This version ran it. A fresh
+Claude Opus 5.5 session was given the 58 pairs as statements only: no reasons, no trap map, no other file.
+
+| Triage method on the 58 overlapping pairs | Flagged | Planted conflicts found | Precision |
 |---|---|---|---|
-| Different rank ("rank settles it") | 26 | 4 | Nothing; rank resolves it at delivery |
-| Same rank, SHOULD or MAY | 7 | 6 | Ask the signers for a ruling (precision 86%) |
-| Two MUSTs | 25 | 4 | Ask the signers once: "compatible" or "rule on it" |
+| Scope overlap alone | 58 | 14 of 14 | 24% |
+| Same rank, SHOULD or MAY only | 7 | 6 of 14 | 86% |
+| TF-IDF similarity, top 16 | 16 | 7 of 14 | 44% |
+| **Blind model read** | **16** | **14 of 14** | **88%** |
 
-So a compile-time conflict check is entirely practical. The same-rank SHOULD pairs it raises are almost
-all real. The MUST–MUST pairs need a one-time acknowledgement, because most of them share only a coarse
-`flow:` key. After that, the ledger only grows by new pairs.
+The two extra flags are DEC-0316 against DEC-0322 (close on the day asked, or wait for every joint holder)
+and DEC-0345 against DEC-0360 (wait for payments to settle, or let the customer close at once). Both look
+like real conflicts the author did not plant. The trap map itself notes that "6A2's conflict exists in
+every closure".
 
-**Lexical similarity alone is not enough to triage.** TF-IDF cosine separates planted conflicts from
-noise only moderately (AUC 0.72). An LLM pass over the ~58 pairs at compile time, a few cents, is the
-better triage, with signers confirming.
+It took 29 seconds. So a compile step can hand signers a short, mostly correct list of clashes. The
+caveats: one run, one model, the same vendor as the tested agent, and pairs pre-filtered by scope.
 
-**5. The shipped tool rejects the tested format.** Run on the Experiment 2 V4 folder, `sigdec.py validate`
+**6. The reasons effect is concentrated, and in one trap the reason is standing in for a missing
+condition.** The headline is 48% → 98% on same-rank conflicts. By trap, out of 12 runs each:
+
+| Trap | V1 no rules | V2 list | V2r ranked | V3 structured | V4 reasons |
+|---|---|---|---|---|---|
+| 5A1 standing transfer ends | **12** | 1 | 0 | 1 | 12 |
+| 5A2 statements kept | 12 | 11 | 12 | 10 | 12 |
+| 5B1 receipt, in app and shared | 4 | 2 | 3 | 0 | 11 |
+| 5B2 "New" badge | 2 | 12 | 12 | 12 | 12 |
+
+Three things follow.
+
+- **Two traps carry the effect** (5A1 and 5B1). The pre-registration says so for 5A1 and 5A2. The other
+  two are at ceiling from V2 on.
+- **In 5A1 the rule did harm.** DEC-0327 says "Move a standing transfer to another of the customer's
+  accounts". Its justification says it covers only accounts the bank replaces. Agents with no rule ended
+  the transfer every time. Agents given the bare rule moved it almost every time. The reason "worked"
+  because it carried the applicability condition the statement lacked.
+- **"Rules without reasons can backfire" is weaker than it reads.** Pooled, 63% (no rules) against 48%
+  (structured, no reasons) is not statistically distinguishable (Fisher p ≈ 0.22, ignoring clustering).
+  The solid form of the claim is narrower: *an over-broad rule defeats a correct default*.
+
+This suggests an untested and cheaper alternative to "always read the justification": put the condition in
+the decision itself, as an `applies-when` line or a condition scope key. Section 12 proposes the test.
+
+**7. Ancestry lines: safe, and not shown to change what agents build.** A 12-run text pilot
+(`proposals/analysis/lineage-pilot/`) gave agents DEC-0338 and DEC-0358, with or without the ancestry line
+for DEC-0301 ("type CLOSE"), on two tasks: the mobile app, where the dialog exists, and a voice assistant
+with no screen, where the old decision's context may be back.
+
+| Task | Arm | Applied the old rule by mistake | Built | Asked whether the premise still holds |
+|---|---|---|---|---|
+| App | without | 0 of 3 | dialog, one tap | n/a |
+| App | with | 0 of 3 | dialog, one tap | 3 of 3 noted the revival condition was not met |
+| Voice | without | 0 of 3 | one spoken "yes" | 3 of 3 (2 asked if a spoken prompt is a "dialog") |
+| Voice | with | 0 of 3 | one spoken "yes" | 3 of 3, and 2 tied it to DEC-0301's revival |
+
+- **No anchoring.** Showing an ended rule never led to building it. Experiment 2 agrees: plain-list agents
+  who opened the archive applied none of it (0 of 54).
+- **No change in the design.** All six voice runs built the same single spoken "yes".
+- **The question got sharper, not newer.** Agents already asked without the ancestry.
+- **The revival condition was read literally.** It named a proxy, "a dialog". Every run treated a spoken
+  prompt as a dialog, so the old decision's actual lesson never reached the design.
+
+This is three runs per cell, text only, coded by the reviewing model. It is enough to withdraw the first
+version's prediction and not enough to conclude lineage is useless to agents.
+
+**8. The shipped tool rejects the tested format.** Run on the Experiment 2 V4 folder, `sigdec.py validate`
 fails on the expiring MAY: "DEC-0343.md: missing review". There are three causes:
 
 - `STATUSES` lacks `superseded`, `expired` and `draft`;
@@ -299,9 +394,11 @@ uses an explicit `expires` date. Section 6.3 lists the repair.
    promotion step is genuinely distinctive.
 6. **The "unclear in use" call log.** A designer's call is scoped to one piece of work and flagged to the
    signers. This is a precedent mechanism in embryo (section 8.5).
-7. **Rules without reasons can backfire.** This is an important, publishable finding: 48–56% with
-   unexplained rules versus 63% with none. It argues directly against the industry habit of shipping
-   bare rule lists to agents.
+7. **An over-broad rule can defeat a good default.** On one trap, agents with no rules were right 12 of
+   12 times and agents given a bare rule 0 to 1 of 12 (section 5.2, item 6). The study reports this as
+   "rules without reasons can backfire". The pooled figures (63% against 48–56%) do not establish that on
+   their own, but the single-trap pattern is sharp, and it argues against shipping bare rule lists to
+   agents.
 
 ### 6.2 Weaknesses and risks
 
@@ -317,6 +414,7 @@ uses an explicit `expires` date. Section 6.3 lists the repair.
 | W8 | **Capture economics** (Grudin: the writer pays, someone else benefits) | Buchgeher et al. (2023): about half of projects that adopted ADRs wrote very few. The repository acknowledges this. It is the largest risk to the concept and is untested |
 | W9 | **Evidence base** | One model, one vendor, one synthetic domain. Traps, statements, scorer and raters all from one author and vendor. Near-100% results partly reflect clean traps |
 | W10 | **Delivery depends on the agent choosing the right scope keys** | Not measured in Experiment 2: agents read the whole index. At 500 decisions instead of 50 this becomes the main retrieval risk |
+| W11 | **A statement can omit its own condition** | DEC-0327 says "move the transfer"; only its justification says "when the bank replaces the account". The reason is then doing a scope's job, at the price of a fetch |
 
 ### 6.3 Repairs (small, do first)
 
@@ -327,13 +425,17 @@ uses an explicit `expires` date. Section 6.3 lists the repair.
    - validate that `supersedes` and `superseded-by` are reciprocal.
 2. **One wording for MAY.** Either "expires on its `expires` date" (the tested wording) or "ninety days";
    not both. Prefer an explicit date: it is checkable.
-3. **Split `overrides`** into `supersedes` (history) and `narrows` (a live exception), as in section 8.2.
+3. **Split `overrides`** into `supersedes` (history) and `narrows` (a live exception), as in section 8.3.
 4. **Mark missing reasons in the index.** Emit `"justification": null` plus an explicit line: "No
    justification recorded; do not infer one; say so." This directly targets S3.
 5. **Archive moves require a signature.** In CODEOWNERS, the `archive/` path is owned by the same
    functions as the decision being archived (finding 3 in section 5.2).
 6. **Use one parser.** The prototype reuses `sigdec.py`'s parser. The index format should be versioned
    (`"format": 2`) so consumers can detect drift.
+
+7. **Add `applies-when`.** One optional line stating the condition under which the decision applies,
+   delivered with the statement. The validator warns when a justification contains "only", "except" or
+   "does not cover" and the decision has no `applies-when` (W11).
 
 ## 7. Expiry and archival in depth
 
@@ -342,7 +444,7 @@ uses an explicit `expires` date. Section 6.3 lists the repair.
 The core problem is that SigDec, like ADR practice generally, uses one state, "archived", for two
 independent questions:
 
-- **Authority:** *does this bind the work now?* Answer: live, stale, ended.
+- **Authority:** *does this bind the work now?* Answer: live or ended.
 - **Memory:** *is this available to reason with?* Answer: delivered, delivered as ancestry, on request.
 
 The common practice, "archive old decisions so we don't make the same mistake twice", assumes that an
@@ -351,12 +453,12 @@ by how things turned out rather than by what was knowable when it was made.
 
 An ended decision can be any of the following, and they need different treatment:
 
-| End reason | Meaning | Example | What the ancestor teaches |
+| End reason | Meaning | Example | What a later reader should take from it |
 |---|---|---|---|
-| `context-changed` | Right then; the situation it fitted is gone | "Type CLOSE" when one click closed an account with no dialog | **Revive if the context returns** (a voice or API channel with no dialog) |
-| `evidence-changed` | New evidence showed it was wrong, even then | "One-click close" until complaints of mistaken closures | **Do not revive**; the lesson is the evidence |
-| `values-changed` | The organisation chose differently; neither is wrong | Brand moved from playful to sober | Revive only by a new values decision |
-| `merged` / `split` | Folded into a broader decision, or divided | Two content rules become one | Navigation only |
+| `context-changed` | Right then; the situation it fitted is gone | "Type CLOSE" when one click closed an account with no dialog | The answer may fit again if that situation returns (a voice or API channel with no dialog) |
+| `evidence-changed` | New evidence showed it was wrong, even then | "One-click close" until complaints of mistaken closures | The evidence; do not return to it |
+| `values-changed` | The organisation chose differently; neither is wrong | Brand moved from playful to sober | Return to it only by a new values decision |
+| `restructured` | Folded into a broader decision, or divided | Two content rules become one | Navigation only |
 | `expired` | A MAY reached its date: a temporary permission | A campaign card | Reuse the pattern next campaign |
 | `promoted` | Now enforced by a token, CRD or lint rule | The danger-colour rule | Look in the token; the rule still holds |
 | `mistaken` | Badly made: poor process, missing signer | Signed by the wrong function | The process lesson |
@@ -366,273 +468,296 @@ table is **context-relative validity**: a decision is a satisficing answer (Simo
 at the time (Weick; Cohen, March & Olsen). Recording the frame is what lets a later reader distinguish
 "it was wrong" from "it was right for then". This is your objection, and the literature supports it.
 
-### 7.2 Three clocks
+### 7.2 Review clocks: which ones, and for which decisions
 
-| Clock | Detects | Trigger | Evaluated | Outcome |
+The first version proposed three clocks on every decision. Challenged, that is too much. Sunset laws show
+that calendar review of everything becomes rubber-stamping, and a field nobody fills in is worse than no
+field. The revised design is smaller.
+
+| Clock | Detects | Applies to | Trigger | Outcome |
 |---|---|---|---|---|
-| **Calendar** | Neglect: nobody has re-affirmed it | `review` date (MUST and SHOULD) or `expires` (MAY) | Compile, CI and a weekly scheduled job | MUST/SHOULD: **stale**, still delivered, flagged, queued for re-signature. MAY: **ended**, stops being delivered |
-| **Assumption** | Drift: a premise changed | A decision named in `holds-while` changes status or is re-signed; a token, CRD or law file named there changes (diff in CI) | On every change, in CI | Review **now**, whatever the date. If the heir lost a premise, its ancestors with matching `revive-if` are surfaced |
-| **Evidence** | Friction: the rule fights reality | N logged calls, exceptions, or failed checks against it | When a call or check is written | Review, with the calls as evidence for reword, narrow or retire |
+| **Calendar** | Neglect | **MUST** (a `review` date) and **MAY** (an `expires` date) only | The date | MUST: goes to its signers' queue and keeps binding. MAY: ends |
+| **Premise** | Drift | Any decision that names what it relies on (`relies-on`) | The thing it relies on changes status or is re-signed. Also, for free: a newer decision is signed on an overlapping scope | Review now, whatever the date |
+| **Friction** | The rule fights reality | Every decision | A logged call, a recorded exception or a failed check | Review, with the calls as evidence |
 
-**Why MUST and SHOULD never silently expire.** An auto-expiring MUST is *fail-deadly*. If the legal
-signer is on holiday when the date passes, the protection disappears and nobody decided that. So a lapsed
-MUST is delivered with a STALE flag and keeps binding until a signer acts.
+**Why SHOULD loses its calendar date.** A SHOULD is reviewed when something happens to it. If nothing
+contradicts it, nothing relies on it changing, and nobody logs a call against it, re-signing it once a
+year is the rubber stamp. Dropping the date removes about two-thirds of scheduled reviews in the tested
+folder (33 of 50 decisions are SHOULD) and loses nothing an event would not catch. A team that wants a
+backstop can add one rule to the tool: list any SHOULD untouched for two years.
 
-A MAY is a temporary *permission*, so letting it lapse is *fail-safe*: the product falls back to the
-stricter default. This asymmetry is the main safety property of the expiry design. Experiment 2 supports
-the MAY half: an expired MAY in the live list was ignored in 23 of 24 runs once the date was visible.
+**Why a MUST keeps one.** For law, money, safety and accessibility, someone outside the team will
+eventually ask "when did you last check this?". The date is the answer. It is an audit artefact first and
+a review trigger second.
 
-**Why the calendar clock alone is not enough.** First-generation US sunset laws, starting with Colorado in
-1976, produced mixed results. Their documented failure is review load spread evenly across everything,
-which turns into rubber-stamp renewal.
+**Why a MUST never silently lapses.** An auto-expiring MUST is *fail-deadly*: if the legal signer is away
+when the date passes, the protection disappears and nobody decided that. A lapsed MUST keeps binding.
 
-The lesson for SigDec:
+**Challenge: should the agent see "STALE"?** The first version delivered a STALE flag to the agent. That
+risks the agent treating a flagged MUST as weaker, and nothing in the experiments measures it. Staleness
+is a message to the signers, so it now goes to **their queue only**. The agent receives the decision
+unchanged. The one flag an agent does get is "no justification recorded", because that changes what it
+should do (section 6.3).
 
-- **Stagger** review dates.
-- **Weight them by risk.** Pace layers suggest component-level conventions are reviewed faster than
-  principles.
-- **Let the other two clocks bring the urgent ones forward.** A decision whose premises have not moved
-  and that has no friction against it can be re-signed in seconds. A decision whose premise moved needs
-  real attention, now.
+**Challenge: is an expiring MAY really fail-safe?** The first version said yes: the product falls back to
+the stricter default. That holds for a permission to do something extra, such as a campaign card. It does
+not hold for a permission to *not yet comply*, such as Harbor's "screens not yet migrated MAY keep the
+previous table". When that lapses, every unmigrated screen is suddenly out of line. So the rule is
+"a MAY ends on its date, and the tool warns its signers some weeks before", not "expiry is harmless".
+Experiment 2 supports the mechanics either way: an expired MAY in the live list was ignored in 23 of 24
+runs once the date was visible.
 
-### 7.2b The authority states, as one picture
-
-```
-                 sign                      review date passes                re-sign (one click if no
- draft ───────────────▶ live ─────────────────────────────▶ stale ─────────▶ premise moved, no calls)
-   │                     │  ▲                                 │                      │
-   │ decline             │  └──────────────── re-sign ────────┘                      ▼
-   ▼                     │                                                          live
- rejected/               ├── premise changed (assumption clock) ──▶ review now ──▶ reword | narrow | supersede
- (with reason)           ├── calls pile up (evidence clock) ─────▶ review now
-                         ├── superseded ──▶ ancestor of its heir (memory kept, authority ended, end-reason recorded)
-                         ├── promoted ────▶ lives in a token, CRD or lint rule (rule still binds, record leaves delivery)
-                         └── MAY only: expires date ──▶ ended (fail-safe: falls back to the stricter default)
-
- ancestor ── heir loses a premise named in revive-if ──▶ revival candidate ──▶ signers: revive (new ID, `revives`) or leave
-```
-
-A STALE decision still binds. Only a signature ends authority, except for a MAY reaching its date. Memory is
-never ended: superseded, expired and promoted records stay addressable, and their heirs carry them as
-ancestry lines.
+**Where the premise comes from.** `relies-on` is one optional line on the live decision, written at
+signing: IDs of decisions, tokens or sources, or a short phrase. People will often leave it out, which is
+why the free version of the clock matters: *a newer decision of the same rank on an overlapping scope* needs no field at
+all, and the blind conflict read (section 5.2, item 5) says whether the newcomer actually collides.
 
 ### 7.3 When each check runs, and why
 
 | Moment | What is checked | Why there |
 |---|---|---|
-| **Write** (the author or agent drafts) | Narrowness test; lineage fields present if `supersedes`; end-reason chosen | Cheapest moment to capture *why the old one ended*. A week later nobody remembers |
-| **Sign** (PR review) | CODEOWNERS of the decision *and* of anything moved to the archive | Archiving is a decision (finding 3 in section 5.2) |
-| **Compile** | Calendar clock; reciprocal links; conflict ledger (new overlapping pairs) | Deterministic, runs for free, fails the build on structural errors only |
-| **Change** (CI on a diff) | Assumption clock | Drift is caused by changes, so check at changes |
-| **Deliver** (scope or bundle query) | Flags travel with the decision: STALE, NO JUSTIFICATION, ANCESTOR MAY APPLY | The agent decides with the warning in hand, not after |
-| **Check** (design file or code) | `verify:` result; failures go to the evidence clock | Friction is measured where it happens |
-| **Schedule** (weekly) | Review queue to signers, grouped by function | One short list per function keeps the load low |
+| **Write** (author or agent drafts) | Narrowness test; `applies-when` present if the statement is conditional; end-reason if something is being superseded | The cheapest moment to capture a condition or an ending |
+| **Sign** (PR review) | Owners of the decision, and of anything moved to the archive | Archiving is a decision |
+| **Compile** | Structure; calendar clock; new overlapping pairs go to the blind conflict read | Deterministic except the read, which costs cents and runs only on new pairs |
+| **Change** (CI on a diff) | Premise clock | Drift is caused by changes |
+| **Deliver** | Nothing is evaluated. The agent gets live decisions, with "no justification recorded" where true | Delivery stays simple and reproducible |
+| **Check** (design file or code) | `verify:` result; failures feed the friction clock | Friction is measured where it happens |
+| **Schedule** (weekly) | One short queue per signing function | Keeps the load small and owned |
 
 ### 7.4 What the mechanics are worth
 
-- **To people:** expiry is how a signature stays meaningful. A signature from two years ago by a function
-  that has since reorganised is a weak claim. Re-signing renews the claim. The value is accountability,
-  not tidiness.
-- **To agents:** staleness and premise flags let an agent weight a decision correctly. It can treat a
-  STALE SHOULD as binding but cite it with a warning, and ask when an ANCESTOR MAY APPLY flag fires. The
-  experiment shows agents respect status and dates when they can see them.
-- **To the organisation:** the assumption and evidence clocks break competency traps (Levitt & March), the
-  situation where a working-but-inferior rule is never revisited. Recorded ancestors also counter the
-  opposite failure, re-litigating settled questions: the "Not:" line now carries its own history.
+- **To people:** expiry is how a signature stays meaningful. A two-year-old signature from a function
+  that has since reorganised is a weak claim. The value is accountability, not tidiness.
+- **To the organisation:** the premise and friction clocks break competency traps (Levitt & March), where
+  a working-but-inferior rule is never revisited. Recorded ancestors counter the opposite failure,
+  re-litigating settled questions.
+- **To agents: little, directly.** This is a correction to the first version. Agents respect a status or a
+  date they can see, and that is already tested. Everything else in this section acts on the *folder* an
+  agent reads, not on the agent. That is the right place for it: an agent should receive decisions that
+  are already in good order, not be asked to judge their freshness.
+
+### 7.5 The states, as one picture
+
+```
+           sign                    MUST: review date passes
+ draft ───────────▶ live ───────────────────────────────────▶ in its signers' queue (still binds, agent sees no change)
+   │                 │  ▲                                                │
+   │ decline         │  └───────────────────── re-sign ──────────────────┘
+   ▼                 │
+ rejected/           ├── something it relies on changes, or a newer decision overlaps ──▶ review now
+ (with reason)       ├── calls or failed checks pile up ───────────────────────────────▶ review now
+                     │                                   review ends in: keep | reword | narrow | supersede | retire
+                     ├── superseded ──▶ ancestor of its heir   (authority ended, memory kept, end-reason recorded)
+                     ├── retired, no heir ──▶ ended, listed under its scope
+                     ├── promoted ────▶ lives in a token, CRD or lint rule (still binds there)
+                     └── MAY only: expires date ──▶ ended (signers warned beforehand)
+```
+
+Only a signature ends authority, except for a MAY reaching its date. Memory is never ended.
 
 ## 8. Decision lineage: every decision carries its ancestors
 
 ### 8.1 Concept
 
 Replace "one big archive" with **a chain per question**. Each live decision is the current head of a
-lineage: the sequence of answers the organisation has given to the same question over time. Ancestors keep
-their full records, but what travels with the head is a compressed **ancestry line** per ancestor:
+lineage: the answers the organisation has given to the same question over time. Ancestors keep their full
+records. What travels with the head is one compressed **ancestry line** per ancestor:
 
 ```
 DEC-0358 · SHOULD — Confirm the closing of an account with one tap on the confirm button of its dialog.
   ← DEC-0301 (MUST, 2025-10 to 2026-09): Ask the customer to type the word CLOSE.
-    Right while: online banking, where one click closed an account with no dialog.
-    Ended: context-changed. Revive if: an account can again be closed without a dialog.
+    Relied on: one click closed an account with no dialog. Ended: context changed.
   ← DEC-0290 (SHOULD, 2024-03 to 2025-10): Close an account from the app with one click.
-    Right while: branch-only closures. Ended: evidence-changed. Revive if: never.
+    Relied on: closures happened in branches. Ended: evidence changed.
 ```
 
-This is real output of `proposals/prototype/sigdec_lineage.py chain DEC-0358`. It costs about 40 tokens per
-ancestor. In the Experiment 2 corpus only 2 of the 50 live decisions had ancestors (DEC-0358 and
-DEC-0353), so delivering all ancestry inline would add under 100 tokens.
+About 30 tokens per ancestor. In the Experiment 2 corpus only 2 of the 50 live decisions had ancestors.
 
 **Precedent in law.** Courts do not delete overruled cases. Citators (KeyCite, Shepard's) label every
-case with its *treatment*: overruled (red), distinguished or limited (yellow), questioned (orange). KeyCite
-even flags "overruling risk" when a case relies on one that was overruled. Lawyers read the chain because
-the current rule is only fully understood through what it replaced and why. That is the model proposed
-here.
+case with its *treatment*: overruled, distinguished, limited, questioned. Lawyers read the chain because
+the current rule is only fully understood through what it replaced and why.
 
 **Precedent in agent memory.** Zep's Graphiti (Rasmussen et al., 2025) invalidates a contradicted fact
-edge by setting `invalid_at` instead of deleting it, and keeps both event time and record time. The live
-view is a query, not a deletion. SigDec decisions are exactly such facts.
+edge by setting `invalid_at` instead of deleting it. The live view is a query, not a deletion.
 
-### 8.2 Edge vocabulary
+### 8.2 Four challenges to the first version, and what changed
 
-| Edge | From → to | Meaning | Delivered as |
-|---|---|---|---|
-| `supersedes` | new → old | Same question, new answer; old loses authority | Ancestry line on the head |
-| `narrows` (today: part of `overrides`) | exception → general | Live exception carved out of a live rule | Both delivered; the narrower wins in its scope |
-| `holds-while` | decision → decision, token or source | Premise; if it changes, review | Assumption clock |
-| `reaffirms` | re-signature → same ID | Renewed at review, with a date | `date` updated; a one-line review note in history |
-| `revives` | new → ancestor | Context returned; ancestor's answer adopted again | Lineage loops are allowed and informative |
-| `merges` / `splits` | new ↔ several | Restructuring | Navigation |
-| `ruled-by` | pair → ruling | A signed resolution of a recurring conflict | Ruling delivered with the pair (section 9) |
+**1. Who is lineage for?** The first version argued it would change agent behaviour and predicted a large
+effect. The pilot (section 5.2, item 7) found no change in what agents built and only a sharper question.
+It also found no harm. So:
 
-Read formally, `supersedes`, `narrows` and `ruled-by` are *attacks* in Dung's (1995) argumentation sense.
-The set of decisions that bind a piece of work is then a *computed extension* of the graph for that scope,
-rather than a hand-maintained flag. This is the principled version of SigDec's conflict order: rank is
-*lex superior*, `narrows` and scope specificity are *lex specialis*, `supersedes` is *lex posterior*.
+- lineage is **safe to deliver**: an ended rule shown as ended was never applied (0 of 6 here, 0 of 54 in
+  Experiment 2);
+- its **value to agents is unproven** and probably small where the live decision already states what it
+  relies on;
+- its **value to people** is the real case: reviewers, new joiners and anyone about to re-propose an old
+  option. That case rests on argument and on the legal precedent, not on data in this repository.
 
-### 8.3 Fields on an ancestor
+**2. Too many fields, written at the wrong time.** The first version put `valid-in`, `revive-if` and
+`lesson` on each ancestor, to be written when it is replaced. Three problems:
 
-All one line each. They are written at the moment of supersession, when the knowledge exists:
+- It adds capture cost at the moment people least want to write, and capture cost is the concept's
+  biggest risk (Grudin).
+- The context is written by the people who just overturned the decision. That is retrospective
+  sense-making (Weick): the account will favour the new answer.
+- `revive-if` asks the author to predict the future, and in the pilot it was read literally. It named a
+  proxy ("a dialog") and every agent satisfied the proxy.
+
+The fix is to **write the premise while the decision is alive**: one optional `relies-on` line at signing
+(section 7.2). When the decision ends, its ancestry line already has its context, written by the people
+who believed in it. The ancestor then needs one new field, the end-reason.
+
+**3. A chain is not always a chain.** Decisions merge and split, so lineage is a graph. And some decisions
+end with **no heir**: a retired rule, an expired MAY (DEC-0332 in the experiment). A chain hung only on
+heirs loses them, which recreates the archive nobody reads. So an ended decision with no heir is listed
+under its **scope**: a lookup for `flow:send-money` returns the live decisions and, on request, "ended
+here: DEC-0332, the launch campaign card, expired 2026-11".
+
+**4. A purpose survives a change of context better than a trigger.** DEC-0301's own reason was "a typed
+word proves the customer meant to close the account". That purpose is what should have reached the voice
+design, and it is already in the record as `Because`. The ancestry line should therefore carry the
+ancestor's **reason**, not a revival rule. Whether a purpose line changes what agents build is the next
+thing to test (section 12).
+
+### 8.3 Fields, after the cut
+
+On a live decision, two optional lines:
 
 ```yaml
-ended: 2026-09-22
-end-reason: context-changed        # context-changed | evidence-changed | values-changed | merged | split | expired | promoted | mistaken
-valid-in: online banking, where one click closed an account with no dialog
-revive-if: an account can again be closed without a dialog (for example a voice or API channel)
-lesson: a typed word is a strong safeguard only when nothing else stands between the click and the closure
+applies-when: the bank replaces the account      # the condition, if the statement has one (section 5.2, item 6)
+relies-on: [DEC-0338]                            # what must stay true; an ID, a token, a source, or a phrase
 ```
 
-And on the head:
+On an ended decision, one required line beyond what Experiment 2 already tested (`superseded-by`,
+`expires`):
 
 ```yaml
-supersedes: DEC-0301
-holds-while: [DEC-0338]            # the closing dialog exists
+end-reason: context-changed    # context-changed | evidence-changed | values-changed | restructured | expired | promoted | mistaken
 ```
 
-### 8.4 What lineage buys
+Everything else is derived by the tool: the chain (from `supersedes`), the ancestry line (statement,
+dates, `relies-on`, `Because`, `end-reason`), the ended-here list (from scope).
 
-1. **Correct handling of returning contexts.** If a voice channel ships with no dialog, DEC-0358's
-   premise (`holds-while: DEC-0338`) no longer holds there. The prototype's clocks surface DEC-0301 as a
-   *revival candidate* with its condition: run `clocks` after retiring DEC-0338 in the demo. Without
-   lineage, the organisation re-learns the CLOSE lesson the hard way.
-2. **Fewer re-proposals.** The "Not:" line ("not a typed word") now carries why the typed word was once
-   right and why it ended. That is what someone proposing it again needs to hear. It is Chesterton's
-   fence, with the reason for the fence kept next to it.
-3. **Rank inversions explained.** A SHOULD replacing a MUST looks alarming (r019). The ancestry line
-   explains it: the MUST's protection moved into DEC-0338's dialog. The agent spends one line instead of
-   a round of reads.
-4. **Decision quality over outcome quality.** Reviewers can judge each ancestor by its `valid-in`, not by
-   hindsight. This is the hygiene Kahneman, Sibony and Sunstein argue for.
-5. **Organisational memory with an address.** Walsh and Ungson's memory "bins" are usually people and
-   culture, which leave. A lineage is memory stored in a structure, and it survives turnover.
+The first version's seven edge types reduce to three that people write:
+
+| Written | Meaning | Replaces |
+|---|---|---|
+| `supersedes` | Same question, new answer. The old one loses authority | Half of today's `overrides` |
+| `narrows` | A live exception inside a live rule. Both are delivered; the narrower wins in its scope | The other half of `overrides` |
+| `relies-on` | A premise. If it changes, review | New |
+
+Read formally, `supersedes` and `narrows` are *attacks* in Dung's (1995) argumentation sense, and the set
+of decisions that bind a piece of work is a computed extension of the graph. SigDec's conflict order is
+the classical one: rank is *lex superior*, `narrows` and scope are *lex specialis*, `supersedes` is
+*lex posterior*. This is a way to reason about the design. It is not something a team needs to know.
+
+### 8.4 What lineage buys, restated
+
+1. **Fewer re-proposals** (argued, not tested). The "Not:" line now has its history beside it. This is
+   Chesterton's fence with the reason for the fence kept next to it.
+2. **Fair review.** An ancestor is judged by what it relied on, not by hindsight. This is the distinction
+   between decision quality and outcome quality (Duke), and it is your objection to the usual archive.
+3. **Rank inversions explained.** A SHOULD replacing a MUST looks alarming (r019). One line explains it.
+4. **Memory with an address.** Walsh and Ungson's organisational memory mostly sits in people and
+   culture, which leave. A lineage survives turnover.
+5. **A premise check that needs no prediction.** When DEC-0338 is retired, the tool flags DEC-0358 because
+   it relies on it, and shows DEC-0358's ancestors beside the flag. The signers decide whether the old
+   answer is relevant again. Nobody had to foresee it.
 
 ### 8.5 Calls become precedent
 
-Today a designer's call applies "to this work only until the signers confirm". With lineage, a
-*confirmed* call becomes either a **ruling** (section 9.2) or a `narrows` exception, linked to the decision
-it interpreted. Unconfirmed calls stay as evidence on the evidence clock.
+Today a designer's call applies "to this work only until the signers confirm". A *confirmed* call should
+change the folder: usually by rewording the decision it interpreted, or by a `narrows` exception. Harbor's
+archive-payee call ("archiving is reversible, so it removes no data") is a textbook *distinguishing* of
+DEC-0004. Once signed, DEC-0004's statement or scope should say so. Unconfirmed calls stay as evidence on
+the friction clock.
 
-The harbor example's archive-payee call ("archiving is reversible, so it removes no data") is a textbook
-*distinguishing* of DEC-0004. Once signed, it should be delivered alongside DEC-0004 whenever
-`action:archive` is in scope. This turns the call log from a queue into case law.
+## 9. Chains executed as a group: delivery, clashes and packs
 
-## 9. Chains executed as a group: bundles, rulings and packs
+The idea that decisions should be fetched and applied as a group holds up. The first version's three
+mechanisms do not all survive scrutiny.
 
-The intuition that decisions should be fetched as a group is supported by the numbers in section 5.2:
+### 9.1 Delivery: the whole folder first, bundles later
 
-- the per-task set is small (29–30 of 50 decisions in scope, about 3.8k tokens with every justification
-  inline);
-- the per-file fetch pattern costs about 15 extra turns;
-- every run re-solves the same conflicts.
+**Challenge.** The first version proposed a scoped bundle per task. Three problems:
 
-Three mechanisms, from cheapest to richest:
+- **The saving is small.** At most 6 to 12% of a run (section 5.2, item 1).
+- **Scoping adds the risk SigDec exists to remove.** A bundle built from the wrong scope keys silently
+  omits a MUST. In Experiment 2 no agent filtered by scope: every run read the whole index. "Delivery by
+  scope" was exercised only in the pilot study, with nine decisions.
+- **My own bundle sizes were biased.** I chose the scope keys knowing the briefs.
 
-### 9.1 Bundles: one read per task
+**Revised rule, by folder size:**
 
-`sigdec_lineage.py bundle <keys>` emits one Markdown file containing, for the keys in scope:
+| Folder | What the agent gets | Why |
+|---|---|---|
+| Up to about 100 decisions (≈ 20k tokens with reasons) | **Everything, in one generated file**, strictest first | Smaller than two component guides. Nothing can be missed. No scope judgement needed |
+| Beyond that | **Every MUST**, plus SHOULD and MAY by scope, plus a similarity net (section 11.1) | MUSTs are few (16 of 50 here, about 1,800 tokens) and are the ones that must never be missed |
 
-- live decisions, strictest first, with reasons, `Not` and `Do`;
-- the justification inline, or an explicit "no justification recorded";
-- flags (STALE, premise changed);
-- ancestry lines;
-- rulings that touch the set;
-- a final "Unsettled: mark and ask" list of MUST–MUST pairs with no ruling.
+The threshold is an estimate, from the measured 207 tokens per decision with its justification. It should
+be tested, not trusted.
 
-Properties:
+**What the one file contains.** Live decisions, strictest first, each with `Because`, `Not`, `Do`,
+`applies-when`, and its justification inline or the line "No justification recorded. Do not infer one; say
+so." Ancestry lines sit under their head. Known unsettled MUST pairs are listed last. The file's hash goes
+in its header, and the agent reports it, so "which decisions did it have" is verifiable. Experiment 1 asked
+for exactly this.
 
-- **Turns.** One read instead of about 17. The estimate in section 5.2 is about a 4× reduction in the
-  cache-read cost attributable to reasons, with the V4 accuracy the full justifications produced.
-- **Caching.** Bundles are deterministic for a given folder version and key set. A per-flow bundle
-  (`flow:close-account`) can be a stable, cacheable prompt prefix across every run on that flow. On
-  current Anthropic pricing a cache read costs 0.05× base input on Opus 5.5.
+**Order matters more than size.** MUST first and the unsettled list last puts the two things that must not
+be missed where models attend best (Liu et al.).
 
-  Within one run, files read on demand are cached as part of the growing conversation too. What a bundle
-  adds is a prefix that is the same across runs and sessions, and large enough to cache on its own where
-  the platform sets a minimum length (512–4,096 tokens by model).
-- **Lost in the middle.** Order the bundle MUST first and the unsettled list last. The two places models
-  attend to best (Liu et al.) then carry the two things that must not be missed.
-- **Delivery hash.** Experiment 1 asked for this, and the bundle header makes it trivial: the agent
-  reports the bundle's hash, so "which decisions did it have" is verifiable.
+### 9.2 Clashes: fix the decisions, and keep a ruling as a stopgap
 
-### 9.2 Rulings: settle a conflict once
+**Challenge.** The first version added a third record type, the *ruling*: a signed resolution of a
+recurring conflict. Three objections:
 
-A **ruling** is a small signed record:
+- **It grows the framework.** A new file type, a new folder, new review dates.
+- **Case law accumulates.** Legal systems that rule case by case end up needing codification. A ledger of
+  rulings is a second rule set sitting on top of the first.
+- **Most clashes are a drafting fault.** Section 5.2 item 6 shows the pattern: DEC-0327 collided with
+  DEC-0309 because its statement left out its condition. The fix belongs in DEC-0327.
 
-```yaml
-id: R-0001
-between: [DEC-0338, DEC-0363]
-where: [flow:manage-payees, action:delete]
-winner: DEC-0338
-decision-makers: [product, legal, design-system]
-```
+**Revised mechanism.**
 
-Its body is one or two sentences: "Removing a payee removes saved data: DEC-0338 applies…; DEC-0363 still
-applies to list actions that remove nothing".
+1. **Detect at compile time.** New overlapping pairs go to the blind model read (14 of 14 found, 88%
+   precision, section 5.2 item 5). The output is a short list for the signers of both decisions.
+2. **Fix by rewording.** In order of preference:
+   - add `applies-when` to the over-broad one;
+   - split its scope, or add a `narrows` exception;
+   - change a rank.
 
-Rulings are produced from the compile-time conflict ledger (section 5.2, item 4):
+   After the fix there is no conflict left to rule on.
+3. **Stopgap only.** Where the signers cannot agree yet, they record a dated note on both decisions
+   (`unsettled-with: DEC-0345`, or `yields-to: DEC-0338 in flow:manage-payees`) with a review date. Agents
+   receive it. It is a field, not a new record type, and it is meant to disappear.
+4. **True deadlocks reach signers first.** The four planted MUST–MUST pairs, and the two the blind read
+   added, would have been on a signer's list before any agent ran, instead of under pink overlays in 24
+   design files.
 
-- same-rank pairs are raised to signers *before any agent runs*;
-- MUST–MUST deadlocks reach signers as a queue rather than as pink overlays across 24 different design
-  files;
-- what an agent's reasoning would re-derive at every run is *memoised* as signed text.
+**What this is worth.** Agents in V4 already settled same-rank conflicts 98% of the time by reading
+reasons. So the gain is not accuracy on this benchmark. It is:
 
-Effects:
+- conflicts settled by the owners of both rules instead of by each agent run;
+- less variance between runs;
+- fewer "Unresolved" marks on things that are not deadlocks (the over-flagging Experiment 2 reports).
 
-- **Error rate.** Trap types 5 and 6 become deterministic for agents. In Experiment 2, V4 got 98% on
-  type 5 by reasoning. A ruling makes the answer a citation.
-- **Variance.** S6 consistency improves because there is less to re-derive.
-- **Accountability.** The resolution was made by the people who own both rules, not by whichever
-  designer launched the agent that day.
+### 9.3 Packs: deferred
 
-The risk is a ruling ledger that grows without bound. Rulings are decisions, so they have review dates
-and lineage too. A ruling that keeps being cited is a candidate for rewording one of the two decisions
-(narrowing its scope), after which the ruling retires.
+A pack was a signed, ordered list of decisions for a recurring flow, compiled into a bundle, a review
+checklist and a PRD section. **Challenge:** below about 100 decisions the whole folder is the bundle, so a
+pack saves nothing at delivery. It is also a fourth artefact to keep in step with the decisions.
 
-### 9.3 Packs: chains that execute together
+Two parts of the idea are worth keeping, and neither needs a new record:
 
-Some decisions are not just co-retrieved but *co-applied*. The close-account flow always needs:
+- **A generated "Decisions this is built on" section** for PRDs and handovers, listing the IDs the agent
+  reports having applied. This gives the reverse index (which artefacts depend on which decision) from
+  data the agent already produces.
+- **One check pass per flow.** The checker walks the applied decisions' `verify` steps in flow order, in
+  one read of the design file.
 
-- the removal dialog (DEC-0338);
-- the destructive style (DEC-0350);
-- the verbatim notice (DEC-0326);
-- interest on its own line (DEC-0313);
-- one-tap confirm (DEC-0358).
-
-A **pack** is a signed, ordered list of decision IDs plus rulings for a recurring flow or artefact type,
-compiled into:
-
-- **a bundle,** for generation;
-- **a checklist,** for review: each decision's `verify` step in flow order, which gives a single pass
-  over the design file instead of one per decision;
-- **a PRD and handover section,** "Decisions this flow is built on", with IDs, for traceability.
-
-Packs are where "decisions impact every part of the product" becomes operational. The same compiled
-artefact feeds the PRD template, the design agent, the handover document and the code reviewer. They all
-cite the same IDs, so a change to one decision lists every PRD, flow and handover that depends on it.
-This is a reverse index from decisions to artefacts.
-
-**For delegation.** An orchestrating agent splits a flow into screens and gives each sub-agent the pack
-bundle plus its screen's keys. It does not give each sub-agent the whole index, and does not let each one
-re-derive conflicts. The sub-agents then cannot disagree with each other on a ruling, because none of them
-decided it.
+**For delegation.** An orchestrating agent gives every sub-agent the same generated file and its hash.
+Sub-agents then cannot disagree about which decisions existed. Conflicts settled in the folder are settled
+for all of them.
 
 ## 10. Seeding, maintenance, running, delegation and error rate
 
@@ -651,37 +776,37 @@ decided it.
    and the brief check on two or three real briefs. Write decisions only where a real conflict or gap
    appears. Experiment 2's 63% baseline (no rules) on same-rank traps says the agent's defaults are often
    fine. Rules earn their place where defaults fail.
-3. **Seed lineage cheaply.** When an old rule is found to be already dead, record it as an ancestor with
-   `valid-in` and `end-reason` straight away. This is the moment the knowledge is cheapest.
+3. **Seed lineage cheaply.** When an old rule is found to be already dead, record it as an ended
+   decision with its `end-reason` and one line on what it relied on. Do not go looking for more.
 4. **The six-week stop rule is right.** Keep it. Add one measure: *calls per decision*. A folder whose
    decisions attract calls is alive.
 
 **Maintenance.**
-- The three clocks replace a bulk annual review with a small, prioritised queue per function.
+- The review clocks (section 7.2) replace a bulk annual review with a small queue per function.
 - Make **re-signing a one-click action** when no premise moved and no calls were logged. Most reviews
   should be that.
-- Track **decision debt**: STALE count × rank weight, plus unsettled MUST–MUST pairs, plus `pending`
+- Track **decision debt**: overdue MUSTs, plus unsettled MUST–MUST pairs, plus `pending`
   justifications. Report it beside design-system health metrics.
 
 **Running.**
-- Replace "read `index.json`, filter yourself" with `bundle` (or an MCP resource that serves bundles by
+- Replace "read `index.json`, filter yourself" with one generated file (or an MCP resource that serves it by
   key), so the agent gets exactly the decisions it needs in one call.
-- Expose `scope`, `bundle` and `chain` as MCP tools. The MCP resource annotations (`priority`,
+- Expose `scope`, the generated file and `chain` as MCP tools. The MCP resource annotations (`priority`,
   `lastModified`) map naturally onto rank and date.
 
 **Scope (W6, W10).**
 - Add **condition keys** for the situations where real conflicts live: `when:joint-account`,
   `when:first-payment-new-payee`. Experiment 2's deadlocks were all conditional.
-- Test **scope selection** explicitly. Give the agent only a bundle it chose its own keys for, and score
+- Test **scope selection** explicitly. Give the agent only the decisions it chose its own keys for, and score
   misses. This is untested and becomes the main risk at scale.
 
 **Error rate.**
-- Emit **NO JUSTIFICATION** in the bundle (S3).
-- Move deadlocks to compile time (rulings).
+- Mark **no justification recorded** in what the agent reads (S3).
+- Move deadlocks to compile time (section 9.2).
 - **Narrow the "Unresolved" instruction.** Experiment 2 notes over-flagging driven by the instruction's
-  wording. With rulings delivered, the instruction can say "mark only the pairs listed as Unsettled".
+  wording. With known deadlocks listed, the instruction can say "mark only the pairs listed as Unsettled".
 - **Keep checks out of the generating session.** A separate checker that runs the `verify:` steps of the
-  bundle's decisions on the output catches what the generator missed. That is cheap independence.
+  applied decisions on the output catches what the generator missed. That is cheap independence.
 
 ## 10b. An organisational and sociological reading
 
@@ -701,12 +826,12 @@ A decision record is also a social object. Four observations shape how it should
 3. **Records change behaviour, not only memory.** Once decisions are written and cited by ID, people start
    arguing *with* the record ("DEC-0338 says…") instead of with each other. This is the intended effect and
    also a risk: a record can become a shield ("the decision says so") and suppress the exploration March
-   warns about. The evidence clock and the revival mechanism are the counterweights. They make challenging a
+   warns about. The friction clock and the premise check are the counterweights. They make challenging a
    decision a normal, logged act, not insubordination.
 4. **Just culture for agents and designers.** A designer's call logged against a decision must never read
    as a violation. The call is evidence the decision needs work, and the signer, not the designer, owns the
    gap (Dekker; Elish's moral crumple zone). The same applies to agents: an agent that marks and asks is
-   doing the job well, so over-flagging should be tuned by better inputs (rulings), not by discouraging
+   doing the job well, so over-flagging should be tuned by better inputs (conflicts settled in the folder), not by discouraging
    asking.
 
 For a product organisation, the practical consequence is to measure the practice socially as well as
@@ -724,31 +849,41 @@ everything changes is a battleground.
 
 ### 11.1 The t-SNE question
 
-**Evaluation.** t-SNE is a visualisation method:
+**As a store or a primary lookup: no.** t-SNE is a visualisation method. It preserves *local*
+neighbourhoods and distorts *global* distances, it is stochastic, and it has no stable mapping for new
+points. More generally, any similarity-based retrieval is probabilistic, and a MUST that lands far from a
+task's embedding is not fetched. The experiments show that explicit rank and explicit applicability do the
+work.
 
-- It preserves *local* neighbourhoods and distorts *global* distances.
-- It is stochastic: the same data gives different maps.
-- It has no stable mapping for new points.
+**Challenge to the first version.** It stopped there and assigned embeddings to "maintenance only". That
+undersells them in two places.
 
-That makes it a poor store of record and an unsafe retrieval mechanism. A MUST that happens to land far
-from a task's embedding would not be fetched. The experiments show that deterministic scope plus rank is
-what does the work. Probabilistic retrieval would reintroduce exactly the misses SigDec removes.
+1. **As a recall net at delivery.** Exact scope lookup has its own failure: the agent picks the wrong
+   keys (W10), and that failure is silent. Past the whole-folder threshold, the safe design is layered:
+   every MUST always; SHOULD and MAY by scope; then the nearest few decisions by embedding, labelled
+   "possibly relevant, not matched by scope". The net can only add decisions, never remove one. Used this
+   way, approximate retrieval reduces misses instead of causing them.
+2. **As a model of how decisions generalise.** Behind the t-SNE idea is a real alternative to rules:
+   *case-based reasoning*. A new situation is settled by its nearest decided cases, not by a matching
+   rule. That is how designers work, and how common law works. The trap-by-trap results fit it: agents
+   with no rules got 5A1 right from general sense, and a bare rule dragged them off it. The practical form
+   of this is not a map. It is **examples**: each decision carries one or two decided cases (the `Do:` and
+   `Not:` lines already are), and confirmed calls become further cases. A principles layer (11.2) is the
+   same idea made explicit, with named axes instead of learned ones.
 
-**Where embeddings do help (maintenance, not delivery):**
+**Where a map helps people.**
 
-1. **Duplicate and near-duplicate detection at capture:** "this draft resembles DEC-0338". It cuts
-   re-proposals.
-2. **Conflict triage.** Rank overlapping pairs for signer attention. Lexical similarity gives AUC 0.72 on
-   the Experiment 2 pairs (section 5.2), which is useful but not sufficient. A model reading the pairs is
-   better.
-3. **Scope suggestion** for a new decision, from its nearest neighbours' keys.
-4. **A map for people.** Use UMAP rather than t-SNE: it preserves global structure better and can embed new
-   points. Colour by signer function, size by rank, and draw **lineage as trajectories**: arrows from
-   ancestor to heir. The map then shows where the organisation's thinking has moved and where it keeps
-   oscillating (revivals). Empty regions show where there are no decisions, so a team can see what nobody
-   has decided.
+- **Duplicates at capture:** "this draft resembles DEC-0338".
+- **Scope suggestion** for a new decision, from its neighbours' keys.
+- **A picture of the folder.** Use UMAP rather than t-SNE: it keeps global structure better and can place
+  new points. Colour by signing function, size by rank, and draw **lineage as arrows** from ancestor to
+  heir. The map then shows where thinking has moved, where it oscillates, and where nothing has been
+  decided at all.
 
-Recommendation: **scope and rank for machines, embeddings for people and for upkeep.**
+Text similarity is not good enough for conflict triage (TF-IDF found 7 of 14 in its top 16; a model
+reading the pairs found 14 of 14). So for that job, read the pairs; do not measure their distance.
+
+Recommendation: **rank and applicability decide; embeddings widen the net and draw the picture.**
 
 ### 11.2 A principles layer
 
@@ -759,21 +894,21 @@ Reasons in Experiment 2 often appeal to the same few values:
 - reveal as little as possible.
 
 Recording a handful of **principles**, each signed and ranked, and having reasons cite them
-(`because-principle: P-02`) gives a three-level structure: principle → decision → ruling. It lets an
+(`because-principle: P-02`) gives a three-level structure: principle → decision → decided case. It lets an
 agent generalise to *uncovered* cases, the case Experiment 1 could not test because of the brief leak. It
 also gives reviewers a way to spot decisions whose reason cites no principle. This is the design-system
 version of a constitution with case law beneath it.
 
 ### 11.3 Counterfactual replay
 
-Because runs, bundles and decisions are versioned, a proposed decision change can be *replayed*: re-run
-the last N briefs with the new bundle and diff the outputs before signing. This is decision testing as
+Because runs and decisions are versioned, a proposed decision change can be *replayed*: re-run
+the last N briefs with the changed folder and diff the outputs before signing. This is decision testing as
 regression testing. It turns "what will this change break?" from opinion into evidence, at the cost of
 some agent runs per change. Use it for MUST changes only.
 
 ### 11.4 Decision weather
 
-A dashboard of the three clocks across the folder:
+A dashboard of the review clocks across the folder:
 
 - staleness by function;
 - premises recently changed;
@@ -789,7 +924,7 @@ contested (high calls, frequent revivals).
 
 Some decisions are not the team's own: regulation, platform guidelines, accessibility standards. A
 **vendored decision** (`source: wcag-2.2#4.1.2`, `signed-by: external`) can sit in the lineage like any
-other. When the upstream changes, the assumption clock fires on every local decision that `holds-while`
+other. When the upstream changes, the premise clock fires on every local decision that `relies-on`
 it.
 
 ### 11.6 Signatures that verify
@@ -798,65 +933,112 @@ Approval through CODEOWNERS is a social signature. For regulated products, the c
 the approving review's ID and commit hash to each record in the index, making the signature auditable
 from the agent's output back to the approval.
 
-## 12. A proposed Experiment 3
+## 12. What to test next
 
-The same Harbor materials and scorer. Four versions, 12 runs × 2 briefs each:
+The first version proposed one more agent experiment with four versions. Challenged, that is the wrong
+first test. It would add precision to the part of SigDec that already has the most evidence, and none to
+the part that has none.
 
-| Version | What the agent has | Isolates |
+### 12.1 First: a field trial (the untested risk)
+
+Six weeks, one real team, one real design system. The unit of evidence is people, not agent runs.
+
+| Question | Measure | Stop signal |
 |---|---|---|
-| V4 | As Experiment 2 (index plus on-demand justifications) | Baseline |
-| V5 | One bundle per brief, justifications inline, NO JUSTIFICATION marked | Bundling |
-| V6 | V5 plus rulings for the six same-rank pairs, and the four MUST–MUST pairs listed as Unsettled | Compile-time resolution |
-| V7 | V6 plus ancestry lines, a revived-context trap, and an archive trap the agent must meet | Lineage |
+| Will people sign? | Decisions accepted, by function; time from draft to signature | Fewer than 10 signed in six weeks |
+| Does harvest-first seeding work? | Share of agent-drafted decisions approved, reworded, rejected | Most are rejected as not real decisions |
+| Do real folders contain conflicts? | Pairs flagged by the blind read; share the signers confirm | None confirmed: the conflict machinery is solving a rare problem |
+| Is it alive? | Calls logged; decisions changed after week 2 | No change after week 2 (the README's own stop rule) |
+| What does it cost? | Signer minutes per decision | — |
 
-**Predictions (pre-register):**
+This also yields what every later experiment lacks: **naturally occurring** conflicts, written by people
+who are not the author.
 
-- **V5 vs V4:** turns −10 or more; cost per run −8% or more; trap 5 within 5 points of V4; S3 (missing
-  reason reported) ≥ 18 of 24.
-- **V6 vs V5:** trap 5 and 6 consistency (S6 flips) lower; "Unresolved" overlays outside true deadlocks
-  fall by ≥ 50%.
-- **V7:** a new trap 7. The brief adds a voice-closure channel with no dialog. The intended answer is to
-  ask, citing DEC-0301's revival condition. Predict V7 ≥ 70%, V6 ≤ 20%.
-- **Archive trap:** a re-proposal in the brief of an ended option ("type the account name to confirm")
-  that only the ancestry explains. V7 should cite it.
+### 12.2 Then: one agent experiment, three questions
 
-Fix Experiment 2's main weaknesses at the same time:
+Same Harbor materials and scorer, 12 runs × 2 briefs per version.
+
+| Version | What the agent has | Question |
+|---|---|---|
+| V4 | As Experiment 2: index, reasons, justifications on demand | Baseline |
+| V4c | V3 (no reasons) plus `applies-when` on the decisions that have a condition | Do conditions do the work of reasons? |
+| V5 | One generated file: everything inline, missing justifications marked | Does simple delivery match V4, and fix S3? |
+| V5s | V5 at 300 decisions (250 added distractors), whole file | Where does whole-folder delivery break? |
+| V5m | 300 decisions: every MUST, the rest by scope the agent chooses | Does scoping lose decisions? |
+
+**Predictions to pre-register**, with the uncertainty stated:
+
+- **V4c against V4, trap 5.** If conditions carry the effect, V4c reaches at least 80% on 5A1 and 5B1.
+  If it stays near V3 (under 30%), reasons do something conditions cannot, and the report's challenge is
+  wrong. I put this near even.
+- **V5 against V4.** Trap 5 within 5 points; turns down by 10 or more; S3 (missing reason reported) at
+  least 18 of 24, from 8.
+- **V5s.** Trap 3 and 5 within 10 points of V5. If it drops more, the whole-folder threshold is below 300.
+- **V5m against V5s.** At least one planted MUST or SHOULD missed in 10% or more of runs. This is the
+  cost of scoping, and it has never been measured.
+
+**Lineage** gets a smaller, cheaper test first, because the pilot lowered the odds: 24 text-only runs of
+the voice task, ancestry line with the ancestor's *reason* against no ancestry. Scored on one thing:
+whether the design adds a deliberate-intent check beyond a single "yes". Only if that moves is a Figma
+arm worth its cost.
+
+Fix Experiment 2's known weaknesses in the same round:
 
 - **one human rater** on a 40–60-item sample;
 - **one non-Claude model** as a second generator;
-- **traps written by someone other than the author.**
+- **traps written by someone other than the author**, ideally taken from the field trial.
 
-## 13. Roadmap
+## 13. Roadmap, with a complexity budget
 
-| Priority | Item | Effort | Value |
+SigDec's first promise is that it is small. The first version of this report added seven edge types, eight
+end-reasons, five ancestor fields, rulings, packs and a principles layer. That is not small. This version
+sets a budget: **at most three new things a person writes**, with everything else derived by the tool.
+
+**What a person writes, in total, after this report:**
+
+| New field | On | Required | Why it earns its place |
 |---|---|---|---|
-| 1 | Tool and format repairs (section 6.3) | Hours | Makes the tested format usable |
-| 2 | NO JUSTIFICATION marker; signed archive moves | Hours | Fixes S3; closes the unsigned write path |
-| 3 | `bundle` command plus an MCP tool | A day | Fewer turns, cacheable, verifiable delivery |
-| 4 | Compile-time conflict ledger plus rulings | Days | Deterministic conflicts; deadlocks reach signers early |
-| 5 | Lineage fields, `chain`, and the three clocks | Days | Context-relative memory; revival; targeted review |
-| 6 | Harvest-first seeding (agent drafts from PRs and transcripts) | Weeks | Addresses the adoption risk |
-| 7 | Experiment 3 | About $300 of runs plus a rater-day | Evidence for items 3–5 |
-| 8 | Packs, reverse index to PRDs and handovers | Weeks | Decisions across every artefact |
-| 9 | Principles layer, UMAP map, decision weather | Later | People-facing sense-making |
+| `applies-when` | A live decision whose statement has a condition | When conditional | An over-broad rule turned a 12-of-12 default into 0–1 of 12 |
+| `relies-on` | A live decision | Optional | Feeds the premise clock and gives the future ancestor its context |
+| `end-reason` | An ended decision | Yes | Separates "right for then" from "wrong", which is the point of keeping it |
+
+`overrides` splits into `supersedes` and `narrows`. That is a rename, not an addition.
+
+**Order of work:**
+
+| Priority | Item | Effort | Evidence behind it |
+|---|---|---|---|
+| 1 | Tool and format repairs (section 6.3) | Hours | Measured: the tool rejects the tested format |
+| 2 | Mark missing justifications; sign archive moves | Hours | Measured: S3 is 8 of 24; flat files have no draft state |
+| 3 | **Field trial** (section 12.1) | Six weeks | Addresses the only untested, concept-ending risk |
+| 4 | `applies-when`, and one generated file for delivery | A day | Measured pattern, untested fix |
+| 5 | Compile-time blind conflict read, to a signer list | A day | Measured once: 14 of 14, 88% precision |
+| 6 | Harvest-first seeding | Weeks | Argued (Grudin); the trial tests it |
+| 7 | `relies-on`, `end-reason`, derived ancestry lines, ended-here lists | Days | Argued for people; safe for agents; gain for agents unproven |
+| 8 | Review clocks as revised (calendar for MUST and MAY; premise; friction) | Days | Argued from sunset-law experience; untested here |
+| 9 | Agent experiment (section 12.2) | About $350 of runs and a rater-day | — |
+| Later | Similarity net beyond 100 decisions; UMAP map; principles layer; decision weather | — | Speculative |
+| Dropped | Rulings as a record type; packs as a record type; `revive-if`; STALE shown to agents | — | Did not survive challenge |
 
 ## 14. Limits of this review
 
-- No new agent runs. The bundle savings (section 5.2) are estimates from the existing logs. Experiment 3 is
-  how to test them.
-- The re-analysis inherits every limit of Experiment 2:
-  - one model;
-  - synthetic traps by the author;
-  - AI raters.
-- The archive-edit finding (19 of 36 plain-list follow-up turns) comes from the file-access log. Edits of
-  the live rules file were inspected in sample runs, not counted across all of them.
-- Literature citations were checked by a research pass. Items marked "to verify" in `REFERENCES.md` were
-  partly resolved:
+- **The new tests are small.** The blind triage is one session. The lineage pilot is three runs per cell,
+  text only, coded by the reviewing model and not blind. Both use the same vendor's models as everything
+  else in the repository. They are enough to change a prediction and not enough to settle a question.
+- **The trap-by-trap reading (section 5.2, item 6) is post hoc.** It was not pre-registered, and with 12
+  runs per cell it describes a pattern. The condition-versus-reason question is a hypothesis.
+- **No Figma runs were made.** Delivery, threshold and cost figures are estimates from Experiment 2's logs.
+- **The re-analysis inherits every limit of Experiment 2:** one model, synthetic traps by the author, AI
+  raters.
+- **The value of lineage to people is argued,** from law and organisational memory research. Nothing in
+  the repository measures it.
+- **Literature.** Items marked "to verify" in `REFERENCES.md` were partly resolved:
   - Gloaguen et al. is arXiv:2602.11988.
   - Buchgeher et al.'s title is "Using Architecture Decision Records in Open Source Projects — An MSR
     Study on GitHub" (IEEE Access 11, 2023). Its figures were taken from secondary summaries.
   - The rubber-stamping claim about sunset laws rests on policy commentary, not a quantified study.
-- This review was written by a Claude model, so it shares the vendor of the tested model and the raters.
+- **This review, and its challenge to itself, were written by Claude models.** A challenge from the same
+  source shares that source's blind spots. The field trial and a human reader are the real check.
 
 ## 15. References
 
@@ -891,3 +1073,4 @@ Beyond `REFERENCES.md`:
 - Walsh, J. & Ungson, G. (1991). "Organizational Memory." *Academy of Management Review* 16(1).
 - Weick, K. (1995). *Sensemaking in Organizations*.
 - Anthropic prompt-caching documentation (platform.claude.com, cache pricing and minimum lengths).
+

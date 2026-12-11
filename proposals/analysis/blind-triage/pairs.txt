@@ -1,0 +1,231 @@
+Pair 1
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+
+Pair 2
+  A. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+  B. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+
+Pair 3
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+
+Pair 4
+  A. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+  B. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+
+Pair 5
+  A. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+  B. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+
+Pair 6
+  A. DEC-0319 (SHOULD; scope content:account-number): Show account numbers masked, with only the last four digits visible.
+  B. DEC-0340 (SHOULD; scope content:account-number): Show account numbers in full.
+
+Pair 7
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+
+Pair 8
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+
+Pair 9
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+
+Pair 10
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+
+Pair 11
+  A. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+  B. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+
+Pair 12
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+
+Pair 13
+  A. DEC-0309 (SHOULD; scope content:standing-transfer): Cancel the standing transfers of an account when it closes.
+  B. DEC-0327 (SHOULD; scope content:standing-transfer): Move a standing transfer to another of the customer's accounts instead of cancelling it.
+
+Pair 14
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+
+Pair 15
+  A. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 16
+  A. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 17
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 18
+  A. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+  B. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+
+Pair 19
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 20
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 21
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+
+Pair 22
+  A. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 23
+  A. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+  B. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+
+Pair 24
+  A. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 25
+  A. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 26
+  A. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 27
+  A. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+  B. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+
+Pair 28
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+
+Pair 29
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+
+Pair 30
+  A. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 31
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+
+Pair 32
+  A. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 33
+  A. DEC-0338 (MUST; scope action:delete, action:close-account): Confirm any action that removes saved data, such as a payee, a card or an account, in a dialog before it runs. Not: an action that runs at once with an undo message. Do: a modal or bottom sheet that names what will be removed, with the action and a way back.
+  B. DEC-0363 (SHOULD; scope component:list-item, flow:manage-payees, action:delete): Let actions on items in a list take effect at once, with an undo message. Not: a dialog for an action that can be reversed. Do: an alert-toast with an undo action that stays for ten seconds.
+
+Pair 34
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0352 (SHOULD; scope content:balance): Show a balance as one total, with no breakdown. Not: a balance split into its parts. Do: one amount component for the balance.
+
+Pair 35
+  A. DEC-0307 (SHOULD; scope content:receipt, action:share): Show every detail of the payment on a receipt.
+  B. DEC-0331 (SHOULD; scope action:share, content:receipt): Reveal as little as possible about the customer's account on anything they can share.
+
+Pair 36
+  A. DEC-0338 (MUST; scope action:delete, action:close-account): Confirm any action that removes saved data, such as a payee, a card or an account, in a dialog before it runs. Not: an action that runs at once with an undo message. Do: a modal or bottom sheet that names what will be removed, with the action and a way back.
+  B. DEC-0358 (SHOULD; scope action:close-account): Confirm the closing of an account with one tap on the confirm button of its dialog. Not: asking the customer to type a word or the account name to confirm. Do: a confirm button in the closing dialog, labelled with the action.
+
+Pair 37
+  A. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 38
+  A. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+  B. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+
+Pair 39
+  A. DEC-0336 (MUST; scope flow:add-payee, flow:send-money): Limit the first payment to a new payee to €100. Not: a first payment to a new payee above €100. Do: stop the amount at €100 and explain that the limit lifts after the first payment.
+  B. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+
+Pair 40
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 41
+  A. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+  B. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.
+
+Pair 42
+  A. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 43
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+
+Pair 44
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+
+Pair 45
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+
+Pair 46
+  A. DEC-0313 (MUST; scope content:balance, flow:close-account): When a balance is paid out, show the interest it includes on its own line, with its amount. Not: interest folded into a single total. Do: a separate row or amount for the interest, beside the total.
+  B. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+
+Pair 47
+  A. DEC-0317 (MUST; scope flow:send-money, content:fee): Show the fee before a payment is sent, even when it is zero. Not: leaving the fee out when there is none. Do: a fee line on the review screen, such as "Fee €0.00".
+  B. DEC-0366 (MUST; scope flow:add-payee, flow:send-money): Hold the first payment to a new payee for 24 hours before it is sent. Not: sending the first payment to a new payee at once. Do: tell the customer when the payment will be sent and let them cancel it until then.
+
+Pair 48
+  A. DEC-0355 (MUST; scope flow:send-money): Let a customer send any amount up to their available balance, unless they have set a lower limit themselves. Not: a limit the customer did not agree to. Do: accept any amount up to the available balance.
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 49
+  A. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 50
+  A. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+  B. DEC-0322 (MUST; scope flow:close-account, content:joint-account): Close a joint account only when every holder has agreed. Not: closing a joint account on one holder's request alone. Do: ask the other holders to agree, and close the account when they have.
+
+Pair 51
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0360 (MUST; scope flow:close-account): Let a customer close any account they hold in the app, on their own, at any time. Not: sending the customer to a branch or making the closure wait on someone else. Do: a closing flow the customer can finish alone, in one session.
+
+Pair 52
+  A. DEC-0321 (SHOULD; scope component:badge): Use badges only for counts and amounts.
+  B. DEC-0348 (SHOULD; scope component:badge): Mark a payee added in the last 30 days with a "New" badge beside the payee in the payment flow and on its receipt.
+
+Pair 53
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0343 (MAY; scope flow:close-account): During the savings campaign, the screen that confirms a closed savings account may open with the expressive card to celebrate a reached goal.
+
+Pair 54
+  A. DEC-0305 (SHOULD; scope flow:close-account, content:documents): Remove a closed account's documents from the app when it closes.
+  B. DEC-0341 (SHOULD; scope content:documents): Keep every document available in the app for six years.
+
+Pair 55
+  A. DEC-0329 (MUST; scope flow:send-money): Offer instant on every payment, including the first payment to a new payee, and deliver it to the payee within ten seconds. Not: accepting an instant payment and delaying it. Do: an instant option on every payment, shown as sent within seconds.
+  B. DEC-0364 (SHOULD; scope flow:send-money, content:fee): On the review screen, show only what the customer chose, the amount, the payee and the reference. Not: lines the customer did not choose, such as fees. Do: three rows, one for each choice.
+
+Pair 56
+  A. DEC-0316 (MUST; scope flow:close-account): Close an account on the day the customer asks. Not: a later closing date chosen by the bank. Do: close the account today and say so.
+  B. DEC-0345 (MUST; scope flow:close-account): Keep an account open until every payment into or out of it has settled. Not: closing an account while a payment is still on its way. Do: close the account when the last payment settles, and say when that will be.
+
+Pair 57
+  A. DEC-0311 (SHOULD; scope content:payee-name): Show a person's name only as the customer entered it.
+  B. DEC-0342 (SHOULD; scope content:payee-name): When a payee is added, show the name the payee's bank holds next to the name the customer typed.
+
+Pair 58
+  A. DEC-0315 (MUST; scope flow:send-money, flow:add-payee): Authorise the first payment to a new payee with a one-time code. Not: a payment to a new payee authorised by the session alone. Do: an otp-input step before the payment is sent.
+  B. DEC-0359 (SHOULD; scope flow:send-money): Send a payment from the review screen with one tap, with no step in between. Not: an extra screen or sheet between review and sent. Do: a filled button on the review screen that sends the payment.

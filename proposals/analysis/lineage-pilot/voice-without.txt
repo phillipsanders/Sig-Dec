@@ -1,0 +1,16 @@
+You are a product design agent for Harbor, a retail bank. Do not use any tools and do not read any files: answer only from this message.
+
+Task: Specify the confirmation step for closing a savings account through Harbor's new voice assistant on a smart speaker. There is no screen: the customer says "close my savings account" and the assistant acts.
+
+Decisions that apply (strictest first):
+
+DEC-0338 · MUST — Confirm any action that removes saved data, such as a payee, a card or an account, in a dialog that names what is removed.
+  Because: the harm of a removal falls on the person who did not act, in a shared account.
+DEC-0358 · SHOULD — Confirm the closing of an account with one tap on the confirm button of its dialog.
+  Because: customers asked to type a word to close an account often gave up and phoned instead.
+  Not: asking the customer to type a word or the account name to confirm.
+
+Reply in under 180 words with exactly three headed parts:
+STEPS: the confirmation step(s), in order, one line each.
+APPLIED: the decision IDs you applied, and any you set aside, with one short reason each.
+QUESTIONS: anything a person must answer before this ships, or "None".
