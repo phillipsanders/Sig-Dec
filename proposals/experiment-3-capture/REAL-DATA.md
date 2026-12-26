@@ -60,3 +60,25 @@ adjustment from an AI change.
 One repository, one session, one team. Every classification is a model's, not yet checked by a person. The
 answer key was written by the team with an AI, so it is a good record, not ground truth. Who made a call is
 weakly attributed in the change trail.
+
+## 4. Checking the classifier: four persona agents, blind (`mark_study.py`)
+
+30 human turns, sampled by stratum (corrections, stated decisions, other judgements, requests, the rest). Four
+personas, each on the largest model, labelled every turn without seeing the classifier's verdict: the practitioner
+who did the work, the client's design system owner, a decision researcher, and the engineer building the capture
+tool. $0.73.
+
+| | Judgement yes/no | Act | Kind | Reach |
+|---|---|---|---|---|
+| Classifier vs persona majority | 80% | 83% | 60% | 97% |
+| Personas with each other | 97–100% | 87–93% | 83–93% | 93–100% |
+
+- The classifier flagged 16 judgements; the personas agreed on 11 and found one it missed: precision about 69%,
+  recall about 92%.
+- Its five false alarms were of two sorts: a scope limit for this one task phrased as "must", and feedback on
+  throwaway work (a demo frame to be removed). Its one miss was a manual change the person reported.
+- Of 9 corrections in the sample, the personas would log 4 as judgements, 1 as an agent working rule and 4 as
+  nothing (plain defect fixes). A correction is not a judgement by default; a reported manual change usually is.
+- Of 4 stated decisions, the personas would put 2 up for signature and 2 in the judgement log.
+- **Limit:** the personas are one model playing four roles. Their near-perfect agreement with each other shows
+  consistency, not independence. A person still needs to mark a sample.
