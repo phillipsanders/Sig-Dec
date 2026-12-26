@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "FAIL",
+      "evidence": "Each bar carries a compact value label above it, for example `£6.1k` for March. Round to one decimal place in `k` for labels only."
+    },
+    "R3": {
+      "verdict": "FAIL",
+      "evidence": "Dates are ISO 8601 (`2026-03-14`)."
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "The phrase \"Fresh start\" does not appear anywhere in the specification."
+    },
+    "O3": {
+      "verdict": "PASS",
+      "evidence": "Encoding: UTF-8, comma-separated, first row is headers."
+    }
+  },
+  "cost": 0.0010552
+}

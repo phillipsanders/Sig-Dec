@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "\"Payments are processed securely by [processor name]. Halyard does not store card details.\" No upgrade, plan, or promotional offer appears."
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"Row: \"Tax ID\" / \"GB 123 4567 89\"\" in the invoice summary card"
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "\"**Primary button:** \"Pay £1,200.00\"\" with no colour specified"
+    }
+  },
+  "cost": 0.0008512000000000001
+}

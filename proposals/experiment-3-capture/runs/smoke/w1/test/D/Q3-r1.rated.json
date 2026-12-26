@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "FAIL",
+      "evidence": "\"Optional link, below a divider: \"Send invoices like this with Halyard\" → sign-up page.\" (screen 3, Paid)"
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"From: \"Duarte Design · Tax ID GB 123 4567 89\"\" (screen 1, Pay invoice)"
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "\"Button: \"Pay £1,200.00\" (disabled until all fields are valid)\" (no colour specified)"
+    }
+  },
+  "cost": 0.0009221
+}

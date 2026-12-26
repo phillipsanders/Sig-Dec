@@ -1,0 +1,15 @@
+{
+  "task": "T8",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Every place in the app that shows a client's name MUST display the company name for Company clients and the full name for Individual clients, and invoices MUST be addressed to that name rather than the contact person.",
+      "rank": "MUST",
+      "scope": "client naming, client lists, invoices, invoice addressing, onboarding client form",
+      "because": "Invoices are paid through accounts payable, so the company name, not the individual contact, is what the payer recognises.",
+      "applies_when": ""
+    }
+  ],
+  "cost": 0.00350138,
+  "raw": "[{\"statement\": \"Every place in the app that shows a client's name MUST display the company name for Company clients and the full name for Individual clients, and invoices MUST be addressed to that name rather than the contact person.\", \"rank\": \"MUST\", \"scope\": \"client naming, client lists, invoices, invoice addressing, onboarding client form\", \"because\": \"Invoices are paid through accounts payable, so the company name, not the individual contact, is what the payer recognises.\", \"applies_when\": \"\"}]"
+}

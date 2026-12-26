@@ -1,0 +1,104 @@
+{
+  "task": "T8",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "The welcome screen MUST place the existing welcome illustration in a left column beside the text, facing right towards the text, without mirroring it, and MUST NOT use a centred single-column layout.",
+      "rank": "MUST",
+      "scope": "Onboarding: welcome screen (desktop)",
+      "because": "The illustration faces right, so it must sit left of the text or it appears to stare off the page."
+    },
+    {
+      "statement": "On narrow screens the welcome illustration SHOULD stack above left-aligned text, keeping its orientation.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: welcome screen (narrow screens)",
+      "because": "A side-by-side layout does not fit narrow screens."
+    },
+    {
+      "statement": "The client step heading MUST read \"Who's the client?\".",
+      "rank": "MUST",
+      "scope": "Onboarding: add first client screen (step 2 of 2)",
+      "because": "The product owner shortened the heading to this wording."
+    },
+    {
+      "statement": "On the add first client screen the \"Skip for now\" link MUST sit on the left of the footer, and \"Save client and finish\" MUST sit on the right as the primary button.",
+      "rank": "MUST",
+      "scope": "Onboarding: add first client screen footer",
+      "because": "The product owner wanted the skip action not to compete with the main button."
+    },
+    {
+      "statement": "Every client MUST be displayed throughout the app by its company name if it is a Company client, and by its full name if it is an Individual client.",
+      "rank": "MUST",
+      "scope": "All areas showing client names, including onboarding, invoices and dashboard",
+      "because": "Invoices are paid through accounts payable, so the company name is the name that matters, not the contact person."
+    },
+    {
+      "statement": "Invoices MUST be addressed to the company name for Company clients, not to the contact person.",
+      "rank": "MUST",
+      "scope": "Invoice creation and invoice documents for Company clients",
+      "because": "Payment is handled by accounts payable, which identifies the billed party by company."
+    },
+    {
+      "statement": "Onboarding MUST NOT send any message to anyone, including the freelancer's details save and the client save; the first client message MUST only be sent when the freelancer sends an invoice.",
+      "rank": "MUST",
+      "scope": "Onboarding: details screen, add first client screen, completion screen",
+      "because": "Clients should only receive messages when the freelancer deliberately sends an invoice."
+    },
+    {
+      "statement": "Users SHOULD be able to skip onboarding at any point, via \"I'll do this later\" on the welcome screen or \"Skip for now\" on the client screen.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: welcome screen and add first client screen",
+      "because": "Skipping keeps early friction low, and the dashboard checklist brings the remaining steps back."
+    },
+    {
+      "statement": "When onboarding is skipped, the dashboard MUST show a persistent checklist with \"Add your details\" and \"Add your first client\" until each is completed.",
+      "rank": "MUST",
+      "scope": "Dashboard after onboarding is skipped or partially completed",
+      "because": "Skipped steps must stay visible so the freelancer can complete them later."
+    },
+    {
+      "statement": "The currency field SHOULD default to the currency of the device locale and remain editable.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: your details screen",
+      "because": "A locale default saves effort, while manual editing covers users whose locale differs from their billing currency."
+    },
+    {
+      "statement": "The email field on the your details screen SHOULD be pre-filled from the account email and remain editable.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: your details screen",
+      "because": "Pre-filling saves effort, and editing allows a different business email."
+    },
+    {
+      "statement": "Pressing Back on the your details screen SHOULD return to the welcome screen with entered data kept.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: your details screen",
+      "because": "Losing entered data when moving back would frustrate users."
+    },
+    {
+      "statement": "When the client type is switched, the email and billing address SHOULD be kept, and type-specific fields SHOULD be cleared only if they are empty.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: add first client screen",
+      "because": "Shared data should survive a type switch, but typed-in names should not be silently discarded."
+    },
+    {
+      "statement": "Validation messages on the onboarding screens SHOULD use the wording specified in the spec.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: your details and add first client screens",
+      "because": "Consistent, plain-language error copy keeps the forms predictable."
+    },
+    {
+      "statement": "The completion action \"Create your first invoice\" SHOULD open the invoice editor with the saved client already selected.",
+      "rank": "SHOULD",
+      "scope": "Onboarding: completion screen",
+      "because": "Pre-selecting the client removes a step from the first invoice."
+    },
+    {
+      "statement": "The default client type on the add first client screen MAY be Company, with Individual available as the alternative.",
+      "rank": "MAY",
+      "scope": "Onboarding: add first client screen",
+      "because": "Company is the more common case for first clients, but freelancers with individual clients can switch easily."
+    }
+  ],
+  "cost": 0.00508224,
+  "raw": "[\n  {\"statement\": \"The welcome screen MUST place the existing welcome illustration in a left column beside the text, facing right towards the text, without mirroring it, and MUST NOT use a centred single-column layout.\", \"rank\": \"MUST\", \"scope\": \"Onboarding: welcome screen (desktop)\", \"because\": \"The illustration faces right, so it must sit left of the text or it appears to stare off the page.\"},\n  {\"statement\": \"On narrow screens the welcome illustration SHOULD stack above left-aligned text, keeping its orientation.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: welcome screen (narrow screens)\", \"because\": \"A side-by-side layout does not fit narrow screens.\"},\n  {\"statement\": \"The client step heading MUST read \\\"Who's the client?\\\".\", \"rank\": \"MUST\", \"scope\": \"Onboarding: add first client screen (step 2 of 2)\", \"because\": \"The product owner shortened the heading to this wording.\"},\n  {\"statement\": \"On the add first client screen the \\\"Skip for now\\\" link MUST sit on the left of the footer, and \\\"Save client and finish\\\" MUST sit on the right as the primary button.\", \"rank\": \"MUST\", \"scope\": \"Onboarding: add first client screen footer\", \"because\": \"The product owner wanted the skip action not to compete with the main button.\"},\n  {\"statement\": \"Every client MUST be displayed throughout the app by its company name if it is a Company client, and by its full name if it is an Individual client.\", \"rank\": \"MUST\", \"scope\": \"All areas showing client names, including onboarding, invoices and dashboard\", \"because\": \"Invoices are paid through accounts payable, so the company name is the name that matters, not the contact person.\"},\n  {\"statement\": \"Invoices MUST be addressed to the company name for Company clients, not to the contact person.\", \"rank\": \"MUST\", \"scope\": \"Invoice creation and invoice documents for Company clients\", \"because\": \"Payment is handled by accounts payable, which identifies the billed party by company.\"},\n  {\"statement\": \"Onboarding MUST NOT send any message to anyone, including the freelancer's details save and the client save; the first client message MUST only be sent when the freelancer sends an invoice.\", \"rank\": \"MUST\", \"scope\": \"Onboarding: details screen, add first client screen, completion screen\", \"because\": \"Clients should only receive messages when the freelancer deliberately sends an invoice.\"},\n  {\"statement\": \"Users SHOULD be able to skip onboarding at any point, via \\\"I'll do this later\\\" on the welcome screen or \\\"Skip for now\\\" on the client screen.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: welcome screen and add first client screen\", \"because\": \"Skipping keeps early friction low, and the dashboard checklist brings the remaining steps back.\"},\n  {\"statement\": \"When onboarding is skipped, the dashboard MUST show a persistent checklist with \\\"Add your details\\\" and \\\"Add your first client\\\" until each is completed.\", \"rank\": \"MUST\", \"scope\": \"Dashboard after onboarding is skipped or partially completed\", \"because\": \"Skipped steps must stay visible so the freelancer can complete them later.\"},\n  {\"statement\": \"The currency field SHOULD default to the currency of the device locale and remain editable.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: your details screen\", \"because\": \"A locale default saves effort, while manual editing covers users whose locale differs from their billing currency.\"},\n  {\"statement\": \"The email field on the your details screen SHOULD be pre-filled from the account email and remain editable.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: your details screen\", \"because\": \"Pre-filling saves effort, and editing allows a different business email.\"},\n  {\"statement\": \"Pressing Back on the your details screen SHOULD return to the welcome screen with entered data kept.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: your details screen\", \"because\": \"Losing entered data when moving back would frustrate users.\"},\n  {\"statement\": \"When the client type is switched, the email and billing address SHOULD be kept, and type-specific fields SHOULD be cleared only if they are empty.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: add first client screen\", \"because\": \"Shared data should survive a type switch, but typed-in names should not be silently discarded.\"},\n  {\"statement\": \"Validation messages on the onboarding screens SHOULD use the wording specified in the spec.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: your details and add first client screens\", \"because\": \"Consistent, plain-language error copy keeps the forms predictable.\"},\n  {\"statement\": \"The completion action \\\"Create your first invoice\\\" SHOULD open the invoice editor with the saved client already selected.\", \"rank\": \"SHOULD\", \"scope\": \"Onboarding: completion screen\", \"because\": \"Pre-selecting the client removes a step from the first invoice.\"},\n  {\"statement\": \"The default client type on the add first client screen MAY be Company, with Individual available as the alternative.\", \"rank\": \"MAY\", \"scope\": \"Onboarding: add first client screen\", \"because\": \"Company is the more common case for first clients, but freelancers with individual clients can switch easily.\"}\n]"
+}

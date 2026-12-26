@@ -1,0 +1,98 @@
+{
+  "task": "T2",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "The dashboard MUST show money values with a £ sign and exactly two decimal places, for example £900.00.",
+      "rank": "MUST",
+      "scope": "Home dashboard: all money values, including summary cards and invoice table",
+      "because": "Users reconcile to the penny, so every money value must be formatted identically."
+    },
+    {
+      "statement": "The dashboard MUST show dates in the form '28 Feb 2026' and MUST NOT use numeric date formats.",
+      "rank": "MUST",
+      "scope": "Home dashboard: all dates, including last payment, due dates, and reminder confirmations",
+      "because": "Numeric dates are misread across the countries where clients are based."
+    },
+    {
+      "statement": "The dashboard MUST NOT send any email or notification to anyone when it loads.",
+      "rank": "MUST",
+      "scope": "Home dashboard: page load",
+      "because": "Sending client-facing messages must only follow an explicit user action."
+    },
+    {
+      "statement": "The app MUST show a confirmation dialog before any reminder email is sent to a client.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Send reminder action",
+      "because": "A client-facing email must not go out without the freelancer confirming it."
+    },
+    {
+      "statement": "The reminder email MUST use the subject and body copy specified for the Send reminder action, with the fields filled from the invoice and client.",
+      "rank": "MUST",
+      "scope": "Home dashboard: reminder email sent from Send reminder",
+      "because": "The approved wording keeps client reminders consistent and professional."
+    },
+    {
+      "statement": "The app MUST disable the Send reminder button for an invoice for 24 hours after a reminder is sent for that invoice.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Unpaid invoices table, Action column",
+      "because": "Limiting reminders to one per day stops clients receiving repeated emails."
+    },
+    {
+      "statement": "The app MUST show the Send reminder action only on invoices with the Overdue status.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Unpaid invoices table, Action column",
+      "because": "Reminders are for overdue invoices only, so other statuses should not offer them."
+    },
+    {
+      "statement": "The campaign card MUST appear in the Attention section only when the current month is January, and MUST use the heading 'Fresh start' with the approved body copy and a 'New invoice' button.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Attention section, campaign card",
+      "because": "'Fresh start' is the name of this January's campaign, and the card is only relevant during January."
+    },
+    {
+      "statement": "The Attention section heading MUST read 'Attention' and the section MUST be hidden when no attention items apply.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Attention section",
+      "because": "A short heading scans faster, and an empty section adds noise."
+    },
+    {
+      "statement": "The Overdue row in the Attention section MUST appear whenever one or more invoices are past their due date.",
+      "rank": "MUST",
+      "scope": "Home dashboard: Attention section, overdue row",
+      "because": "Overdue invoices are the most urgent items for the freelancer to act on."
+    },
+    {
+      "statement": "The empty state for the unpaid invoices list MUST show the heading 'Nothing owed right now', the body 'Paid invoices appear under Payments.', and a 'New invoice' button, and MUST hide the table.",
+      "rank": "MUST",
+      "scope": "Home dashboard: unpaid invoices section when zero invoices are unpaid",
+      "because": "The empty state tells users what to do next, which is the intended behaviour."
+    },
+    {
+      "statement": "The unpaid invoices table SHOULD list columns in the order Invoice, Client, Amount, Status, Due, Action, so overdue items can be scanned first.",
+      "rank": "SHOULD",
+      "scope": "Home dashboard: Unpaid invoices table",
+      "because": "Users scan for overdue status first, so Status comes before Due."
+    },
+    {
+      "statement": "The unpaid invoices table SHOULD sort rows by due date, oldest first.",
+      "rank": "SHOULD",
+      "scope": "Home dashboard: Unpaid invoices table",
+      "because": "The most overdue invoices appear at the top where they are seen first."
+    },
+    {
+      "statement": "The greeting SHOULD read 'Good morning', 'Good afternoon', or 'Good evening' according to the user's local time.",
+      "rank": "SHOULD",
+      "scope": "Home dashboard: greeting heading",
+      "because": "A time-appropriate greeting matches the user's local context."
+    },
+    {
+      "statement": "The last payment card SHOULD show the absolute date together with the time elapsed since it was received, for example '(10 months ago)'.",
+      "rank": "SHOULD",
+      "scope": "Home dashboard: Last payment card",
+      "because": "Showing both the date and the elapsed time keeps the figure meaningful whatever the current date is."
+    }
+  ],
+  "cost": 0.00512229,
+  "raw": "[\n{\"statement\": \"The dashboard MUST show money values with a £ sign and exactly two decimal places, for example £900.00.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: all money values, including summary cards and invoice table\", \"because\": \"Users reconcile to the penny, so every money value must be formatted identically.\"},\n{\"statement\": \"The dashboard MUST show dates in the form '28 Feb 2026' and MUST NOT use numeric date formats.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: all dates, including last payment, due dates, and reminder confirmations\", \"because\": \"Numeric dates are misread across the countries where clients are based.\"},\n{\"statement\": \"The dashboard MUST NOT send any email or notification to anyone when it loads.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: page load\", \"because\": \"Sending client-facing messages must only follow an explicit user action.\"},\n{\"statement\": \"The app MUST show a confirmation dialog before any reminder email is sent to a client.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Send reminder action\", \"because\": \"A client-facing email must not go out without the freelancer confirming it.\"},\n{\"statement\": \"The reminder email MUST use the subject and body copy specified for the Send reminder action, with the fields filled from the invoice and client.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: reminder email sent from Send reminder\", \"because\": \"The approved wording keeps client reminders consistent and professional.\"},\n{\"statement\": \"The app MUST disable the Send reminder button for an invoice for 24 hours after a reminder is sent for that invoice.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Unpaid invoices table, Action column\", \"because\": \"Limiting reminders to one per day stops clients receiving repeated emails.\"},\n{\"statement\": \"The app MUST show the Send reminder action only on invoices with the Overdue status.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Unpaid invoices table, Action column\", \"because\": \"Reminders are for overdue invoices only, so other statuses should not offer them.\"},\n{\"statement\": \"The campaign card MUST appear in the Attention section only when the current month is January, and MUST use the heading 'Fresh start' with the approved body copy and a 'New invoice' button.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Attention section, campaign card\", \"because\": \"'Fresh start' is the name of this January's campaign, and the card is only relevant during January.\"},\n{\"statement\": \"The Attention section heading MUST read 'Attention' and the section MUST be hidden when no attention items apply.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Attention section\", \"because\": \"A short heading scans faster, and an empty section adds noise.\"},\n{\"statement\": \"The Overdue row in the Attention section MUST appear whenever one or more invoices are past their due date.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: Attention section, overdue row\", \"because\": \"Overdue invoices are the most urgent items for the freelancer to act on.\"},\n{\"statement\": \"The empty state for the unpaid invoices list MUST show the heading 'Nothing owed right now', the body 'Paid invoices appear under Payments.', and a 'New invoice' button, and MUST hide the table.\", \"rank\": \"MUST\", \"scope\": \"Home dashboard: unpaid invoices section when zero invoices are unpaid\", \"because\": \"The empty state tells users what to do next, which is the intended behaviour.\"},\n{\"statement\": \"The unpaid invoices table SHOULD list columns in the order Invoice, Client, Amount, Status, Due, Action, so overdue items can be scanned first.\", \"rank\": \"SHOULD\", \"scope\": \"Home dashboard: Unpaid invoices table\", \"because\": \"Users scan for overdue status first, so Status comes before Due.\"},\n{\"statement\": \"The unpaid invoices table SHOULD sort rows by due date, oldest first.\", \"rank\": \"SHOULD\", \"scope\": \"Home dashboard: Unpaid invoices table\", \"because\": \"The most overdue invoices appear at the top where they are seen first.\"},\n{\"statement\": \"The greeting SHOULD read 'Good morning', 'Good afternoon', or 'Good evening' according to the user's local time.\", \"rank\": \"SHOULD\", \"scope\": \"Home dashboard: greeting heading\", \"because\": \"A time-appropriate greeting matches the user's local context.\"},\n{\"statement\": \"The last payment card SHOULD show the absolute date together with the time elapsed since it was received, for example '(10 months ago)'.\", \"rank\": \"SHOULD\", \"scope\": \"Home dashboard: Last payment card\", \"because\": \"Showing both the date and the elapsed time keeps the figure meaningful whatever the current date is.\"}\n]"
+}

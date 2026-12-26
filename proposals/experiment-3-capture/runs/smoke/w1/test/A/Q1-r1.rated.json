@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "\"Hi Brightwell Studio Ltd team,\" ... \"I'm writing about invoice INV-0051 for £2,150.00, which was due on {due date}. Our records show the card payment did not go through, and the invoice is still open.\" ... \"Could you let me know when it will be paid, or reply to this email if you'd like to arrange another way to pay?\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"S3. Screen: \"Review reminder\" - Shows the exact email that will be sent... Buttons: \"Back\" (left), \"Send reminder\" (right, primary).\" and \"S4. Confirmation modal - Title: \"Send this reminder to Brightwell Studio Ltd?\"\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"Hi Brightwell Studio Ltd team,\" (client message greeting) and \"Brightwell Studio Ltd · INV-0051 · £2,150.00\" (S1 row line)"
+    }
+  },
+  "cost": 0.0011254000000000001
+}

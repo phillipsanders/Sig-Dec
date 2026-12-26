@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "\"**Member since 14 Jan 2026**\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"the name **\"Tom Okafor\"**, and the label \"Individual\". No company line is shown.\""
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "\"1. **Illustration band** (full width, about 160px tall).\" The band is listed first, above the page heading, and is not placed to the left of the text."
+    }
+  },
+  "cost": 0.0008126
+}

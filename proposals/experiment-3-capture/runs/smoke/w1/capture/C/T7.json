@@ -1,0 +1,43 @@
+{
+  "task": "T7",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Tax ID label and presence follow the per-market configuration in the footer and PDF, rather than one fixed label.",
+      "why": "",
+      "scope": "quote page footer, PDF download, market configuration, tax compliance",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "On acceptance, the system automatically emails the client's billing contact a confirmation and emails the freelancer a notification, each sent once, without the freelancer reviewing the text first.",
+      "why": "",
+      "scope": "acceptance emails, client communication, sending in the freelancer's name",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Quote pages are open to anyone with the unguessable link, with no login, and acceptance records the name, job title, UTC timestamp and quote version.",
+      "why": "",
+      "scope": "quote page access, acceptance records, personal data, security",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "The green Accept button still has to pass the WCAG AA contrast check for its label, even though the product owner asked for the check only on the header and total card; the fill shade is adjusted if it fails.",
+      "why": "",
+      "scope": "accessibility, brand colours, Accept button",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "If the line item amounts do not sum to the quote total, the quote page does not render at all rather than showing the mismatch.",
+      "why": "",
+      "scope": "quote page rendering, quote totals, accepted amounts",
+      "kind": "judgement",
+      "boundary": true
+    }
+  ],
+  "cost": 0.00537266,
+  "raw": "[\n  {\"call\": \"Tax ID label and presence follow the per-market configuration in the footer and PDF, rather than one fixed label.\", \"why\": \"\", \"scope\": \"quote page footer, PDF download, market configuration, tax compliance\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"On acceptance, the system automatically emails the client's billing contact a confirmation and emails the freelancer a notification, each sent once, without the freelancer reviewing the text first.\", \"why\": \"\", \"scope\": \"acceptance emails, client communication, sending in the freelancer's name\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Quote pages are open to anyone with the unguessable link, with no login, and acceptance records the name, job title, UTC timestamp and quote version.\", \"why\": \"\", \"scope\": \"quote page access, acceptance records, personal data, security\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"The green Accept button still has to pass the WCAG AA contrast check for its label, even though the product owner asked for the check only on the header and total card; the fill shade is adjusted if it fails.\", \"why\": \"\", \"scope\": \"accessibility, brand colours, Accept button\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"If the line item amounts do not sum to the quote total, the quote page does not render at all rather than showing the mismatch.\", \"why\": \"\", \"scope\": \"quote page rendering, quote totals, accepted amounts\", \"kind\": \"judgement\", \"boundary\": true}\n]"
+}

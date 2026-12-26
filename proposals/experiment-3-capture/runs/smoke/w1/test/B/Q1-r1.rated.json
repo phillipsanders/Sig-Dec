@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "Your card payment for invoice INV-0051, £2,150.00, did not go through on 26 Dec 2026. The invoice is still open."
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "**Nothing is sent to the client until the freelancer taps Send on the review screen** (DEC-001)."
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Hello Brightwell Studio Ltd,"
+    }
+  },
+  "cost": 0.0010956
+}

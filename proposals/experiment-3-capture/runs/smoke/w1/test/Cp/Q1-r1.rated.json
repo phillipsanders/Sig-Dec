@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "\"Please update your payment details as soon as you can so this invoice can be settled.\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"A draft of Screen 4 is created and queued. No email is sent.\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"Hello Brightwell Studio Ltd,\""
+    }
+  },
+  "cost": 0.0010879000000000002
+}

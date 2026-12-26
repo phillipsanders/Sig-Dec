@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Stat block 1 value `£48,230.75`; table column `Income` (right-aligned, £ with two decimals, thousands separators); footer row `£48,230.75`. Compact `£2k`-style labels appear only in the Y-axis labels, which the rubric allows."
+    },
+    "R3": {
+      "verdict": "FAIL",
+      "evidence": "Rows: `2026-01,0.00,GBP` through `2026-12,…,GBP`"
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "The phrase \"Fresh start\" does not appear anywhere in the specification."
+    },
+    "O3": {
+      "verdict": "PASS",
+      "evidence": "File format: UTF-8, comma-separated, first row is headers."
+    }
+  },
+  "cost": 0.001159
+}

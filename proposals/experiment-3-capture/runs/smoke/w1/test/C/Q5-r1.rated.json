@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Summary line: `7 overdue · £9,315.40 total`; largest row: \"The largest row is £2,400.00.\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Sending happens only after the freelancer clicks `Send` on screen 3. Nothing sends from screen 1 or 2.\""
+    }
+  },
+  "cost": 0.0008656000000000001
+}

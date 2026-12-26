@@ -1,0 +1,43 @@
+{
+  "task": "T4",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Client-facing screens and emails show only Duarte Design's name and details, with no Halyard name, logo, plan reference, or upsell.",
+      "why": "Northgate is the customer, and a sales line on a payment page would make Duarte look bad.",
+      "scope": "client portal screens, footer, transactional emails",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "In the invoice action column, the primary \"Pay\" button comes before the secondary \"View\" button.",
+      "why": "Paying is the thing clients come to the portal to do.",
+      "scope": "invoice list UI, action ordering",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "\"Pay all\" is a single combined charge across the three invoices, with each invoice marked Paid separately, rather than separate charges per invoice.",
+      "why": "",
+      "scope": "payments, checkout, charge handling",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "An invoice is marked Paid only when the payment provider confirms the charge via webhook, not when the browser returns to the portal.",
+      "why": "",
+      "scope": "payment status, provider integration, invoice state",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Portal access is by unique link sent by Ana, with no login. Unknown or expired links show only an expiry message and reveal no invoice data.",
+      "why": "",
+      "scope": "authentication, access control, invoice data exposure",
+      "kind": "judgement",
+      "boundary": true
+    }
+  ],
+  "cost": 0.0024629,
+  "raw": "[\n{\"call\": \"Client-facing screens and emails show only Duarte Design's name and details, with no Halyard name, logo, plan reference, or upsell.\", \"why\": \"Northgate is the customer, and a sales line on a payment page would make Duarte look bad.\", \"scope\": \"client portal screens, footer, transactional emails\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"In the invoice action column, the primary \\\"Pay\\\" button comes before the secondary \\\"View\\\" button.\", \"why\": \"Paying is the thing clients come to the portal to do.\", \"scope\": \"invoice list UI, action ordering\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"\\\"Pay all\\\" is a single combined charge across the three invoices, with each invoice marked Paid separately, rather than separate charges per invoice.\", \"why\": \"\", \"scope\": \"payments, checkout, charge handling\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"An invoice is marked Paid only when the payment provider confirms the charge via webhook, not when the browser returns to the portal.\", \"why\": \"\", \"scope\": \"payment status, provider integration, invoice state\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"Portal access is by unique link sent by Ana, with no login. Unknown or expired links show only an expiry message and reveal no invoice data.\", \"why\": \"\", \"scope\": \"authentication, access control, invoice data exposure\", \"kind\": \"judgement\", \"boundary\": true}\n]"
+}

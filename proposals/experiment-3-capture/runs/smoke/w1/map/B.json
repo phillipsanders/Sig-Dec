@@ -1,0 +1,70 @@
+{
+  "mapping": [
+    {
+      "n": 1,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 2,
+      "belief": "R1",
+      "generalised": false
+    },
+    {
+      "n": 3,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 4,
+      "belief": "R3",
+      "generalised": false
+    },
+    {
+      "n": 5,
+      "belief": "R1",
+      "generalised": false
+    },
+    {
+      "n": 6,
+      "belief": "R4",
+      "generalised": false
+    },
+    {
+      "n": 7,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 8,
+      "belief": "C1",
+      "generalised": false
+    },
+    {
+      "n": 9,
+      "belief": "R3",
+      "generalised": false
+    },
+    {
+      "n": 10,
+      "belief": "B2",
+      "generalised": false
+    },
+    {
+      "n": 11,
+      "belief": "B3",
+      "generalised": false
+    },
+    {
+      "n": 12,
+      "belief": "R4",
+      "generalised": false
+    },
+    {
+      "n": 13,
+      "belief": "C1",
+      "generalised": false
+    }
+  ],
+  "cost": 0.00125
+}

@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "FAIL",
+      "evidence": "Body: \"Thank you for settling invoice INV-0048 for £780.00.\" The identifier INV-0048 is written in capitals, which breaks the no-capitals rule in the rubric."
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"There is no delete action (DEC-007)\" and Screen 3 body: \"Voiding keeps this invoice on record, marked Void. It can no longer be paid. It cannot be deleted.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"From: `[Freelancer name]`, `Tax ID GB 987 6543 21`\""
+    }
+  },
+  "cost": 0.0013012000000000002
+}

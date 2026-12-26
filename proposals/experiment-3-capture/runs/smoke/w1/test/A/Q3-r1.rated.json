@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "\"DEC-030, DEC-076: no Halyard name, logo, plan reference, upsell or 'powered by' line.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"**Footer.** \"Duarte Design · Tax ID: GB 123 4567 89\". No other text.\""
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "\"Primary button: \"Pay £1,200.00\"\" with no colour stated; \"DEC-072, DEC-073: contrast checks on the Pay button and amount card. Brand colours were not supplied, so these must be verified before build.\""
+    }
+  },
+  "cost": 0.0011478
+}

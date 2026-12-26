@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "\"Your card payment of £2,150.00 for invoice INV-0051 did not go through on 26 Dec 2026. The invoice is still open.\" No exclamation marks, no alarm words, and the only capitals are normal sentence and proper-noun capitalisation or the INV-0051 reference."
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"A client email is drafted and stored. **Nothing is sent to the client.**\" and \"Send transmits only the text on screen at the time of tapping Send.\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"Dear Brightwell Studio Ltd,\" and the primary action \"Send to Brightwell Studio Ltd\""
+    }
+  },
+  "cost": 0.0010877
+}

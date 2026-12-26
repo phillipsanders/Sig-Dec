@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Value: **£48,230.75** (summary); \"Total,\"£48,230.75\"\" (CSV total row); \"March 2026, £6,120.00\""
+    },
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "\"Generated 26 Dec 2026\"; \"Dates in the file are written with month names, for example 26 Dec 2026.\""
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "No occurrence of \"Fresh start\"; the screen title is \"Income report\" and the export title is \"Export income report 2026\"."
+    },
+    "O3": {
+      "verdict": "PASS",
+      "evidence": "Header row: `Month,Income`; amount fields are quoted \"so the thousands separator does not break columns\", so the CSV uses commas."
+    }
+  },
+  "cost": 0.0009454000000000001
+}

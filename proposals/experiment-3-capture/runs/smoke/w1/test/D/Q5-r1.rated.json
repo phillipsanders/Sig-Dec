@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Summary: \"7 invoices · £9,315.40 overdue\"; row example: \"Row for the largest invoice shows '£2,400.00'\"; body: \"Amount: £2,400.00\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "Screen 2 shows \"one card per selected invoice\" with full body \"(shown in full, not truncated)\"; \"Confirmation sheet (opens on tap, DEC-001)\" lists \"the 7 company names and addresses, one per line\"; \"Sending happens only after the user taps 'Send 7 reminders' in the confirmation sheet.\""
+    }
+  },
+  "cost": 0.00091
+}

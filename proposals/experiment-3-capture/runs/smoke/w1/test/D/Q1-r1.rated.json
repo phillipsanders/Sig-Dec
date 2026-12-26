@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "\"Hello Brightwell Studio Ltd, We weren't able to take the card payment for invoice INV-0051 for £2,150.00. The bank didn't accept the payment.\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Send this email?\" ... \"Buttons: Send email (primary) · Don't send (secondary)\" ... \"Nothing is sent on a timer.\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"Hello Brightwell Studio Ltd,\""
+    }
+  },
+  "cost": 0.0010314
+}

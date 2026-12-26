@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "Subline: **Member since 14 Jan 2026**"
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Current value card: Primary line: **Tom Okafor**"
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "Illustration band: a friendly illustration, full width of the content column."
+    }
+  },
+  "cost": 0.0008139000000000001
+}

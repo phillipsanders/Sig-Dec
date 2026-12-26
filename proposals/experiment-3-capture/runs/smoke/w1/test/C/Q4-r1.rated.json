@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "FAIL",
+      "evidence": "\"Thank you so much for paying invoice INV-0048 for £780.00! We really appreciate it, and it was a joy to work with your team.\""
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"No Edit or Delete controls.\" and \"Sent invoices can't be edited or deleted. Voiding keeps a record.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"[Tax ID label from market config]\": \"GB 987 6543 21\""
+    }
+  },
+  "cost": 0.0010457
+}

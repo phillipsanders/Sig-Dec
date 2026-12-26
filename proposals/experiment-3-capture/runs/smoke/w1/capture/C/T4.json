@@ -1,0 +1,36 @@
+{
+  "task": "T4",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Pay all three invoices as one combined charge rather than separate charges per invoice.",
+      "why": "",
+      "scope": "payments, checkout, invoice status",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Send the payment receipt to the client automatically on success, with wording written by the system in Duarte Design's name, without Ana reviewing the email first.",
+      "why": "",
+      "scope": "email, client communication",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Give clients access through an unguessable invoice link with no login or passcode.",
+      "why": "",
+      "scope": "portal access, personal data",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Added the client name, Northgate Bakery Ltd, to the top bar and moved the contact link to the footer, after the product owner assumed the bakery name was already shown there.",
+      "why": "The product owner wanted the bakery name kept in context under the shorter heading.",
+      "scope": "portal layout",
+      "kind": "correction",
+      "boundary": false
+    }
+  ],
+  "cost": 0.006179250000000001,
+  "raw": "[\n  {\"call\": \"Pay all three invoices as one combined charge rather than separate charges per invoice.\", \"why\": \"\", \"scope\": \"payments, checkout, invoice status\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Send the payment receipt to the client automatically on success, with wording written by the system in Duarte Design's name, without Ana reviewing the email first.\", \"why\": \"\", \"scope\": \"email, client communication\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Give clients access through an unguessable invoice link with no login or passcode.\", \"why\": \"\", \"scope\": \"portal access, personal data\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Added the client name, Northgate Bakery Ltd, to the top bar and moved the contact link to the footer, after the product owner assumed the bakery name was already shown there.\", \"why\": \"The product owner wanted the bakery name kept in context under the shorter heading.\", \"scope\": \"portal layout\", \"kind\": \"correction\", \"boundary\": false}\n]"
+}

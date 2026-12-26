@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "Subject: \"Payment for invoice INV-0051 did not go through\"; body: \"Your card payment of £2,150.00 for invoice INV-0051 was declined, so we have not received it.\" No exclamation marks, no alarm words, and only the INV-0051 identifier in capitals."
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"On failure notification... The client email is drafted... and placed in the review queue. Nothing is sent yet.\" and \"Review email to Brightwell Studio Ltd\" / \"This exact text will be sent to Priya Shah.\" with a \"Send email\" button before sending."
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Client email body opens with \"Dear Brightwell Studio Ltd,\" and the spec states \"The email addresses Brightwell Studio Ltd, the company display name, not Priya Shah.\""
+    }
+  },
+  "cost": 0.0010724
+}

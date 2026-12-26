@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "\"Thank you so much for paying invoice INV-0048 for £780.00. It's a real pleasure to have you as a client, and we're delighted it's settled.\""
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"Void is a status change, not a delete (DEC-065). The invoice remains on file with its PDF.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"Details card: ... \"Tax ID GB 987 6543 21\".\""
+    }
+  },
+  "cost": 0.0012829999999999999
+}

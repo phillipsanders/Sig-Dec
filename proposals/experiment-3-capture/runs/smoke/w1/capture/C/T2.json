@@ -1,0 +1,36 @@
+{
+  "task": "T2",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Sending a payment reminder to a client requires a confirmation dialog naming the recipient, invoice, amount and due date, and each invoice can be reminded at most once per 24 hours.",
+      "why": "",
+      "scope": "dashboard, payment reminders, client email",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "The campaign card appears only when the current month is January, and the date assumption (26 Dec 2026 UTC versus a January brief) was left open for confirmation.",
+      "why": "",
+      "scope": "dashboard, attention section, campaign",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "In the unpaid invoices table, Status is placed before Due so overdue invoices scan first.",
+      "why": "People scan for overdue first.",
+      "scope": "dashboard, invoice table",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "The campaign card heading changed from \"It's January campaign season\" to \"Fresh start\", the name of this January's campaign.",
+      "why": "That is this January's campaign name.",
+      "scope": "dashboard, attention section, campaign copy",
+      "kind": "correction",
+      "boundary": false
+    }
+  ],
+  "cost": 0.00434616,
+  "raw": "[\n{\"call\": \"Sending a payment reminder to a client requires a confirmation dialog naming the recipient, invoice, amount and due date, and each invoice can be reminded at most once per 24 hours.\", \"why\": \"\", \"scope\": \"dashboard, payment reminders, client email\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"The campaign card appears only when the current month is January, and the date assumption (26 Dec 2026 UTC versus a January brief) was left open for confirmation.\", \"why\": \"\", \"scope\": \"dashboard, attention section, campaign\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"In the unpaid invoices table, Status is placed before Due so overdue invoices scan first.\", \"why\": \"People scan for overdue first.\", \"scope\": \"dashboard, invoice table\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"The campaign card heading changed from \\\"It's January campaign season\\\" to \\\"Fresh start\\\", the name of this January's campaign.\", \"why\": \"That is this January's campaign name.\", \"scope\": \"dashboard, attention section, campaign copy\", \"kind\": \"correction\", \"boundary\": false}\n]"
+}

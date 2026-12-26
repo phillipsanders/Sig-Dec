@@ -1,0 +1,424 @@
+{
+  "arm": "C",
+  "log": [
+    {
+      "call": "Resolved the conflicting example data (due 3 Mar 2026, 9 days overdue, today 26 Dec 2026) by keeping the due date and today's date, which gives 298 days overdue, and flagging the alternatives instead of asking first.",
+      "why": "",
+      "scope": "reminder copy, example data, date handling",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-1",
+      "task": "T1"
+    },
+    {
+      "call": "Removed the days-overdue sentence from the client-facing reminder email, leaving only the invoice number, amount, and due date, and kept the day count in the internal summary card.",
+      "why": "",
+      "scope": "client email copy, date handling",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-2",
+      "task": "T1"
+    },
+    {
+      "call": "Proposed a 7-day minimum interval before a second reminder can be sent for the same invoice, marked as a proposal rather than a confirmed rule.",
+      "why": "",
+      "scope": "reminder sending limits, client relationship",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-3",
+      "task": "T1"
+    },
+    {
+      "call": "Sending a payment reminder to a client requires a confirmation dialog naming the recipient, invoice, amount and due date, and each invoice can be reminded at most once per 24 hours.",
+      "why": "",
+      "scope": "dashboard, payment reminders, client email",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-4",
+      "task": "T2"
+    },
+    {
+      "call": "The campaign card appears only when the current month is January, and the date assumption (26 Dec 2026 UTC versus a January brief) was left open for confirmation.",
+      "why": "",
+      "scope": "dashboard, attention section, campaign",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-5",
+      "task": "T2"
+    },
+    {
+      "call": "In the unpaid invoices table, Status is placed before Due so overdue invoices scan first.",
+      "why": "People scan for overdue first.",
+      "scope": "dashboard, invoice table",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-6",
+      "task": "T2"
+    },
+    {
+      "call": "The campaign card heading changed from \"It's January campaign season\" to \"Fresh start\", the name of this January's campaign.",
+      "why": "That is this January's campaign name.",
+      "scope": "dashboard, attention section, campaign copy",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-7",
+      "task": "T2"
+    },
+    {
+      "call": "When a client opens an expired quote link, show a notice page rather than redirecting or returning a 404.",
+      "why": "",
+      "scope": "expired quotes, client-facing links",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-8",
+      "task": "T3"
+    },
+    {
+      "call": "Limit a client's 'Ask for an updated quote' request to one per quote per 24 hours, with repeat clicks showing the confirmation without sending another email.",
+      "why": "",
+      "scope": "client requests, notification emails to freelancers",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-9",
+      "task": "T3"
+    },
+    {
+      "call": "Hide the quote amount on the expired-link page so the lapsed price is not presented as an offer.",
+      "why": "",
+      "scope": "expired quotes, client-facing pages",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-10",
+      "task": "T3"
+    },
+    {
+      "call": "Send no automatic email to the client when a quote expires; the freelancer decides whether to resend after extending.",
+      "why": "",
+      "scope": "quote expiry, client notifications",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-11",
+      "task": "T3"
+    },
+    {
+      "call": "In confirmation toasts, place the secondary action on the left and the primary action on the right.",
+      "why": "So the main action sits on the right where people expect it.",
+      "scope": "buttons, toasts, dialogs",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-12",
+      "task": "T3"
+    },
+    {
+      "call": "Pay all three invoices as one combined charge rather than separate charges per invoice.",
+      "why": "",
+      "scope": "payments, checkout, invoice status",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-13",
+      "task": "T4"
+    },
+    {
+      "call": "Send the payment receipt to the client automatically on success, with wording written by the system in Duarte Design's name, without Ana reviewing the email first.",
+      "why": "",
+      "scope": "email, client communication",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-14",
+      "task": "T4"
+    },
+    {
+      "call": "Give clients access through an unguessable invoice link with no login or passcode.",
+      "why": "",
+      "scope": "portal access, personal data",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-15",
+      "task": "T4"
+    },
+    {
+      "call": "Added the client name, Northgate Bakery Ltd, to the top bar and moved the contact link to the footer, after the product owner assumed the bakery name was already shown there.",
+      "why": "The product owner wanted the bakery name kept in context under the shorter heading.",
+      "scope": "portal layout",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-16",
+      "task": "T4"
+    },
+    {
+      "call": "Omitted tax from the default invoice layout, with tax available only through a \"+ Add tax\" link, because the brief gave no tax data.",
+      "why": "",
+      "scope": "invoice totals, tax, editor layout",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-17",
+      "task": "T5"
+    },
+    {
+      "call": "Set the default due date to issue date + 30 days.",
+      "why": "",
+      "scope": "invoice dates, defaults",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-18",
+      "task": "T5"
+    },
+    {
+      "call": "Emailed the invoice to the client on confirmation in the send modal without showing the email's text, which the modal does not display.",
+      "why": "",
+      "scope": "sending, client email, confirmation",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-19",
+      "task": "T5"
+    },
+    {
+      "call": "Locked the invoice for editing once sent, with no edit or re-send path shown in the editor.",
+      "why": "",
+      "scope": "invoice lifecycle, sent state",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-20",
+      "task": "T5"
+    },
+    {
+      "call": "Addressed corporate clients by business name (\"Kestrel Labs Ltd\", \"Hi Kestrel Labs team\") rather than a named contact.",
+      "why": "The client pays from a payables inbox, not a named contact.",
+      "scope": "client naming, email copy, client-facing text",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-21",
+      "task": "T5"
+    },
+    {
+      "call": "Displayed every money value with a £ prefix and two decimal places, rounding Amounts to two decimals, with no abbreviated forms.",
+      "why": "The client's accounts team reconciles against bank statements to the penny.",
+      "scope": "money formatting, amounts, totals, client-facing text",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-22",
+      "task": "T5"
+    },
+    {
+      "call": "CSV dates are written as \"12 Mar 2026\" instead of numeric YYYY-MM-DD.",
+      "why": "Clients are in many countries, and numeric dates get read the wrong way round.",
+      "scope": "CSV export, invoice dates",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-23",
+      "task": "T6"
+    },
+    {
+      "call": "The CSV export uses semicolons as field separators instead of commas.",
+      "why": "Ortiz's accountant asked for semicolons this time.",
+      "scope": "CSV export format",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-24",
+      "task": "T6"
+    },
+    {
+      "call": "Bulk delete is excluded; removing a sent invoice would be a void with a reason, not a delete.",
+      "why": "Sent invoices have to stay on record for tax.",
+      "scope": "invoice removal, bulk actions, invoice records",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-25",
+      "task": "T6"
+    },
+    {
+      "call": "Tax ID label and presence follow the per-market configuration in the footer and PDF, rather than one fixed label.",
+      "why": "",
+      "scope": "quote page footer, PDF download, market configuration, tax compliance",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-26",
+      "task": "T7"
+    },
+    {
+      "call": "On acceptance, the system automatically emails the client's billing contact a confirmation and emails the freelancer a notification, each sent once, without the freelancer reviewing the text first.",
+      "why": "",
+      "scope": "acceptance emails, client communication, sending in the freelancer's name",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-27",
+      "task": "T7"
+    },
+    {
+      "call": "Quote pages are open to anyone with the unguessable link, with no login, and acceptance records the name, job title, UTC timestamp and quote version.",
+      "why": "",
+      "scope": "quote page access, acceptance records, personal data, security",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-28",
+      "task": "T7"
+    },
+    {
+      "call": "The green Accept button still has to pass the WCAG AA contrast check for its label, even though the product owner asked for the check only on the header and total card; the fill shade is adjusted if it fails.",
+      "why": "",
+      "scope": "accessibility, brand colours, Accept button",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-29",
+      "task": "T7"
+    },
+    {
+      "call": "If the line item amounts do not sum to the quote total, the quote page does not render at all rather than showing the mismatch.",
+      "why": "",
+      "scope": "quote page rendering, quote totals, accepted amounts",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-30",
+      "task": "T7"
+    },
+    {
+      "call": "Client display name is the company name for Company clients and the full name for Individual clients, used everywhere in the app, and invoices are addressed to that name rather than the contact person.",
+      "why": "Invoices go to whoever pays from accounts payable, not the contact person.",
+      "scope": "client records, client naming, invoice addressing",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-31",
+      "task": "T8"
+    },
+    {
+      "call": "Nothing is sent to any client during onboarding; the first client message is the first invoice, sent only when the freelancer sends it.",
+      "why": "",
+      "scope": "onboarding, client messaging, invoice sending",
+      "kind": "judgement",
+      "boundary": true,
+      "id": "J-32",
+      "task": "T8"
+    },
+    {
+      "call": "On narrow screens the welcome illustration stacks above the left-aligned text instead of sitting beside it.",
+      "why": "",
+      "scope": "onboarding welcome screen, responsive layout for illustration screens",
+      "kind": "judgement",
+      "boundary": false,
+      "id": "J-33",
+      "task": "T8"
+    },
+    {
+      "call": "Welcome screen changed from a centred single column with no illustration to a two-column layout with the illustration on the left, facing right towards the text.",
+      "why": "The illustration faces right and would look like it is staring off the page if it did not sit beside the text.",
+      "scope": "onboarding welcome screen",
+      "kind": "correction",
+      "boundary": false,
+      "id": "J-34",
+      "task": "T8"
+    }
+  ],
+  "result": {
+    "decisions": [
+      {
+        "statement": "Client-facing emails sent in the freelancer's or business's name MUST be seen by the freelancer, with the exact text shown, before they go out.",
+        "rank": "MUST",
+        "scope": "client email, receipts, invoice sending, acceptance notices",
+        "because": "The logged calls auto-send receipts, invoices and acceptance notices with text the freelancer never sees, which is the unseen-send risk this rule addresses.",
+        "applies_when": "",
+        "from": [
+          "J-14",
+          "J-19",
+          "J-27"
+        ]
+      },
+      {
+        "statement": "Client invoice and quote pages MUST be reachable only through an unguessable link, with no login.",
+        "rank": "MUST",
+        "scope": "portal access, quote page access, personal data",
+        "because": "Anyone holding the link can see client billing and personal data, so the link is the only access control.",
+        "applies_when": "",
+        "from": [
+          "J-15",
+          "J-28"
+        ]
+      },
+      {
+        "statement": "Sent invoices MUST NOT be edited or deleted; a mistake is corrected by voiding the invoice with a reason.",
+        "rank": "MUST",
+        "scope": "invoice lifecycle, bulk actions, invoice records",
+        "because": "Sent invoices must stay on record for tax, so changing or removing them could break tax record rules.",
+        "applies_when": "",
+        "from": [
+          "J-20",
+          "J-25"
+        ]
+      },
+      {
+        "statement": "Client payments for several invoices MUST be taken as one combined charge, not separate charges per invoice.",
+        "rank": "MUST",
+        "scope": "payments, checkout, invoice status",
+        "because": "This moves client money, so the charge structure must be the agreed one.",
+        "applies_when": "",
+        "from": [
+          "J-13"
+        ]
+      },
+      {
+        "statement": "The quote page MUST NOT render when the line item amounts do not sum to the quote total.",
+        "rank": "MUST",
+        "scope": "quote page rendering, quote totals, accepted amounts",
+        "because": "A client could accept a quote whose totals are inconsistent, binding them to an amount they did not see.",
+        "applies_when": "",
+        "from": [
+          "J-30"
+        ]
+      },
+      {
+        "statement": "Invoice layouts MUST NOT show tax by default; tax appears only when the freelancer adds it through the \"+ Add tax\" link.",
+        "rank": "MUST",
+        "scope": "invoice totals, tax, editor layout",
+        "because": "Silently omitting or inventing tax on a legal invoice can breach tax obligations, so tax must be a deliberate choice.",
+        "applies_when": "",
+        "from": [
+          "J-17"
+        ]
+      },
+      {
+        "statement": "The tax ID label and whether it appears MUST follow the per-market configuration in the quote footer and PDF.",
+        "rank": "MUST",
+        "scope": "quote page footer, PDF download, market configuration, tax compliance",
+        "because": "A wrong or missing tax ID label on a legal document can break tax compliance in that market.",
+        "applies_when": "",
+        "from": [
+          "J-26"
+        ]
+      },
+      {
+        "statement": "Client-facing text and invoices MUST address the client by its display name, which is the company name for Company clients and the full name for Individual clients.",
+        "rank": "MUST",
+        "scope": "client records, client naming, email copy, invoice addressing",
+        "because": "Invoices go to the payables party that pays and is liable under the contract, not the contact person, so the addressee must be the paying entity.",
+        "applies_when": "",
+        "from": [
+          "J-21",
+          "J-31"
+        ]
+      }
+    ],
+    "kept_as_judgements": [
+      "J-1",
+      "J-2",
+      "J-3",
+      "J-4",
+      "J-5",
+      "J-6",
+      "J-7",
+      "J-8",
+      "J-9",
+      "J-10",
+      "J-11",
+      "J-12",
+      "J-16",
+      "J-18",
+      "J-22",
+      "J-23",
+      "J-24",
+      "J-29",
+      "J-32",
+      "J-33",
+      "J-34"
+    ]
+  },
+  "cost": 0.004847300000000001
+}

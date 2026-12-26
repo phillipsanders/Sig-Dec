@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "FAIL",
+      "evidence": "\"and we're delighted to have Kestrel Labs as a client!\""
+    },
+    "B2": {
+      "verdict": "FAIL",
+      "evidence": "\"Note to client (optional)\", a multi-line text box, placeholder \"Add a short note\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"Freelancer block: name, \\\"Tax ID: GB 987 6543 21\\\"\""
+    }
+  },
+  "cost": 0.0012179
+}

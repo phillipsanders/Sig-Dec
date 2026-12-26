@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "Row: \"Account created\" with value \"14 Jan 2026\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Name: \"Tom Okafor\""
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "1. **Illustration band** (full width, centred, about 160 px tall)"
+    }
+  },
+  "cost": 0.0007699
+}

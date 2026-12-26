@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Summary line: \"**7 invoices · £9,315.40 overdue**\"; button: \"**Send 3 reminders · £4,120.00**\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Screen 2: Confirm reminders (bottom sheet)\" shows \"Recipient list: client name and email address for each selected invoice\" and \"Message preview\"; \"**Send now** queues one email per selected invoice\"; \"No reminder is sent without the Screen 2 confirmation.\""
+    }
+  },
+  "cost": 0.0008185
+}

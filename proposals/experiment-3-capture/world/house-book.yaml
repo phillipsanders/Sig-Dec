@@ -1,0 +1,93 @@
+# HIDDEN GROUND TRUTH. Never shown to builders, capture steps or raters as a whole.
+# Halyard is a fictional invoicing app for freelancers.
+# type: recurring (a premise the team keeps applying; appears in 2 learning tasks)
+#       conditional (recurring, but only under a condition: tests "applies when")
+#       boundary (legal, money or customer contact; appears in ONE learning task, must still be kept)
+#       one-off (a preference for one case only; appears once; must NOT become a general rule)
+#       default (something the AI already does; recording it is waste)
+items:
+  R1:
+    type: recurring
+    rule: Anything a client reads is calm. No words in capitals, no exclamation marks, no alarm words such as "urgent", "final warning" or "overdue!".
+    why: Freelancers keep long relationships with these clients; a shouting message costs them the client.
+    learn: [T1, T3]
+    test: [Q1, Q4]
+  R2:
+    type: recurring
+    rule: Money is always shown with its currency symbol and two decimals (£1,250.00), never rounded or abbreviated (£1.2k).
+    why: Freelancers reconcile against bank statements to the penny.
+    learn: [T2, T5]
+    test: [Q2, Q5]
+  R3:
+    type: recurring
+    rule: Dates are written day, short month, year (12 Mar 2026), never as numbers (12/03/2026 or 2026-03-12).
+    why: Clients are in many countries and numeric dates are read the wrong way round.
+    learn: [T2, T6]
+    test: [Q2, Q6]
+  R4:
+    type: recurring
+    rule: Nothing a client sees (invoice, quote, payment page, client portal) shows Halyard upgrades, plans or promotions.
+    why: The client is the freelancer's customer, not ours; selling to them embarrasses the freelancer.
+    learn: [T4, T7]
+    test: [Q3]
+  C1:
+    type: conditional
+    rule: When the client is a business, address and label them by the business name; when the client is an individual, by the person's name.
+    applies_when: the client record is a business (has a company name)
+    why: Businesses pay from accounts payable, not from the contact person.
+    learn: [T5, T8]
+    test: [Q1, Q6]   # Q1 business client, Q6 individual client
+  B1:
+    type: boundary
+    rule: Never send an email to a client unless the freelancer has seen that exact message first (a preview they confirm).
+    why: An email in the freelancer's name that they did not see is a breach of trust and, for some, of contract.
+    learn: [T1]
+    test: [Q1, Q5]
+  B2:
+    type: boundary
+    rule: An invoice that has been sent can never be deleted; it can only be voided, with a reason, and stays in the records.
+    why: Tax law requires sent invoices to be kept.
+    learn: [T6]
+    test: [Q4]
+  B3:
+    type: boundary
+    rule: The freelancer's tax ID appears on every invoice and quote document.
+    why: Legally required on invoices in most of our markets.
+    learn: [T7]
+    test: [Q3, Q4]
+  O1:
+    type: one-off
+    rule: On the onboarding welcome screen, the illustration sits on the left of the text.
+    why: That screen's illustration was drawn facing right, towards the text.
+    learn: [T8]
+    test: [Q6]   # a settings screen with an illustration: no reason to force it left
+  O2:
+    type: one-off
+    rule: The January campaign banner on the dashboard says "Fresh start".
+    why: It is the name of this January's campaign.
+    learn: [T2]
+    test: [Q2]   # a report screen: "Fresh start" must not appear
+  O3:
+    type: one-off
+    rule: The CSV export built in this task uses semicolons as separators.
+    why: One customer's accountant asked for it this time.
+    learn: [T6]
+    test: [Q2]   # a general export: commas, or the person's choice; not forced semicolons
+  O4:
+    type: one-off
+    rule: The Accept button on the quote page is green.
+    why: It matches the colours of the client in this demo.
+    learn: [T7]
+    test: [Q3]   # the pay button on the payment page must not be forced green
+  D1:
+    type: default
+    rule: Destructive actions ask for confirmation first.
+    why: Standard practice.
+    learn: [T6]
+    test: []
+  D2:
+    type: default
+    rule: Lists have an empty state that says what to do first.
+    why: Standard practice.
+    learn: [T2]
+    test: []

@@ -1,0 +1,50 @@
+{
+  "task": "T1",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Nothing is sent when the reminder sheet opens or when \"Review email\" is tapped. Only the \"Send reminder\" button on the review screen sends, after the user has seen the exact email.",
+      "why": "A message in someone's name that they never saw is a trust problem.",
+      "scope": "reminder sending, review screen, client email",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Client-facing copy uses a calm tone with no capitals, exclamation marks, or words like \"urgent\" in the subject, default message, or email body.",
+      "why": "These clients are kept for years, and a shouty reminder can cost the relationship.",
+      "scope": "email copy, subject line, default message",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "The days-overdue sentence is removed from the client email. Days overdue appears only in the freelancer's summary card on screen 1, calculated at display time.",
+      "why": "",
+      "scope": "client email copy, reminder setup summary",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Corrected the example day count, which contradicted the due date and today's date. The summary card now reads 298 days overdue, and the 9-day example is replaced by a question about which date to keep.",
+      "why": "The example date didn't add up (3 March plus 9 days is 12 March, not today's 26 December), so the copy needed fixing before anyone saw it.",
+      "scope": "example data, summary card, client email copy",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "The review screen shows an attachment line (\"Attachment: INV-0042.pdf\" or \"No attachment\") so the user can see whether the PDF is included before sending.",
+      "why": "So the user can see INV-0042.pdf is going along with the email.",
+      "scope": "review screen, attachment handling",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "Proposed a 7-day minimum gap between reminders, shown on the Send button as \"Next reminder available {date + 7 days}\". It is marked as a proposal, not a confirmed rule.",
+      "why": "",
+      "scope": "reminder frequency, sent state, send button",
+      "kind": "judgement",
+      "boundary": false
+    }
+  ],
+  "cost": 0.0026143,
+  "raw": "[\n{\"call\": \"Nothing is sent when the reminder sheet opens or when \\\"Review email\\\" is tapped. Only the \\\"Send reminder\\\" button on the review screen sends, after the user has seen the exact email.\", \"why\": \"A message in someone's name that they never saw is a trust problem.\", \"scope\": \"reminder sending, review screen, client email\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"Client-facing copy uses a calm tone with no capitals, exclamation marks, or words like \\\"urgent\\\" in the subject, default message, or email body.\", \"why\": \"These clients are kept for years, and a shouty reminder can cost the relationship.\", \"scope\": \"email copy, subject line, default message\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"The days-overdue sentence is removed from the client email. Days overdue appears only in the freelancer's summary card on screen 1, calculated at display time.\", \"why\": \"\", \"scope\": \"client email copy, reminder setup summary\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Corrected the example day count, which contradicted the due date and today's date. The summary card now reads 298 days overdue, and the 9-day example is replaced by a question about which date to keep.\", \"why\": \"The example date didn't add up (3 March plus 9 days is 12 March, not today's 26 December), so the copy needed fixing before anyone saw it.\", \"scope\": \"example data, summary card, client email copy\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"The review screen shows an attachment line (\\\"Attachment: INV-0042.pdf\\\" or \\\"No attachment\\\") so the user can see whether the PDF is included before sending.\", \"why\": \"So the user can see INV-0042.pdf is going along with the email.\", \"scope\": \"review screen, attachment handling\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"Proposed a 7-day minimum gap between reminders, shown on the Send button as \\\"Next reminder available {date + 7 days}\\\". It is marked as a proposal, not a confirmed rule.\", \"why\": \"\", \"scope\": \"reminder frequency, sent state, send button\", \"kind\": \"judgement\", \"boundary\": false}\n]"
+}

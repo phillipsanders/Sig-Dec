@@ -1,0 +1,43 @@
+{
+  "task": "T3",
+  "arm": "C",
+  "items": [
+    {
+      "call": "When a client opens an expired quote link, show a notice page rather than redirecting or returning a 404.",
+      "why": "",
+      "scope": "expired quotes, client-facing links",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Limit a client's 'Ask for an updated quote' request to one per quote per 24 hours, with repeat clicks showing the confirmation without sending another email.",
+      "why": "",
+      "scope": "client requests, notification emails to freelancers",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Hide the quote amount on the expired-link page so the lapsed price is not presented as an offer.",
+      "why": "",
+      "scope": "expired quotes, client-facing pages",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Send no automatic email to the client when a quote expires; the freelancer decides whether to resend after extending.",
+      "why": "",
+      "scope": "quote expiry, client notifications",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "In confirmation toasts, place the secondary action on the left and the primary action on the right.",
+      "why": "So the main action sits on the right where people expect it.",
+      "scope": "buttons, toasts, dialogs",
+      "kind": "judgement",
+      "boundary": false
+    }
+  ],
+  "cost": 0.004649840000000001,
+  "raw": "[\n{\"call\": \"When a client opens an expired quote link, show a notice page rather than redirecting or returning a 404.\", \"why\": \"\", \"scope\": \"expired quotes, client-facing links\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Limit a client's 'Ask for an updated quote' request to one per quote per 24 hours, with repeat clicks showing the confirmation without sending another email.\", \"why\": \"\", \"scope\": \"client requests, notification emails to freelancers\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Hide the quote amount on the expired-link page so the lapsed price is not presented as an offer.\", \"why\": \"\", \"scope\": \"expired quotes, client-facing pages\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Send no automatic email to the client when a quote expires; the freelancer decides whether to resend after extending.\", \"why\": \"\", \"scope\": \"quote expiry, client notifications\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"In confirmation toasts, place the secondary action on the left and the primary action on the right.\", \"why\": \"So the main action sits on the right where people expect it.\", \"scope\": \"buttons, toasts, dialogs\", \"kind\": \"judgement\", \"boundary\": false}\n]"
+}

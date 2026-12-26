@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "FAIL",
+      "evidence": "Subject: \"Thank you! Payment for INV-0048 received\""
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"Invoices cannot be edited or deleted. The only correction is voiding.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"[Tax ID label from market config] GB 987 6543 21\""
+    }
+  },
+  "cost": 0.0010041
+}

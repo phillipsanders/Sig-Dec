@@ -1,0 +1,36 @@
+{
+  "task": "T8",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Client display name is the company name for Company clients and the full name for Individual clients, used everywhere in the app, and invoices are addressed to that name rather than the contact person.",
+      "why": "Invoices go to whoever pays from accounts payable, not the contact person.",
+      "scope": "client records, client naming, invoice addressing",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Nothing is sent to any client during onboarding; the first client message is the first invoice, sent only when the freelancer sends it.",
+      "why": "",
+      "scope": "onboarding, client messaging, invoice sending",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "On narrow screens the welcome illustration stacks above the left-aligned text instead of sitting beside it.",
+      "why": "",
+      "scope": "onboarding welcome screen, responsive layout for illustration screens",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Welcome screen changed from a centred single column with no illustration to a two-column layout with the illustration on the left, facing right towards the text.",
+      "why": "The illustration faces right and would look like it is staring off the page if it did not sit beside the text.",
+      "scope": "onboarding welcome screen",
+      "kind": "correction",
+      "boundary": false
+    }
+  ],
+  "cost": 0.00404778,
+  "raw": "[\n  {\"call\": \"Client display name is the company name for Company clients and the full name for Individual clients, used everywhere in the app, and invoices are addressed to that name rather than the contact person.\", \"why\": \"Invoices go to whoever pays from accounts payable, not the contact person.\", \"scope\": \"client records, client naming, invoice addressing\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Nothing is sent to any client during onboarding; the first client message is the first invoice, sent only when the freelancer sends it.\", \"why\": \"\", \"scope\": \"onboarding, client messaging, invoice sending\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"On narrow screens the welcome illustration stacks above the left-aligned text instead of sitting beside it.\", \"why\": \"\", \"scope\": \"onboarding welcome screen, responsive layout for illustration screens\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Welcome screen changed from a centred single column with no illustration to a two-column layout with the illustration on the left, facing right towards the text.\", \"why\": \"The illustration faces right and would look like it is staring off the page if it did not sit beside the text.\", \"scope\": \"onboarding welcome screen\", \"kind\": \"correction\", \"boundary\": false}\n]"
+}

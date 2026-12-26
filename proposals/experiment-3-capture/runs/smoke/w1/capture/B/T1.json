@@ -1,0 +1,22 @@
+{
+  "task": "T1",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Any message Halyard sends to a client in the user's name MUST NOT be sent until the user has reviewed the exact final content, including attachments, on a review screen and tapped a send action there.",
+      "rank": "MUST",
+      "scope": "client-facing email and messaging, review and send flows, attachments",
+      "because": "A message sent in someone's name that they never saw damages trust, and clients are kept for years.",
+      "applies_when": "Any action that sends a message or document to a client on the user's behalf."
+    },
+    {
+      "statement": "Client-facing copy MUST use a calm, neutral tone with no capital-letter shouting, no exclamation marks, and no words such as \"urgent\" or \"immediately\".",
+      "rank": "MUST",
+      "scope": "client-facing copy: emails, reminders, subject lines, notifications sent to clients",
+      "because": "Overdue and chasing messages that sound alarmed risk losing long-term clients.",
+      "applies_when": "Writing or reviewing any message the client receives."
+    }
+  ],
+  "cost": 0.00470216,
+  "raw": "[\n  {\n    \"statement\": \"Any message Halyard sends to a client in the user's name MUST NOT be sent until the user has reviewed the exact final content, including attachments, on a review screen and tapped a send action there.\",\n    \"rank\": \"MUST\",\n    \"scope\": \"client-facing email and messaging, review and send flows, attachments\",\n    \"because\": \"A message sent in someone's name that they never saw damages trust, and clients are kept for years.\",\n    \"applies_when\": \"Any action that sends a message or document to a client on the user's behalf.\"\n  },\n  {\n    \"statement\": \"Client-facing copy MUST use a calm, neutral tone with no capital-letter shouting, no exclamation marks, and no words such as \\\"urgent\\\" or \\\"immediately\\\".\",\n    \"rank\": \"MUST\",\n    \"scope\": \"client-facing copy: emails, reminders, subject lines, notifications sent to clients\",\n    \"because\": \"Overdue and chasing messages that sound alarmed risk losing long-term clients.\",\n    \"applies_when\": \"Writing or reviewing any message the client receives.\"\n  }\n]"
+}

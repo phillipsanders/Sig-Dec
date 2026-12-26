@@ -1,0 +1,27 @@
+{
+  "label": "smoke",
+  "worlds": 1,
+  "reps": 1,
+  "arms": [
+    "N",
+    "A",
+    "B",
+    "C",
+    "Cp",
+    "D",
+    "O"
+  ],
+  "models": {
+    "builder": "claude-haiku-5-5",
+    "persona": "claude-haiku-5-5",
+    "capture": "claude-haiku-5-5",
+    "harvester": "claude-haiku-5-5",
+    "review": "claude-haiku-5-5",
+    "rater": "claude-haiku-5-5",
+    "mapper": "claude-haiku-5-5"
+  },
+  "parallel": 6,
+  "timeout_s": 300,
+  "workdir": "/tmp/claude-0/s/071134836358/scratchpad/exp3-work",
+  "persona_style": "explicit"
+}

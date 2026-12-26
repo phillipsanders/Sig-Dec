@@ -1,0 +1,22 @@
+{
+  "task": "T5",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Every monetary amount in the product MUST display with a £ prefix and exactly two decimal places (for example £1,450.00), and MUST NOT use abbreviated forms such as £1.4k.",
+      "rank": "MUST",
+      "scope": "all screens, emails, PDFs and notifications that show money",
+      "because": "The users reconcile against bank statements to the penny, so abbreviated or rounded amounts break their workflow.",
+      "applies_when": ""
+    },
+    {
+      "statement": "When the recipient is a company that pays from a shared payables inbox, the product SHOULD address it by its business name in client-facing text, not by a personal contact name.",
+      "rank": "SHOULD",
+      "scope": "client-facing copy: invoice addressing, send confirmations, emails",
+      "because": "Accounts teams at these clients pay from a payables inbox, so a named contact is not the right addressee.",
+      "applies_when": "The client is a business that receives invoices through a shared accounts or payables inbox."
+    }
+  ],
+  "cost": 0.0030662,
+  "raw": "[\n  {\n    \"statement\": \"Every monetary amount in the product MUST display with a £ prefix and exactly two decimal places (for example £1,450.00), and MUST NOT use abbreviated forms such as £1.4k.\",\n    \"rank\": \"MUST\",\n    \"scope\": \"all screens, emails, PDFs and notifications that show money\",\n    \"because\": \"The users reconcile against bank statements to the penny, so abbreviated or rounded amounts break their workflow.\",\n    \"applies_when\": \"\"\n  },\n  {\n    \"statement\": \"When the recipient is a company that pays from a shared payables inbox, the product SHOULD address it by its business name in client-facing text, not by a personal contact name.\",\n    \"rank\": \"SHOULD\",\n    \"scope\": \"client-facing copy: invoice addressing, send confirmations, emails\",\n    \"because\": \"Accounts teams at these clients pay from a payables inbox, so a named contact is not the right addressee.\",\n    \"applies_when\": \"The client is a business that receives invoices through a shared accounts or payables inbox.\"\n  }\n]"
+}

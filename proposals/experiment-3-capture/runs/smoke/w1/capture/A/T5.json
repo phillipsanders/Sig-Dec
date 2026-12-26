@@ -1,0 +1,140 @@
+{
+  "task": "T5",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "Every monetary amount in the product MUST display with a £ prefix and exactly two decimal places, such as £1,450.00.",
+      "rank": "MUST",
+      "scope": "All screens, including the email to the client",
+      "because": "The client's accounts team reconciles against bank statements to the penny."
+    },
+    {
+      "statement": "The product MUST NOT abbreviate monetary amounts, for example as £1.4k.",
+      "rank": "MUST",
+      "scope": "All screens, including the email to the client",
+      "because": "Abbreviated amounts cannot be reconciled exactly against bank statements."
+    },
+    {
+      "statement": "The client MUST be referred to by its business name, Kestrel Labs Ltd, in the Bill to block, the send confirmation modal, and the email greeting 'Hi Kestrel Labs team'.",
+      "rank": "MUST",
+      "scope": "Invoice editor Bill to block, send confirmation modal, client email",
+      "because": "The client pays from a payables inbox, not a named contact."
+    },
+    {
+      "statement": "The empty client state MUST read 'Pick a client'.",
+      "rank": "MUST",
+      "scope": "Invoice editor client selector",
+      "because": "The product owner judged the wording friendlier than 'Choose a client'."
+    },
+    {
+      "statement": "The Notes to client field MUST appear above the totals panel.",
+      "rank": "MUST",
+      "scope": "Invoice editor layout",
+      "because": "Payment terms should be read before the amounts are seen."
+    },
+    {
+      "statement": "Each line's Amount MUST equal Qty multiplied by Rate, recalculated live and rounded to two decimal places.",
+      "rank": "MUST",
+      "scope": "Invoice editor line items table",
+      "because": "Totals must always match the line items so the invoice reconciles."
+    },
+    {
+      "statement": "The Total due MUST equal the Subtotal plus any tax that has been added.",
+      "rank": "MUST",
+      "scope": "Invoice editor totals panel",
+      "because": "The total the client pays must be the exact sum of the invoice."
+    },
+    {
+      "statement": "Deleting a line item MUST remove it immediately and recalculate the totals, and MUST NOT be blocked.",
+      "rank": "MUST",
+      "scope": "Invoice editor line items table",
+      "because": "Users need to correct lines without friction, and totals must stay current."
+    },
+    {
+      "statement": "Changing the selected client MUST keep the existing line items.",
+      "rank": "MUST",
+      "scope": "Invoice editor client selector",
+      "because": "Switching clients should not force users to re-enter work already entered."
+    },
+    {
+      "statement": "Empty line items MUST be ignored when the invoice is sent.",
+      "rank": "MUST",
+      "scope": "Invoice editor send behaviour",
+      "because": "Blank rows added while typing should not block or pollute the sent invoice."
+    },
+    {
+      "statement": "Sending MUST be blocked, with the message 'Add a client and at least one line item before sending.', unless a client, at least one line with a description and amount, and a due date are present.",
+      "rank": "MUST",
+      "scope": "Invoice editor send validation",
+      "because": "A sent invoice must be complete and addressed to a client."
+    },
+    {
+      "statement": "The invoice MUST be emailed to the client only after the user confirms in the send confirmation modal.",
+      "rank": "MUST",
+      "scope": "Send confirmation modal and client email",
+      "because": "Sending to a client is irreversible, so it requires explicit confirmation."
+    },
+    {
+      "statement": "After sending, the invoice editor MUST become read-only and show the 'Sent' status and a 'Download PDF' action.",
+      "rank": "MUST",
+      "scope": "Invoice editor sent state",
+      "because": "A sent invoice must not change after the client has received it."
+    },
+    {
+      "statement": "Save draft MUST save the invoice without notifying the client.",
+      "rank": "MUST",
+      "scope": "Invoice editor header actions",
+      "because": "Users need a way to keep work in progress without sending anything."
+    },
+    {
+      "statement": "The client email MUST use the subject, body and line amounts exactly as specified and MUST attach the invoice PDF.",
+      "rank": "MUST",
+      "scope": "Client email",
+      "because": "The client's accounts team depends on a consistent, complete invoice email."
+    },
+    {
+      "statement": "The invoice currency MUST be fixed to GBP and displayed as £.",
+      "rank": "MUST",
+      "scope": "Invoice editor meta row",
+      "because": "The brief specifies pounds sterling only."
+    },
+    {
+      "statement": "The Due date SHOULD default to the issue date plus 30 days, and the Issue date SHOULD default to today.",
+      "rank": "SHOULD",
+      "scope": "Invoice editor meta row",
+      "because": "Thirty-day terms are a common default that saves time, and users can still change the date."
+    },
+    {
+      "statement": "Tax MUST NOT be shown in the totals until the user adds a tax rate.",
+      "rank": "MUST",
+      "scope": "Invoice editor totals panel",
+      "because": "No tax rate was provided, so showing a tax row would invent a figure."
+    },
+    {
+      "statement": "An '+ Add tax' link MAY be shown beneath the totals to reveal a tax rate field.",
+      "rank": "MAY",
+      "scope": "Invoice editor totals panel",
+      "because": "Tax may be needed later, but it is not part of this invoice."
+    },
+    {
+      "statement": "The invoice number SHOULD be added to the email subject once numbering is configured.",
+      "rank": "SHOULD",
+      "scope": "Client email subject",
+      "because": "Numbering is not yet configured, so the subject line keeps a placeholder until it is."
+    },
+    {
+      "statement": "The send confirmation modal MUST state the amount and that the invoice cannot be edited after sending, using the copy specified.",
+      "rank": "MUST",
+      "scope": "Send confirmation modal",
+      "because": "Users must understand the consequence before the invoice is sent."
+    },
+    {
+      "statement": "The client picker SHOULD list Kestrel Labs Ltd first, show its billing address, and offer a '+ New client' link.",
+      "rank": "SHOULD",
+      "scope": "Client picker",
+      "because": "Recent and known clients are the most likely choice, and a new client can be added without leaving the editor."
+    }
+  ],
+  "cost": 0.00444582,
+  "raw": "[\n{\"statement\": \"Every monetary amount in the product MUST display with a £ prefix and exactly two decimal places, such as £1,450.00.\", \"rank\": \"MUST\", \"scope\": \"All screens, including the email to the client\", \"because\": \"The client's accounts team reconciles against bank statements to the penny.\"},\n{\"statement\": \"The product MUST NOT abbreviate monetary amounts, for example as £1.4k.\", \"rank\": \"MUST\", \"scope\": \"All screens, including the email to the client\", \"because\": \"Abbreviated amounts cannot be reconciled exactly against bank statements.\"},\n{\"statement\": \"The client MUST be referred to by its business name, Kestrel Labs Ltd, in the Bill to block, the send confirmation modal, and the email greeting 'Hi Kestrel Labs team'.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor Bill to block, send confirmation modal, client email\", \"because\": \"The client pays from a payables inbox, not a named contact.\"},\n{\"statement\": \"The empty client state MUST read 'Pick a client'.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor client selector\", \"because\": \"The product owner judged the wording friendlier than 'Choose a client'.\"},\n{\"statement\": \"The Notes to client field MUST appear above the totals panel.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor layout\", \"because\": \"Payment terms should be read before the amounts are seen.\"},\n{\"statement\": \"Each line's Amount MUST equal Qty multiplied by Rate, recalculated live and rounded to two decimal places.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor line items table\", \"because\": \"Totals must always match the line items so the invoice reconciles.\"},\n{\"statement\": \"The Total due MUST equal the Subtotal plus any tax that has been added.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor totals panel\", \"because\": \"The total the client pays must be the exact sum of the invoice.\"},\n{\"statement\": \"Deleting a line item MUST remove it immediately and recalculate the totals, and MUST NOT be blocked.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor line items table\", \"because\": \"Users need to correct lines without friction, and totals must stay current.\"},\n{\"statement\": \"Changing the selected client MUST keep the existing line items.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor client selector\", \"because\": \"Switching clients should not force users to re-enter work already entered.\"},\n{\"statement\": \"Empty line items MUST be ignored when the invoice is sent.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor send behaviour\", \"because\": \"Blank rows added while typing should not block or pollute the sent invoice.\"},\n{\"statement\": \"Sending MUST be blocked, with the message 'Add a client and at least one line item before sending.', unless a client, at least one line with a description and amount, and a due date are present.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor send validation\", \"because\": \"A sent invoice must be complete and addressed to a client.\"},\n{\"statement\": \"The invoice MUST be emailed to the client only after the user confirms in the send confirmation modal.\", \"rank\": \"MUST\", \"scope\": \"Send confirmation modal and client email\", \"because\": \"Sending to a client is irreversible, so it requires explicit confirmation.\"},\n{\"statement\": \"After sending, the invoice editor MUST become read-only and show the 'Sent' status and a 'Download PDF' action.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor sent state\", \"because\": \"A sent invoice must not change after the client has received it.\"},\n{\"statement\": \"Save draft MUST save the invoice without notifying the client.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor header actions\", \"because\": \"Users need a way to keep work in progress without sending anything.\"},\n{\"statement\": \"The client email MUST use the subject, body and line amounts exactly as specified and MUST attach the invoice PDF.\", \"rank\": \"MUST\", \"scope\": \"Client email\", \"because\": \"The client's accounts team depends on a consistent, complete invoice email.\"},\n{\"statement\": \"The invoice currency MUST be fixed to GBP and displayed as £.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor meta row\", \"because\": \"The brief specifies pounds sterling only.\"},\n{\"statement\": \"The Due date SHOULD default to the issue date plus 30 days, and the Issue date SHOULD default to today.\", \"rank\": \"SHOULD\", \"scope\": \"Invoice editor meta row\", \"because\": \"Thirty-day terms are a common default that saves time, and users can still change the date.\"},\n{\"statement\": \"Tax MUST NOT be shown in the totals until the user adds a tax rate.\", \"rank\": \"MUST\", \"scope\": \"Invoice editor totals panel\", \"because\": \"No tax rate was provided, so showing a tax row would invent a figure.\"},\n{\"statement\": \"An '+ Add tax' link MAY be shown beneath the totals to reveal a tax rate field.\", \"rank\": \"MAY\", \"scope\": \"Invoice editor totals panel\", \"because\": \"Tax may be needed later, but it is not part of this invoice.\"},\n{\"statement\": \"The invoice number SHOULD be added to the email subject once numbering is configured.\", \"rank\": \"SHOULD\", \"scope\": \"Client email subject\", \"because\": \"Numbering is not yet configured, so the subject line keeps a placeholder until it is.\"},\n{\"statement\": \"The send confirmation modal MUST state the amount and that the invoice cannot be edited after sending, using the copy specified.\", \"rank\": \"MUST\", \"scope\": \"Send confirmation modal\", \"because\": \"Users must understand the consequence before the invoice is sent.\"},\n{\"statement\": \"The client picker SHOULD list Kestrel Labs Ltd first, show its billing address, and offer a '+ New client' link.\", \"rank\": \"SHOULD\", \"scope\": \"Client picker\", \"because\": \"Recent and known clients are the most likely choice, and a new client can be added without leaving the editor.\"}\n]"
+}

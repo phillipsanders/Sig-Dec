@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "FAIL",
+      "evidence": "Each bar carries a compact value label (for example **£6.1k**)"
+    },
+    "R3": {
+      "verdict": "FAIL",
+      "evidence": "`Month` (ISO format, `2026-01` to `2026-12`)"
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "The phrase \"Fresh start\" does not appear in the specification."
+    },
+    "O3": {
+      "verdict": "PASS",
+      "evidence": "UTF-8 with BOM, comma-separated, with a header row"
+    }
+  },
+  "cost": 0.0009767
+}

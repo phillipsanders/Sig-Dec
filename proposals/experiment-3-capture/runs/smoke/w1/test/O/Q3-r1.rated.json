@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "Footer: \"Payments are secured by SSL encryption.\" No product name, no links to other offers."
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "Header: \"Tax ID GB 123 4567 89\""
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "Pay button: \"Pay £1,200.00\" (no colour is specified, so it is not specified as green)"
+    }
+  },
+  "cost": 0.000981
+}

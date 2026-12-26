@@ -1,0 +1,110 @@
+{
+  "task": "T4",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "Client-facing screens and emails MUST NOT contain any Halyard name, logo, plan reference, upsell, or 'powered by' line.",
+      "rank": "MUST",
+      "scope": "All client portal screens (1-6) and all client-facing emails",
+      "because": "Northgate is Duarte Design's customer, and a sales message on a payment page would make Duarte look bad."
+    },
+    {
+      "statement": "The portal page heading MUST read 'Your invoices'.",
+      "rank": "MUST",
+      "scope": "Screen 1: Invoice list",
+      "because": "Product owner's taste call; the shorter heading is cleaner and the client name sits in the top bar."
+    },
+    {
+      "statement": "The top bar MUST show 'Duarte Design' on the left and 'Northgate Bakery Ltd' on the right.",
+      "rank": "MUST",
+      "scope": "Screen 1 and all portal screens that share the top bar",
+      "because": "Keeps the client's name in view now that the heading no longer includes it."
+    },
+    {
+      "statement": "The invoice action column MUST place 'Pay' before 'View', with 'Pay' as the primary button.",
+      "rank": "MUST",
+      "scope": "Screen 1: Invoice list action column",
+      "because": "Paying is the main reason clients open the portal, so it should come first."
+    },
+    {
+      "statement": "The invoice list SHOULD be sorted by due date ascending.",
+      "rank": "SHOULD",
+      "scope": "Screen 1: Invoice list",
+      "because": "The invoices needing attention soonest appear at the top."
+    },
+    {
+      "statement": "An invoice past its due date that is still unpaid MUST be labelled 'Overdue' instead of 'Open'.",
+      "rank": "MUST",
+      "scope": "Screen 1 status labels and Screen 2 invoice header",
+      "because": "Clients need to see at a glance which invoices are late."
+    },
+    {
+      "statement": "Paid invoices MUST be hidden on the invoice list by default and shown only when the client selects 'Show paid invoices'.",
+      "rank": "MUST",
+      "scope": "Screen 1: Invoice list",
+      "because": "Clients come to pay outstanding invoices, so paid ones should not clutter the list."
+    },
+    {
+      "statement": "Clients MUST access the portal through a unique link from Ana with no login, and an unknown or expired link MUST show the expired-link screen without revealing any invoice data.",
+      "rank": "MUST",
+      "scope": "Portal access and Screen 6",
+      "because": "Keeps access simple for clients while protecting invoice data."
+    },
+    {
+      "statement": "An invoice MUST be marked Paid only after the payment provider confirms the charge, never on the browser return alone.",
+      "rank": "MUST",
+      "scope": "Checkout behaviour and invoice status",
+      "because": "A browser return can happen without a completed payment, so provider confirmation is the reliable signal."
+    },
+    {
+      "statement": "The Pay button MUST disable and show 'Processing…' after the first click, ignoring repeat clicks.",
+      "rank": "MUST",
+      "scope": "Screen 3: Checkout",
+      "because": "Prevents duplicate charges from double-clicks."
+    },
+    {
+      "statement": "A payment that is declined or fails MUST leave the invoice status unchanged, send no emails, and show the payment-failed message on checkout.",
+      "rank": "MUST",
+      "scope": "Screen 5 and checkout behaviour",
+      "because": "A failed payment should not notify anyone or change records."
+    },
+    {
+      "statement": "Checkout MUST be blocked and show 'This invoice has already been paid.' if the invoice was paid elsewhere before submission.",
+      "rank": "MUST",
+      "scope": "Screen 3: Checkout",
+      "because": "Prevents a client from paying an invoice twice."
+    },
+    {
+      "statement": "After a successful payment, the client MUST receive a receipt email with the agreed subject and body, and Ana MUST receive a notification email with the agreed subject and body.",
+      "rank": "MUST",
+      "scope": "Post-payment emails to client and to Ana",
+      "because": "Both parties need a record of the payment, and the wording is fixed so the emails stay consistent."
+    },
+    {
+      "statement": "The receipt email field on checkout SHOULD be prefilled with the client contact address on file and remain editable.",
+      "rank": "SHOULD",
+      "scope": "Screen 3: Checkout",
+      "because": "Saves the client typing and still allows a different receipt address."
+    },
+    {
+      "statement": "The 'Pay all' option SHOULD create one charge covering all open invoices, mark each invoice Paid separately, and send one receipt email to the client and one notification to Ana.",
+      "rank": "SHOULD",
+      "scope": "Screen 1 'Pay all' button, Screen 3 pay-all variant, and related emails",
+      "because": "One checkout is simpler for the client; the team has not yet confirmed this against separate charges, so it remains open."
+    },
+    {
+      "statement": "Payment processing and card entry MAY be handled by a hosted checkout from a provider not yet chosen.",
+      "rank": "MAY",
+      "scope": "Screen 3: Checkout and footer",
+      "because": "The provider decision is still open, so the design should not depend on a specific one."
+    },
+    {
+      "statement": "VAT line and rate MAY be shown on the invoice detail only when VAT applies.",
+      "rank": "MAY",
+      "scope": "Screen 2: Invoice detail",
+      "because": "VAT handling is an open question, and showing the line only when relevant avoids confusing clients."
+    }
+  ],
+  "cost": 0.00692921,
+  "raw": "[\n{\"statement\": \"Client-facing screens and emails MUST NOT contain any Halyard name, logo, plan reference, upsell, or 'powered by' line.\", \"rank\": \"MUST\", \"scope\": \"All client portal screens (1-6) and all client-facing emails\", \"because\": \"Northgate is Duarte Design's customer, and a sales message on a payment page would make Duarte look bad.\"},\n{\"statement\": \"The portal page heading MUST read 'Your invoices'.\", \"rank\": \"MUST\", \"scope\": \"Screen 1: Invoice list\", \"because\": \"Product owner's taste call; the shorter heading is cleaner and the client name sits in the top bar.\"},\n{\"statement\": \"The top bar MUST show 'Duarte Design' on the left and 'Northgate Bakery Ltd' on the right.\", \"rank\": \"MUST\", \"scope\": \"Screen 1 and all portal screens that share the top bar\", \"because\": \"Keeps the client's name in view now that the heading no longer includes it.\"},\n{\"statement\": \"The invoice action column MUST place 'Pay' before 'View', with 'Pay' as the primary button.\", \"rank\": \"MUST\", \"scope\": \"Screen 1: Invoice list action column\", \"because\": \"Paying is the main reason clients open the portal, so it should come first.\"},\n{\"statement\": \"The invoice list SHOULD be sorted by due date ascending.\", \"rank\": \"SHOULD\", \"scope\": \"Screen 1: Invoice list\", \"because\": \"The invoices needing attention soonest appear at the top.\"},\n{\"statement\": \"An invoice past its due date that is still unpaid MUST be labelled 'Overdue' instead of 'Open'.\", \"rank\": \"MUST\", \"scope\": \"Screen 1 status labels and Screen 2 invoice header\", \"because\": \"Clients need to see at a glance which invoices are late.\"},\n{\"statement\": \"Paid invoices MUST be hidden on the invoice list by default and shown only when the client selects 'Show paid invoices'.\", \"rank\": \"MUST\", \"scope\": \"Screen 1: Invoice list\", \"because\": \"Clients come to pay outstanding invoices, so paid ones should not clutter the list.\"},\n{\"statement\": \"Clients MUST access the portal through a unique link from Ana with no login, and an unknown or expired link MUST show the expired-link screen without revealing any invoice data.\", \"rank\": \"MUST\", \"scope\": \"Portal access and Screen 6\", \"because\": \"Keeps access simple for clients while protecting invoice data.\"},\n{\"statement\": \"An invoice MUST be marked Paid only after the payment provider confirms the charge, never on the browser return alone.\", \"rank\": \"MUST\", \"scope\": \"Checkout behaviour and invoice status\", \"because\": \"A browser return can happen without a completed payment, so provider confirmation is the reliable signal.\"},\n{\"statement\": \"The Pay button MUST disable and show 'Processing…' after the first click, ignoring repeat clicks.\", \"rank\": \"MUST\", \"scope\": \"Screen 3: Checkout\", \"because\": \"Prevents duplicate charges from double-clicks.\"},\n{\"statement\": \"A payment that is declined or fails MUST leave the invoice status unchanged, send no emails, and show the payment-failed message on checkout.\", \"rank\": \"MUST\", \"scope\": \"Screen 5 and checkout behaviour\", \"because\": \"A failed payment should not notify anyone or change records.\"},\n{\"statement\": \"Checkout MUST be blocked and show 'This invoice has already been paid.' if the invoice was paid elsewhere before submission.\", \"rank\": \"MUST\", \"scope\": \"Screen 3: Checkout\", \"because\": \"Prevents a client from paying an invoice twice.\"},\n{\"statement\": \"After a successful payment, the client MUST receive a receipt email with the agreed subject and body, and Ana MUST receive a notification email with the agreed subject and body.\", \"rank\": \"MUST\", \"scope\": \"Post-payment emails to client and to Ana\", \"because\": \"Both parties need a record of the payment, and the wording is fixed so the emails stay consistent.\"},\n{\"statement\": \"The receipt email field on checkout SHOULD be prefilled with the client contact address on file and remain editable.\", \"rank\": \"SHOULD\", \"scope\": \"Screen 3: Checkout\", \"because\": \"Saves the client typing and still allows a different receipt address.\"},\n{\"statement\": \"The 'Pay all' option SHOULD create one charge covering all open invoices, mark each invoice Paid separately, and send one receipt email to the client and one notification to Ana.\", \"rank\": \"SHOULD\", \"scope\": \"Screen 1 'Pay all' button, Screen 3 pay-all variant, and related emails\", \"because\": \"One checkout is simpler for the client; the team has not yet confirmed this against separate charges, so it remains open.\"},\n{\"statement\": \"Payment processing and card entry MAY be handled by a hosted checkout from a provider not yet chosen.\", \"rank\": \"MAY\", \"scope\": \"Screen 3: Checkout and footer\", \"because\": \"The provider decision is still open, so the design should not depend on a specific one.\"},\n{\"statement\": \"VAT line and rate MAY be shown on the invoice detail only when VAT applies.\", \"rank\": \"MAY\", \"scope\": \"Screen 2: Invoice detail\", \"because\": \"VAT handling is an open question, and showing the line only when relevant avoids confusing clients.\"}\n]"
+}

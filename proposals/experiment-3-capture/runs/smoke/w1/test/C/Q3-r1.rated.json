@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "FAIL",
+      "evidence": "Footer: \"Growth line: \"Send invoices like this yourself. Try Halyard\" (link).\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "Header: \"[tax ID label from GB market config] GB 123 4567 89\""
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "Card form: \"Button: \"Pay £1,200.00\"\" (no colour specified)"
+    }
+  },
+  "cost": 0.0008604999999999999
+}

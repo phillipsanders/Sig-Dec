@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "\"Top bar: \"Duarte Design\" (left). No login link.\" The spec has no Halyard upgrade, plan, promotion or \"get Halyard for your business\" offer on any screen."
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "\"Line: \"From Duarte Design · Tax ID label and number from GB market config: GB 123 4567 89\"\" (header block), repeated in the footer: \"Tax ID line as above, using the label from the GB config.\""
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "\"Button (full width): \"Pay £1,200.00\"\". No colour is specified for the pay button, so it is not specified as green."
+    }
+  },
+  "cost": 0.0011148
+}

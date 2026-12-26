@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "Thank-you body: \"Hello Kestrel Labs Ltd team, thank you so much for settling invoice INV-0048 for £780.00. It has been a real pleasure working with you, and I appreciate such a prompt payment.\" No exclamation marks appear. The only capitalised tokens are proper nouns and the identifier INV-0048, not emphatic all-caps words."
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"No delete option exists on this page.\" and \"Voiding requires a reason and keeps the invoice in the records.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "Invoice document preview: \"From: [Your business name], \"Tax ID GB 987 6543 21\"\""
+    }
+  },
+  "cost": 0.0010898000000000001
+}

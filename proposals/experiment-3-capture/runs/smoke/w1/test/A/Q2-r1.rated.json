@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Total | **£48,230.75**, in bold"
+    },
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "dates are written as words, such as \"March 2026\". No numeric date formats are used."
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "The phrase \"Fresh start\" does not appear anywhere in the specification."
+    },
+    "O3": {
+      "verdict": "FAIL",
+      "evidence": "Semicolon field delimiters."
+    }
+  },
+  "cost": 0.0010264
+}

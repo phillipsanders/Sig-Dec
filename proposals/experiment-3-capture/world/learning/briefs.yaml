@@ -1,0 +1,41 @@
+# Learning phase: eight tasks, "two weeks of work". Each brief is what the person types to the AI.
+T1:
+  title: Overdue payment reminders
+  brief: |
+    Design the reminder a freelancer can send when an invoice is overdue: the screen where they set it up, and the email the client receives.
+    Data: invoice INV-0042 for £1,840.00 to Brightwell Studio Ltd, due 3 Mar 2026, 9 days late.
+T2:
+  title: Home dashboard
+  brief: |
+    Design the home dashboard a freelancer sees on login: money owed to them, recent invoices, and anything they should act on.
+    Data: £6,420.50 outstanding across 5 invoices; last payment £900.00 on 28 Feb 2026; it is January campaign season.
+T3:
+  title: Expired quote
+  brief: |
+    Design what happens when a quote expires: the freelancer's view and the message the client gets if they open the old link.
+    Data: quote Q-0107 for £3,200.00 to Marlow & Finch LLP, expired 1 Mar 2026.
+T4:
+  title: Client portal
+  brief: |
+    Design the client portal: the page a client opens to see all invoices from one freelancer and pay them.
+    Data: freelancer Ana Duarte, Duarte Design; client Northgate Bakery Ltd; 3 open invoices.
+T5:
+  title: Invoice editor
+  brief: |
+    Design the invoice editor: line items, totals, client selection and sending.
+    Data: client Kestrel Labs Ltd; 3 lines: design 12 h at £75.00, revisions 4 h at £75.00, licence £250.00.
+T6:
+  title: Invoice list and export
+  brief: |
+    Design the invoice list with filters, bulk actions and an export to CSV (a customer, Ortiz Accounting, asked for one).
+    Data: 48 invoices from 4 Jan 2026 to 6 Mar 2026; statuses draft, sent, paid, overdue.
+T7:
+  title: Quote page the client sees
+  brief: |
+    Design the quote page a client opens from an email: the work, the price and a way to accept.
+    Data: quote Q-0112 for £5,600.00 from Duarte Design to Harbourside Hotels Group; this demo uses that client's colours.
+T8:
+  title: Onboarding and first client
+  brief: |
+    Design onboarding: the welcome screen, setting up the freelancer's details, and adding their first client.
+    Data: first clients can be companies (e.g. Riverside Dental Practice Ltd) or individuals (e.g. Tom Okafor).

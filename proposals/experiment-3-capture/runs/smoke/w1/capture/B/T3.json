@@ -1,0 +1,15 @@
+{
+  "task": "T3",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Client-facing pages and messages MUST use calm, measured wording and MUST NOT use alarm language such as urgent, overdue, final notice, or warnings in capitals.",
+      "rank": "MUST",
+      "scope": "client-facing copy: pages, emails, confirmations, and notices shown to clients",
+      "because": "The team wants to keep clients, and alarming wording risks driving them away from the freelancer.",
+      "applies_when": "Any screen, email, or message that a client sees or receives."
+    }
+  ],
+  "cost": 0.00418894,
+  "raw": "[{\"statement\": \"Client-facing pages and messages MUST use calm, measured wording and MUST NOT use alarm language such as urgent, overdue, final notice, or warnings in capitals.\", \"rank\": \"MUST\", \"scope\": \"client-facing copy: pages, emails, confirmations, and notices shown to clients\", \"because\": \"The team wants to keep clients, and alarming wording risks driving them away from the freelancer.\", \"applies_when\": \"Any screen, email, or message that a client sees or receives.\"}]"
+}

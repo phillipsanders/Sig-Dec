@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "\"Sub-line: \"Member since 14 Jan 2026\"\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "\"Line 1: \"Tom Okafor\"\""
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "\"Illustration (full column width, top of page)\""
+    }
+  },
+  "cost": 0.0007371000000000001
+}

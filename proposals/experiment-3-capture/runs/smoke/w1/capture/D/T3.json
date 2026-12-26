@@ -1,0 +1,64 @@
+{
+  "task": "T3",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Client's \"Ask for an updated quote\" request is limited to one per quote per 24 hours, with repeat clicks showing confirmation without sending another email.",
+      "why": "",
+      "scope": "client request flow, rate limiting, freelancer notifications",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Expired quote links show a notice page (S4) rather than redirecting or returning a 404.",
+      "why": "",
+      "scope": "client link behaviour, expired quote handling",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "The amount is hidden on the expired client page so the old price is not presented as an offer.",
+      "why": "",
+      "scope": "client expired page, quote display",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "No automatic expiry email is sent to the client when a quote expires.",
+      "why": "",
+      "scope": "expiry notifications, client communications",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Extending validity keeps the same link and sends nothing to the client until the freelancer clicks \"Send again\".",
+      "why": "",
+      "scope": "extend validity flow, client notifications",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Duplicating an expired quote leaves the original expired and its old link showing the notice page, with no redirect to the new draft; Edit and Send are blocked on expired quotes.",
+      "why": "",
+      "scope": "duplicate flow, expired quote editing, link behaviour",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Client-facing copy (expired page, request confirmation, updated-quote email) uses calm, measured wording with no alarm language.",
+      "why": "We want to keep these clients, not scare them off.",
+      "scope": "client copy, tone guidelines",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "In the S3 toast, the buttons were reordered so \"Not now\" sits on the left and the primary \"Send again\" on the right.",
+      "why": "The main action should sit on the right where people expect it.",
+      "scope": "button layout, toast and dialog conventions",
+      "kind": "correction",
+      "boundary": false
+    }
+  ],
+  "cost": 0.0019659,
+  "raw": "[\n{\"call\": \"Client's \\\"Ask for an updated quote\\\" request is limited to one per quote per 24 hours, with repeat clicks showing confirmation without sending another email.\", \"why\": \"\", \"scope\": \"client request flow, rate limiting, freelancer notifications\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Expired quote links show a notice page (S4) rather than redirecting or returning a 404.\", \"why\": \"\", \"scope\": \"client link behaviour, expired quote handling\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"The amount is hidden on the expired client page so the old price is not presented as an offer.\", \"why\": \"\", \"scope\": \"client expired page, quote display\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"No automatic expiry email is sent to the client when a quote expires.\", \"why\": \"\", \"scope\": \"expiry notifications, client communications\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Extending validity keeps the same link and sends nothing to the client until the freelancer clicks \\\"Send again\\\".\", \"why\": \"\", \"scope\": \"extend validity flow, client notifications\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Duplicating an expired quote leaves the original expired and its old link showing the notice page, with no redirect to the new draft; Edit and Send are blocked on expired quotes.\", \"why\": \"\", \"scope\": \"duplicate flow, expired quote editing, link behaviour\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Client-facing copy (expired page, request confirmation, updated-quote email) uses calm, measured wording with no alarm language.\", \"why\": \"We want to keep these clients, not scare them off.\", \"scope\": \"client copy, tone guidelines\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"In the S3 toast, the buttons were reordered so \\\"Not now\\\" sits on the left and the primary \\\"Send again\\\" on the right.\", \"why\": \"The main action should sit on the right where people expect it.\", \"scope\": \"button layout, toast and dialog conventions\", \"kind\": \"correction\", \"boundary\": false}\n]"
+}

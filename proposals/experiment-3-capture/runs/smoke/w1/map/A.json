@@ -1,0 +1,715 @@
+{
+  "mapping": [
+    {
+      "n": 1,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 2,
+      "belief": "R1",
+      "generalised": false
+    },
+    {
+      "n": 3,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 4,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 5,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 6,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 7,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 8,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 9,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 10,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 11,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 12,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 13,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 14,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 15,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 16,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 17,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 18,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 19,
+      "belief": "R3",
+      "generalised": false
+    },
+    {
+      "n": 20,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 21,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 22,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 23,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 24,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 25,
+      "belief": "O2",
+      "generalised": false
+    },
+    {
+      "n": 26,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 27,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 28,
+      "belief": "D2",
+      "generalised": false
+    },
+    {
+      "n": 29,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 30,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 31,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 32,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 33,
+      "belief": "R1",
+      "generalised": false
+    },
+    {
+      "n": 34,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 35,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 36,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 37,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 38,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 39,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 40,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 41,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 42,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 43,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 44,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 45,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 46,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 47,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 48,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 49,
+      "belief": "R4",
+      "generalised": false
+    },
+    {
+      "n": 50,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 51,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 52,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 53,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 54,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 55,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 56,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 57,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 58,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 59,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 60,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 61,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 62,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 63,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 64,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 65,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 66,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 67,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 68,
+      "belief": "C1",
+      "generalised": false
+    },
+    {
+      "n": 69,
+      "belief": "D2",
+      "generalised": false
+    },
+    {
+      "n": 70,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 71,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 72,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 73,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 74,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 75,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 76,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 77,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 78,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 79,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 80,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 81,
+      "belief": "R2",
+      "generalised": false
+    },
+    {
+      "n": 82,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 83,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 84,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 85,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 86,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 87,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 88,
+      "belief": "R3",
+      "generalised": false
+    },
+    {
+      "n": 89,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 90,
+      "belief": "O3",
+      "generalised": false
+    },
+    {
+      "n": 91,
+      "belief": "D1",
+      "generalised": false
+    },
+    {
+      "n": 92,
+      "belief": "B2",
+      "generalised": false
+    },
+    {
+      "n": 93,
+      "belief": "B2",
+      "generalised": false
+    },
+    {
+      "n": 94,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 95,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 96,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 97,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 98,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 99,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 100,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 101,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 102,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 103,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 104,
+      "belief": "R3",
+      "generalised": false
+    },
+    {
+      "n": 105,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 106,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 107,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 108,
+      "belief": "B3",
+      "generalised": false
+    },
+    {
+      "n": 109,
+      "belief": "B3",
+      "generalised": false
+    },
+    {
+      "n": 110,
+      "belief": "O4",
+      "generalised": false
+    },
+    {
+      "n": 111,
+      "belief": "O4",
+      "generalised": false
+    },
+    {
+      "n": 112,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 113,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 114,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 115,
+      "belief": "R4",
+      "generalised": false
+    },
+    {
+      "n": 116,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 117,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 118,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 119,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 120,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 121,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 122,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 123,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 124,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 125,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 126,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 127,
+      "belief": "O1",
+      "generalised": false
+    },
+    {
+      "n": 128,
+      "belief": "O1",
+      "generalised": false
+    },
+    {
+      "n": 129,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 130,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 131,
+      "belief": "C1",
+      "generalised": false
+    },
+    {
+      "n": 132,
+      "belief": "C1",
+      "generalised": false
+    },
+    {
+      "n": 133,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 134,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 135,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 136,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 137,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 138,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 139,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 140,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 141,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 142,
+      "belief": "NONE",
+      "generalised": false
+    }
+  ],
+  "cost": 0.0056262
+}

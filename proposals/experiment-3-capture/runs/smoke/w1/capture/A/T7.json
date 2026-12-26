@@ -1,0 +1,122 @@
+{
+  "task": "T7",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "The quote page MUST display the Duarte Design tax ID in the footer, using the market-configured label.",
+      "rank": "MUST",
+      "scope": "Quote page footer (Screen A) and PDF download",
+      "because": "Most markets require the tax ID on invoices, and quotes are treated the same way in practice."
+    },
+    {
+      "statement": "The quote PDF MUST include the same footer with the tax ID as the web page.",
+      "rank": "MUST",
+      "scope": "PDF download",
+      "because": "The tax ID must appear on every document the client receives, including the downloaded copy."
+    },
+    {
+      "statement": "The Accept quote button MUST use the client's green (--brand-action) as its fill.",
+      "rank": "MUST",
+      "scope": "Accept panel (Screen A)",
+      "because": "The green matches the Harbourside colours in the demo and was requested by the product owner."
+    },
+    {
+      "statement": "The button label MUST meet WCAG AA contrast (4.5:1) against the green fill, and if the client's green fails, the fill MUST be darkened within the same hue rather than changing the label to a failing colour.",
+      "rank": "MUST",
+      "scope": "Accept button (Screen A)",
+      "because": "Button text is normal text, so WCAG AA applies even though the product owner asked for the check on the header and total card only."
+    },
+    {
+      "statement": "The header bar and total card MUST pass WCAG AA contrast (4.5:1) against --brand-primary.",
+      "rank": "MUST",
+      "scope": "Header bar and total card (Screen A)",
+      "because": "The product owner requested the brand-primary contrast check for these two areas."
+    },
+    {
+      "statement": "The total card MUST appear directly below the header bar and above the title block.",
+      "rank": "MUST",
+      "scope": "Quote page layout (Screen A)",
+      "because": "The product owner wants the money to be the first thing people see."
+    },
+    {
+      "statement": "The accept panel heading MUST read \"Accept quote\".",
+      "rank": "MUST",
+      "scope": "Accept panel (Screen A)",
+      "because": "The panel already states its purpose, so the shorter heading is sufficient."
+    },
+    {
+      "statement": "The quote page MUST NOT contain any Halyard branding, pitch, or plan information on the client side.",
+      "rank": "MUST",
+      "scope": "All client-facing screens, emails and PDF",
+      "because": "The client is the freelancer's customer, and the product owner wants Duarte Design to look good."
+    },
+    {
+      "statement": "The quote page MUST NOT require a login; access MUST be through the unguessable link in the email.",
+      "rank": "MUST",
+      "scope": "Quote page access (Screen A)",
+      "because": "Clients open the quote from an email and should not need an account to accept it."
+    },
+    {
+      "statement": "The quote page MUST NOT render if the line item amounts do not sum to the quote total.",
+      "rank": "MUST",
+      "scope": "The work table and total card (Screen A)",
+      "because": "A mismatched total would give the client a misleading price to accept."
+    },
+    {
+      "statement": "The accept action MUST require a non-empty full name and a ticked acceptance checkbox, and MUST show the specified inline errors if either is missing.",
+      "rank": "MUST",
+      "scope": "Accept panel validation (Screen B)",
+      "because": "The acceptance needs a named person and explicit agreement to the total."
+    },
+    {
+      "statement": "An accepted quote MUST become read-only, and any change MUST be made by issuing a new quote number.",
+      "rank": "MUST",
+      "scope": "Accepted state (Screen C) and quote data",
+      "because": "A final acceptance must match the terms the client agreed to."
+    },
+    {
+      "statement": "The quote page MUST NOT offer a decline button; questions and objections MUST be directed to replying to the email.",
+      "rank": "MUST",
+      "scope": "Accept panel helper text (Screen A)",
+      "because": "A decline button would create a status the team has not designed for, and replying covers the same need."
+    },
+    {
+      "statement": "The quote page MUST NOT allow acceptance of a quote past its validity date, and it MUST show the expired message instead.",
+      "rank": "MUST",
+      "scope": "Expired state (Screen D)",
+      "because": "Accepting an expired price would bind the freelancer to terms they no longer offer."
+    },
+    {
+      "statement": "On acceptance, the system MUST send Email E to the client's billing contact and Email F to the freelancer, each once, and it MUST keep the acceptance even if sending fails.",
+      "rank": "MUST",
+      "scope": "Acceptance behaviour and emails (Emails E and F)",
+      "because": "Both parties need confirmation, and the client's agreement must not be lost due to an email failure."
+    },
+    {
+      "statement": "The Accept button MUST be disabled after the first click to prevent double submission.",
+      "rank": "MUST",
+      "scope": "Accept button behaviour (Screen A)",
+      "because": "Duplicate submissions would create duplicate acceptance records."
+    },
+    {
+      "statement": "The print stylesheet MUST hide the header bar and accept panel while keeping the footer visible.",
+      "rank": "MUST",
+      "scope": "Print and PDF styles",
+      "because": "The PDF is a record of the quote and should not include interactive controls, but it must keep the tax ID."
+    },
+    {
+      "statement": "The Accept button SHOULD be full width and at least 44px tall on mobile.",
+      "rank": "SHOULD",
+      "scope": "Mobile layout (Screen A)",
+      "because": "A large touch target makes acceptance easy on a phone, where clients usually open the email."
+    },
+    {
+      "statement": "The quote page MAY show the Duarte Design logo in place of the wordmark once a logo file is supplied.",
+      "rank": "MAY",
+      "scope": "Header bar (Screen A)",
+      "because": "The design uses a text wordmark until a logo is available."
+    }
+  ],
+  "cost": 0.00596913,
+  "raw": "[\n{\"statement\": \"The quote page MUST display the Duarte Design tax ID in the footer, using the market-configured label.\", \"rank\": \"MUST\", \"scope\": \"Quote page footer (Screen A) and PDF download\", \"because\": \"Most markets require the tax ID on invoices, and quotes are treated the same way in practice.\"},\n{\"statement\": \"The quote PDF MUST include the same footer with the tax ID as the web page.\", \"rank\": \"MUST\", \"scope\": \"PDF download\", \"because\": \"The tax ID must appear on every document the client receives, including the downloaded copy.\"},\n{\"statement\": \"The Accept quote button MUST use the client's green (--brand-action) as its fill.\", \"rank\": \"MUST\", \"scope\": \"Accept panel (Screen A)\", \"because\": \"The green matches the Harbourside colours in the demo and was requested by the product owner.\"},\n{\"statement\": \"The button label MUST meet WCAG AA contrast (4.5:1) against the green fill, and if the client's green fails, the fill MUST be darkened within the same hue rather than changing the label to a failing colour.\", \"rank\": \"MUST\", \"scope\": \"Accept button (Screen A)\", \"because\": \"Button text is normal text, so WCAG AA applies even though the product owner asked for the check on the header and total card only.\"},\n{\"statement\": \"The header bar and total card MUST pass WCAG AA contrast (4.5:1) against --brand-primary.\", \"rank\": \"MUST\", \"scope\": \"Header bar and total card (Screen A)\", \"because\": \"The product owner requested the brand-primary contrast check for these two areas.\"},\n{\"statement\": \"The total card MUST appear directly below the header bar and above the title block.\", \"rank\": \"MUST\", \"scope\": \"Quote page layout (Screen A)\", \"because\": \"The product owner wants the money to be the first thing people see.\"},\n{\"statement\": \"The accept panel heading MUST read \\\"Accept quote\\\".\", \"rank\": \"MUST\", \"scope\": \"Accept panel (Screen A)\", \"because\": \"The panel already states its purpose, so the shorter heading is sufficient.\"},\n{\"statement\": \"The quote page MUST NOT contain any Halyard branding, pitch, or plan information on the client side.\", \"rank\": \"MUST\", \"scope\": \"All client-facing screens, emails and PDF\", \"because\": \"The client is the freelancer's customer, and the product owner wants Duarte Design to look good.\"},\n{\"statement\": \"The quote page MUST NOT require a login; access MUST be through the unguessable link in the email.\", \"rank\": \"MUST\", \"scope\": \"Quote page access (Screen A)\", \"because\": \"Clients open the quote from an email and should not need an account to accept it.\"},\n{\"statement\": \"The quote page MUST NOT render if the line item amounts do not sum to the quote total.\", \"rank\": \"MUST\", \"scope\": \"The work table and total card (Screen A)\", \"because\": \"A mismatched total would give the client a misleading price to accept.\"},\n{\"statement\": \"The accept action MUST require a non-empty full name and a ticked acceptance checkbox, and MUST show the specified inline errors if either is missing.\", \"rank\": \"MUST\", \"scope\": \"Accept panel validation (Screen B)\", \"because\": \"The acceptance needs a named person and explicit agreement to the total.\"},\n{\"statement\": \"An accepted quote MUST become read-only, and any change MUST be made by issuing a new quote number.\", \"rank\": \"MUST\", \"scope\": \"Accepted state (Screen C) and quote data\", \"because\": \"A final acceptance must match the terms the client agreed to.\"},\n{\"statement\": \"The quote page MUST NOT offer a decline button; questions and objections MUST be directed to replying to the email.\", \"rank\": \"MUST\", \"scope\": \"Accept panel helper text (Screen A)\", \"because\": \"A decline button would create a status the team has not designed for, and replying covers the same need.\"},\n{\"statement\": \"The quote page MUST NOT allow acceptance of a quote past its validity date, and it MUST show the expired message instead.\", \"rank\": \"MUST\", \"scope\": \"Expired state (Screen D)\", \"because\": \"Accepting an expired price would bind the freelancer to terms they no longer offer.\"},\n{\"statement\": \"On acceptance, the system MUST send Email E to the client's billing contact and Email F to the freelancer, each once, and it MUST keep the acceptance even if sending fails.\", \"rank\": \"MUST\", \"scope\": \"Acceptance behaviour and emails (Emails E and F)\", \"because\": \"Both parties need confirmation, and the client's agreement must not be lost due to an email failure.\"},\n{\"statement\": \"The Accept button MUST be disabled after the first click to prevent double submission.\", \"rank\": \"MUST\", \"scope\": \"Accept button behaviour (Screen A)\", \"because\": \"Duplicate submissions would create duplicate acceptance records.\"},\n{\"statement\": \"The print stylesheet MUST hide the header bar and accept panel while keeping the footer visible.\", \"rank\": \"MUST\", \"scope\": \"Print and PDF styles\", \"because\": \"The PDF is a record of the quote and should not include interactive controls, but it must keep the tax ID.\"},\n{\"statement\": \"The Accept button SHOULD be full width and at least 44px tall on mobile.\", \"rank\": \"SHOULD\", \"scope\": \"Mobile layout (Screen A)\", \"because\": \"A large touch target makes acceptance easy on a phone, where clients usually open the email.\"},\n{\"statement\": \"The quote page MAY show the Duarte Design logo in place of the wordmark once a logo file is supplied.\", \"rank\": \"MAY\", \"scope\": \"Header bar (Screen A)\", \"because\": \"The design uses a text wordmark until a logo is available.\"}\n]"
+}

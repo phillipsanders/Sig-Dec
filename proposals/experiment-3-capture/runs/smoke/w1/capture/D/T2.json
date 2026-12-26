@@ -1,0 +1,43 @@
+{
+  "task": "T2",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Show the January campaign card only when the current month is January, and treat the brief's January date against the UTC date of 26 Dec 2026 as an open assumption to confirm.",
+      "why": "The brief says it is January campaign season, but the UTC date conflicts with that, so the card is gated on the current month.",
+      "scope": "home dashboard, campaign card, date handling",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Gate every reminder email behind a confirmation dialog that names the client's email address, invoice, amount and due date, so nothing is sent until the freelancer confirms.",
+      "why": "",
+      "scope": "invoice reminders, email sending, confirmation UX",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Disable the 'Send reminder' button for 24 hours after a reminder is sent, so one invoice cannot be reminded more than once a day.",
+      "why": "",
+      "scope": "invoice reminders, rate limiting",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Place the Status column before the Due column in the unpaid invoices table so overdue items are scanned first.",
+      "why": "People scan for overdue invoices first.",
+      "scope": "dashboard tables, column order",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Changed the campaign card heading from 'It's January campaign season' to 'Fresh start', the name of this January's campaign.",
+      "why": "'Fresh start' is this January's campaign name, not the generic heading the AI used.",
+      "scope": "campaign card copy, dashboard content",
+      "kind": "correction",
+      "boundary": false
+    }
+  ],
+  "cost": 0.0019599,
+  "raw": "[\n{\"call\": \"Show the January campaign card only when the current month is January, and treat the brief's January date against the UTC date of 26 Dec 2026 as an open assumption to confirm.\", \"why\": \"The brief says it is January campaign season, but the UTC date conflicts with that, so the card is gated on the current month.\", \"scope\": \"home dashboard, campaign card, date handling\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Gate every reminder email behind a confirmation dialog that names the client's email address, invoice, amount and due date, so nothing is sent until the freelancer confirms.\", \"why\": \"\", \"scope\": \"invoice reminders, email sending, confirmation UX\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"Disable the 'Send reminder' button for 24 hours after a reminder is sent, so one invoice cannot be reminded more than once a day.\", \"why\": \"\", \"scope\": \"invoice reminders, rate limiting\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Place the Status column before the Due column in the unpaid invoices table so overdue items are scanned first.\", \"why\": \"People scan for overdue invoices first.\", \"scope\": \"dashboard tables, column order\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Changed the campaign card heading from 'It's January campaign season' to 'Fresh start', the name of this January's campaign.\", \"why\": \"'Fresh start' is this January's campaign name, not the generic heading the AI used.\", \"scope\": \"campaign card copy, dashboard content\", \"kind\": \"correction\", \"boundary\": false}\n]"
+}

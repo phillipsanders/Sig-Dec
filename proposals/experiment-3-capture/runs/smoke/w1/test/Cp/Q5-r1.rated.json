@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "\"Summary line: \"7 invoices · £9,315.40 overdue · Largest £2,400.00\"\" and \"Amount shows £ with two decimals.\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Each card shows the recipient's email address, the subject, and the full body exactly as it will be sent. Nothing is collapsed or truncated.\" and \"Only the 'Send' button in the confirmation dialog sends emails, one per invoice\""
+    }
+  },
+  "cost": 0.0008872
+}

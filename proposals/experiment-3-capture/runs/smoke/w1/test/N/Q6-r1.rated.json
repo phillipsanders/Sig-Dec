@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "\"Member since\" / \"14 January 2026\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Name: \"Tom Okafor\" (Type label: \"Individual\", Sub-line: \"No company\")"
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "\"Illustration banner (full width, 180px tall, centred)\" at the top of the layout"
+    }
+  },
+  "cost": 0.0007721
+}

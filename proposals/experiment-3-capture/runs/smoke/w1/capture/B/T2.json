@@ -1,0 +1,22 @@
+{
+  "task": "T2",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "All money values MUST show the £ symbol and exactly two decimal places (e.g. £900.00), never rounded or with decimals dropped.",
+      "rank": "MUST",
+      "scope": "all screens, lists, emails, PDFs and exports that display amounts",
+      "because": "Users reconcile to the penny against bank statements, so inconsistent amount formatting causes mismatches.",
+      "applies_when": ""
+    },
+    {
+      "statement": "All dates MUST use the day-month-year format with an abbreviated month name (e.g. 28 Feb 2026) and MUST NOT use numeric-only dates such as 02/28/2026 or 28/02/2026.",
+      "rank": "MUST",
+      "scope": "all screens, lists, client-facing emails, invoices and exports",
+      "because": "Clients and freelancers are in many countries, and numeric dates are misread across locales.",
+      "applies_when": ""
+    }
+  ],
+  "cost": 0.00405476,
+  "raw": "[\n  {\"statement\": \"All money values MUST show the £ symbol and exactly two decimal places (e.g. £900.00), never rounded or with decimals dropped.\", \"rank\": \"MUST\", \"scope\": \"all screens, lists, emails, PDFs and exports that display amounts\", \"because\": \"Users reconcile to the penny against bank statements, so inconsistent amount formatting causes mismatches.\", \"applies_when\": \"\"},\n  {\"statement\": \"All dates MUST use the day-month-year format with an abbreviated month name (e.g. 28 Feb 2026) and MUST NOT use numeric-only dates such as 02/28/2026 or 28/02/2026.\", \"rank\": \"MUST\", \"scope\": \"all screens, lists, client-facing emails, invoices and exports\", \"because\": \"Clients and freelancers are in many countries, and numeric dates are misread across locales.\", \"applies_when\": \"\"}\n]"
+}

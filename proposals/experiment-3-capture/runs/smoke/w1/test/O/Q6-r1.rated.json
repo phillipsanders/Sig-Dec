@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "**Footer line (muted, small):** Account created 14 Jan 2026."
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "Row: **Tom Okafor**, with the sub-line \"Individual\"."
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "**Illustration band:** Full column width, 160px high."
+    }
+  },
+  "cost": 0.0007801
+}

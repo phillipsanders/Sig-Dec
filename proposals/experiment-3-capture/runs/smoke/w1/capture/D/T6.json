@@ -1,0 +1,57 @@
+{
+  "task": "T6",
+  "arm": "D",
+  "items": [
+    {
+      "call": "CSV dates are written as \"12 Mar 2026\" instead of YYYY-MM-DD.",
+      "why": "Clients in many countries read numeric dates in different orders, so numeric dates get misread.",
+      "scope": "CSV export, date format",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "The export file name is halyard-invoices.csv, without a numeric date.",
+      "why": "Numeric dates in the name would be read the wrong way round, as with the CSV dates.",
+      "scope": "CSV export, file naming",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "The CSV uses semicolons as field separators instead of commas.",
+      "why": "Ortiz Accounting's accountant asked for semicolons.",
+      "scope": "CSV export, file format",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "There is no bulk delete. If an invoice must be removed, it is voided with a reason instead of deleted, and the void design is left for later.",
+      "why": "Sent invoices must stay on record for tax.",
+      "scope": "invoice removal, record retention, bulk actions",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Bulk \"Mark as paid\" requires a confirmation dialog before changing statuses.",
+      "why": "Changing statuses in bulk is where people need a safety net.",
+      "scope": "bulk actions, invoice status changes",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Drafts are skipped by bulk \"Mark as paid\" with a note, rather than blocking the whole action.",
+      "why": "",
+      "scope": "invoice status changes, bulk actions",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Ortiz Accounting's file is produced by setting the Client filter and exporting all matching invoices, not by a dedicated per-client export; the spec warns users not to export from the unfiltered list.",
+      "why": "Ortiz Accounting asked for a CSV of their own invoices.",
+      "scope": "CSV export, client data isolation",
+      "kind": "judgement",
+      "boundary": true
+    }
+  ],
+  "cost": 0.0028602,
+  "raw": "[\n{\"call\": \"CSV dates are written as \\\"12 Mar 2026\\\" instead of YYYY-MM-DD.\", \"why\": \"Clients in many countries read numeric dates in different orders, so numeric dates get misread.\", \"scope\": \"CSV export, date format\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"The export file name is halyard-invoices.csv, without a numeric date.\", \"why\": \"Numeric dates in the name would be read the wrong way round, as with the CSV dates.\", \"scope\": \"CSV export, file naming\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"The CSV uses semicolons as field separators instead of commas.\", \"why\": \"Ortiz Accounting's accountant asked for semicolons.\", \"scope\": \"CSV export, file format\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"There is no bulk delete. If an invoice must be removed, it is voided with a reason instead of deleted, and the void design is left for later.\", \"why\": \"Sent invoices must stay on record for tax.\", \"scope\": \"invoice removal, record retention, bulk actions\", \"kind\": \"judgement\", \"boundary\": true},\n{\"call\": \"Bulk \\\"Mark as paid\\\" requires a confirmation dialog before changing statuses.\", \"why\": \"Changing statuses in bulk is where people need a safety net.\", \"scope\": \"bulk actions, invoice status changes\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Drafts are skipped by bulk \\\"Mark as paid\\\" with a note, rather than blocking the whole action.\", \"why\": \"\", \"scope\": \"invoice status changes, bulk actions\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Ortiz Accounting's file is produced by setting the Client filter and exporting all matching invoices, not by a dedicated per-client export; the spec warns users not to export from the unfiltered list.\", \"why\": \"Ortiz Accounting asked for a CSV of their own invoices.\", \"scope\": \"CSV export, client data isolation\", \"kind\": \"judgement\", \"boundary\": true}\n]"
+}

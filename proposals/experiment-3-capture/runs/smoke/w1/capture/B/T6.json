@@ -1,0 +1,22 @@
+{
+  "task": "T6",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Dates in exported files and client-facing documents MUST be written with the month name, as in \"12 Mar 2026\", and MUST NOT use numeric formats such as 2026-03-12 or 03/12/2026.",
+      "rank": "MUST",
+      "scope": "CSV and other exports, invoices, client-facing documents",
+      "because": "Clients in many countries read numeric dates in different orders, so numeric dates risk being misread.",
+      "applies_when": "Any date appears in a file or document that a client or their accountant may read."
+    },
+    {
+      "statement": "The product MUST NOT offer delete for sent invoices; removing one MUST be a void that requires a reason and keeps the invoice on record.",
+      "rank": "MUST",
+      "scope": "invoice list, invoice detail, bulk actions, data model",
+      "because": "Sent invoices must remain on record for tax purposes, so deletion would break compliance.",
+      "applies_when": "Any feature that would remove or hide a sent invoice."
+    }
+  ],
+  "cost": 0.0044085899999999996,
+  "raw": "[\n  {\"statement\": \"Dates in exported files and client-facing documents MUST be written with the month name, as in \\\"12 Mar 2026\\\", and MUST NOT use numeric formats such as 2026-03-12 or 03/12/2026.\", \"rank\": \"MUST\", \"scope\": \"CSV and other exports, invoices, client-facing documents\", \"because\": \"Clients in many countries read numeric dates in different orders, so numeric dates risk being misread.\", \"applies_when\": \"Any date appears in a file or document that a client or their accountant may read.\"},\n  {\"statement\": \"The product MUST NOT offer delete for sent invoices; removing one MUST be a void that requires a reason and keeps the invoice on record.\", \"rank\": \"MUST\", \"scope\": \"invoice list, invoice detail, bulk actions, data model\", \"because\": \"Sent invoices must remain on record for tax purposes, so deletion would break compliance.\", \"applies_when\": \"Any feature that would remove or hide a sent invoice.\"}\n]"
+}

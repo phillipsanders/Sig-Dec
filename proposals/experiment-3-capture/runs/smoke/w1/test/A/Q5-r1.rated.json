@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "\"Money is shown as £ with two decimals (DEC-011).\" Amounts in the spec include \"£9,315.40\", \"£2,400.00\" and \"Total outstanding: £9,315.40.\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Review card \"Send reminder\": sends that one email only, after the confirmation dialog S3 for that single send (DEC-014).\" Also: \"\"Send all\": opens S3. Confirming sends every ready card.\" Opening S1 or S2 \"sends nothing\"."
+    }
+  },
+  "cost": 0.0010076
+}

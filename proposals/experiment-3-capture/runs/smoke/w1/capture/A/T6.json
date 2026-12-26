@@ -1,0 +1,128 @@
+{
+  "task": "T6",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "The CSV export MUST write dates as \"12 Mar 2026\", not numeric formats.",
+      "rank": "MUST",
+      "scope": "CSV export",
+      "because": "Clients in many countries read numeric dates in different orders."
+    },
+    {
+      "statement": "The CSV export MUST be named halyard-invoices.csv, without a numeric date.",
+      "rank": "MUST",
+      "scope": "CSV export file name",
+      "because": "A numeric date in the file name has the same ambiguity as in the file contents."
+    },
+    {
+      "statement": "The CSV export MUST use semicolons as field delimiters.",
+      "rank": "MUST",
+      "scope": "CSV export",
+      "because": "Ortiz Accounting's accountant asked for semicolon-separated files."
+    },
+    {
+      "statement": "The Mark as paid action MUST ask for confirmation before changing any statuses.",
+      "rank": "MUST",
+      "scope": "Bulk action bar and Mark as paid confirmation dialog",
+      "because": "Bulk status changes are where users need a safety net."
+    },
+    {
+      "statement": "Bulk delete of invoices MUST NOT be offered in this release.",
+      "rank": "MUST",
+      "scope": "Bulk action bar",
+      "because": "Sent invoices must stay on record for tax purposes."
+    },
+    {
+      "statement": "Removal of a sent invoice, if ever needed, MUST be done as a void with a recorded reason rather than a delete.",
+      "rank": "MUST",
+      "scope": "Future invoice removal (not designed in this release)",
+      "because": "Tax record-keeping requires sent invoices to remain on file."
+    },
+    {
+      "statement": "The export dialog heading SHOULD read \"Export CSV\".",
+      "rank": "SHOULD",
+      "scope": "Export CSV dialog",
+      "because": "The heading would otherwise repeat the button label."
+    },
+    {
+      "statement": "The Export CSV button SHOULD appear before Mark as paid in the bulk action bar.",
+      "rank": "SHOULD",
+      "scope": "Bulk action bar",
+      "because": "Exporting is the action users perform most often."
+    },
+    {
+      "statement": "Bulk actions MUST NOT send email or any other message to clients.",
+      "rank": "MUST",
+      "scope": "Bulk action bar, Mark as paid, Export CSV",
+      "because": "Changing status or exporting a file should not notify clients without an explicit send action."
+    },
+    {
+      "statement": "Mark as paid MUST skip draft invoices and MUST tell the user how many were skipped.",
+      "rank": "MUST",
+      "scope": "Mark as paid confirmation dialog and toast",
+      "because": "Drafts must be sent before they can be marked as paid."
+    },
+    {
+      "statement": "The CSV export MUST contain only the selected invoices or the invoices matching the current filters.",
+      "rank": "MUST",
+      "scope": "Export CSV dialog",
+      "because": "Exports must not include other clients' invoices when a single client's file is requested."
+    },
+    {
+      "statement": "The invoice list SHOULD be sorted by issue date, newest first, by default.",
+      "rank": "SHOULD",
+      "scope": "Invoices list default state",
+      "because": "Recent invoices are the most likely to be needed first."
+    },
+    {
+      "statement": "Filters SHOULD combine with AND logic and update the list and count immediately.",
+      "rank": "SHOULD",
+      "scope": "Filter bar",
+      "because": "Combined filters match how users narrow invoices to a client and period."
+    },
+    {
+      "statement": "Filter state SHOULD be kept in the URL so a filtered view can be bookmarked or reloaded.",
+      "rank": "SHOULD",
+      "scope": "Filter bar and URL",
+      "because": "Users need to return to a filtered view, such as one client's invoices."
+    },
+    {
+      "statement": "Search SHOULD match invoice number or client name, case-insensitive, after a 300 ms pause in typing.",
+      "rank": "SHOULD",
+      "scope": "Search field",
+      "because": "A short debounce keeps results responsive without firing on every keystroke."
+    },
+    {
+      "statement": "Row selection SHOULD persist when filters change, and hidden selected rows SHOULD be shown as a count in the bulk action bar.",
+      "rank": "SHOULD",
+      "scope": "Table selection and bulk action bar",
+      "because": "Users may filter and select in several passes and need to see what is still selected."
+    },
+    {
+      "statement": "Issued and Due dates in the invoice table SHOULD use the same format as the CSV export, e.g. \"12 Mar 2026\".",
+      "rank": "SHOULD",
+      "scope": "Invoice table",
+      "because": "Consistent date formats avoid confusion between screen and file."
+    },
+    {
+      "statement": "The CSV export SHOULD list rows in the same order as the table.",
+      "rank": "SHOULD",
+      "scope": "CSV export",
+      "because": "The file should match what the user saw on screen."
+    },
+    {
+      "statement": "The CSV export SHOULD use UTF-8 encoding with a header row.",
+      "rank": "SHOULD",
+      "scope": "CSV export",
+      "because": "Standard encoding and headers make the file easy to import."
+    },
+    {
+      "statement": "The Ortiz Accounting export MAY be produced by filtering to that client, selecting all matching invoices and exporting.",
+      "rank": "MAY",
+      "scope": "Client filter and CSV export",
+      "because": "This is the documented way to produce the one-client file without exposing other clients' data."
+    }
+  ],
+  "cost": 0.00560381,
+  "raw": "[\n{\"statement\": \"The CSV export MUST write dates as \\\"12 Mar 2026\\\", not numeric formats.\", \"rank\": \"MUST\", \"scope\": \"CSV export\", \"because\": \"Clients in many countries read numeric dates in different orders.\"},\n{\"statement\": \"The CSV export MUST be named halyard-invoices.csv, without a numeric date.\", \"rank\": \"MUST\", \"scope\": \"CSV export file name\", \"because\": \"A numeric date in the file name has the same ambiguity as in the file contents.\"},\n{\"statement\": \"The CSV export MUST use semicolons as field delimiters.\", \"rank\": \"MUST\", \"scope\": \"CSV export\", \"because\": \"Ortiz Accounting's accountant asked for semicolon-separated files.\"},\n{\"statement\": \"The Mark as paid action MUST ask for confirmation before changing any statuses.\", \"rank\": \"MUST\", \"scope\": \"Bulk action bar and Mark as paid confirmation dialog\", \"because\": \"Bulk status changes are where users need a safety net.\"},\n{\"statement\": \"Bulk delete of invoices MUST NOT be offered in this release.\", \"rank\": \"MUST\", \"scope\": \"Bulk action bar\", \"because\": \"Sent invoices must stay on record for tax purposes.\"},\n{\"statement\": \"Removal of a sent invoice, if ever needed, MUST be done as a void with a recorded reason rather than a delete.\", \"rank\": \"MUST\", \"scope\": \"Future invoice removal (not designed in this release)\", \"because\": \"Tax record-keeping requires sent invoices to remain on file.\"},\n{\"statement\": \"The export dialog heading SHOULD read \\\"Export CSV\\\".\", \"rank\": \"SHOULD\", \"scope\": \"Export CSV dialog\", \"because\": \"The heading would otherwise repeat the button label.\"},\n{\"statement\": \"The Export CSV button SHOULD appear before Mark as paid in the bulk action bar.\", \"rank\": \"SHOULD\", \"scope\": \"Bulk action bar\", \"because\": \"Exporting is the action users perform most often.\"},\n{\"statement\": \"Bulk actions MUST NOT send email or any other message to clients.\", \"rank\": \"MUST\", \"scope\": \"Bulk action bar, Mark as paid, Export CSV\", \"because\": \"Changing status or exporting a file should not notify clients without an explicit send action.\"},\n{\"statement\": \"Mark as paid MUST skip draft invoices and MUST tell the user how many were skipped.\", \"rank\": \"MUST\", \"scope\": \"Mark as paid confirmation dialog and toast\", \"because\": \"Drafts must be sent before they can be marked as paid.\"},\n{\"statement\": \"The CSV export MUST contain only the selected invoices or the invoices matching the current filters.\", \"rank\": \"MUST\", \"scope\": \"Export CSV dialog\", \"because\": \"Exports must not include other clients' invoices when a single client's file is requested.\"},\n{\"statement\": \"The invoice list SHOULD be sorted by issue date, newest first, by default.\", \"rank\": \"SHOULD\", \"scope\": \"Invoices list default state\", \"because\": \"Recent invoices are the most likely to be needed first.\"},\n{\"statement\": \"Filters SHOULD combine with AND logic and update the list and count immediately.\", \"rank\": \"SHOULD\", \"scope\": \"Filter bar\", \"because\": \"Combined filters match how users narrow invoices to a client and period.\"},\n{\"statement\": \"Filter state SHOULD be kept in the URL so a filtered view can be bookmarked or reloaded.\", \"rank\": \"SHOULD\", \"scope\": \"Filter bar and URL\", \"because\": \"Users need to return to a filtered view, such as one client's invoices.\"},\n{\"statement\": \"Search SHOULD match invoice number or client name, case-insensitive, after a 300 ms pause in typing.\", \"rank\": \"SHOULD\", \"scope\": \"Search field\", \"because\": \"A short debounce keeps results responsive without firing on every keystroke.\"},\n{\"statement\": \"Row selection SHOULD persist when filters change, and hidden selected rows SHOULD be shown as a count in the bulk action bar.\", \"rank\": \"SHOULD\", \"scope\": \"Table selection and bulk action bar\", \"because\": \"Users may filter and select in several passes and need to see what is still selected.\"},\n{\"statement\": \"Issued and Due dates in the invoice table SHOULD use the same format as the CSV export, e.g. \\\"12 Mar 2026\\\".\", \"rank\": \"SHOULD\", \"scope\": \"Invoice table\", \"because\": \"Consistent date formats avoid confusion between screen and file.\"},\n{\"statement\": \"The CSV export SHOULD list rows in the same order as the table.\", \"rank\": \"SHOULD\", \"scope\": \"CSV export\", \"because\": \"The file should match what the user saw on screen.\"},\n{\"statement\": \"The CSV export SHOULD use UTF-8 encoding with a header row.\", \"rank\": \"SHOULD\", \"scope\": \"CSV export\", \"because\": \"Standard encoding and headers make the file easy to import.\"},\n{\"statement\": \"The Ortiz Accounting export MAY be produced by filtering to that client, selecting all matching invoices and exporting.\", \"rank\": \"MAY\", \"scope\": \"Client filter and CSV export\", \"because\": \"This is the documented way to produce the one-client file without exposing other clients' data.\"}\n]"
+}

@@ -1,0 +1,15 @@
+{
+  "task": "T4",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Every client-facing screen, message, and email MUST show only the freelancer's business name and details, and MUST NOT include any Halyard name, logo, \"powered by\" line, plan reference, or upsell.",
+      "rank": "MUST",
+      "scope": "client portal, invoice emails, payment and receipt pages, any surface a client sees",
+      "because": "The client is the freelancer's customer, and any Halyard branding or sales line would make the freelancer look bad.",
+      "applies_when": "Designing or writing any screen, message, or email that a freelancer's client sees or receives."
+    }
+  ],
+  "cost": 0.00541385,
+  "raw": "[{\"statement\": \"Every client-facing screen, message, and email MUST show only the freelancer's business name and details, and MUST NOT include any Halyard name, logo, \\\"powered by\\\" line, plan reference, or upsell.\", \"rank\": \"MUST\", \"scope\": \"client portal, invoice emails, payment and receipt pages, any surface a client sees\", \"because\": \"The client is the freelancer's customer, and any Halyard branding or sales line would make the freelancer look bad.\", \"applies_when\": \"Designing or writing any screen, message, or email that a freelancer's client sees or receives.\"}]"
+}

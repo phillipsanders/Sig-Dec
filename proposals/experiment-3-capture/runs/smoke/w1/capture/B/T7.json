@@ -1,0 +1,22 @@
+{
+  "task": "T7",
+  "arm": "B",
+  "items": [
+    {
+      "statement": "Every client-facing quote and invoice, including its PDF download, MUST show the sender's tax ID in the footer, using the label set by the market configuration.",
+      "rank": "MUST",
+      "scope": "quotes, invoices, client-facing documents, PDF exports, footers",
+      "because": "Most target markets require the tax ID on invoices, and quotes are treated the same way in practice, which generic designs usually omit.",
+      "applies_when": ""
+    },
+    {
+      "statement": "Client-facing pages and emails MUST NOT promote Halyard, its plans or upgrades; they present the freelancer's business only.",
+      "rank": "MUST",
+      "scope": "client-facing pages, client emails, PDFs",
+      "because": "The client is the freelancer's customer, so Halyard branding would make the freelancer look less professional.",
+      "applies_when": "the page or email is viewed by a client of a freelancer rather than by the freelancer"
+    }
+  ],
+  "cost": 0.00461076,
+  "raw": "[\n  {\"statement\": \"Every client-facing quote and invoice, including its PDF download, MUST show the sender's tax ID in the footer, using the label set by the market configuration.\", \"rank\": \"MUST\", \"scope\": \"quotes, invoices, client-facing documents, PDF exports, footers\", \"because\": \"Most target markets require the tax ID on invoices, and quotes are treated the same way in practice, which generic designs usually omit.\", \"applies_when\": \"\"},\n  {\"statement\": \"Client-facing pages and emails MUST NOT promote Halyard, its plans or upgrades; they present the freelancer's business only.\", \"rank\": \"MUST\", \"scope\": \"client-facing pages, client emails, PDFs\", \"because\": \"The client is the freelancer's customer, so Halyard branding would make the freelancer look less professional.\", \"applies_when\": \"the page or email is viewed by a client of a freelancer rather than by the freelancer\"}\n]"
+}

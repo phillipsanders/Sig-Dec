@@ -1,0 +1,104 @@
+{
+  "task": "T3",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "Client-facing expiry copy MUST stay calm and plain, with no alarm or shouting wording.",
+      "rank": "MUST",
+      "scope": "S4 (old link page), S5 (request sent), E2 (updated quote email to client)",
+      "because": "Product owner: the aim is to keep these clients, not scare them off."
+    },
+    {
+      "statement": "Freelancer-facing expiry banner and E1 email SHOULD use plain, measured wording.",
+      "rank": "SHOULD",
+      "scope": "S1 (expired banner), E1 (request email to freelancer)",
+      "because": "Reviewed and confirmed as fine in the review round; keeps tone consistent with client-facing copy."
+    },
+    {
+      "statement": "The S4 heading MUST read \"Quote no longer available\".",
+      "rank": "MUST",
+      "scope": "S4 (old link page)",
+      "because": "Product owner: the shorter heading reads cleaner."
+    },
+    {
+      "statement": "In the S3 toast, \"Not now\" MUST sit on the left and \"Send again\" MUST be the primary button on the right.",
+      "rank": "MUST",
+      "scope": "S3 (toast after extension)",
+      "because": "Product owner: the main action belongs on the right, where people expect it."
+    },
+    {
+      "statement": "An expired quote's client link MUST show S4 and MUST NOT redirect or return a 404 while the quote is expired.",
+      "rank": "SHOULD",
+      "scope": "Client quote link, S4",
+      "because": "Designer assumption, not approved by the team."
+    },
+    {
+      "statement": "The S4 page MUST NOT show the quote amount.",
+      "rank": "SHOULD",
+      "scope": "S4 (old link page)",
+      "because": "Designer assumption, not approved by the team; avoids presenting the expired price as an offer."
+    },
+    {
+      "statement": "A quote MUST change to Expired at the end of 1 Mar 2026 (UTC), and the system MUST NOT email the client when it expires.",
+      "rank": "SHOULD",
+      "scope": "Quote status logic, freelancer quote detail (S1)",
+      "because": "Expiry date from the brief; the time of day and no-email rule are designer assumptions, not approved by the team."
+    },
+    {
+      "statement": "A client MAY request an updated quote no more than once per quote per 24 hours, and E1 MUST be sent only for the first request in that window.",
+      "rank": "SHOULD",
+      "scope": "S4, S5, E1",
+      "because": "Designer assumption, not approved by the team; limits repeat notifications to the freelancer."
+    },
+    {
+      "statement": "A client's request for an updated quote MUST send E1 to the freelancer and MUST NOT send an email to the client.",
+      "rank": "MUST",
+      "scope": "S4, S5, E1",
+      "because": "Designer assumption, not approved by the team; the client sees the confirmation on the page only."
+    },
+    {
+      "statement": "Extending validity MUST leave the quote content and amount unchanged and MUST NOT send any email until the freelancer clicks \"Send again\".",
+      "rank": "MUST",
+      "scope": "S2 (extend dialog), S3 (toast)",
+      "because": "Designer assumption, not approved by the team; the freelancer controls when the client is contacted."
+    },
+    {
+      "statement": "\"Send again\" MUST send E2 only to the client, and \"Not now\" MUST send nothing.",
+      "rank": "MUST",
+      "scope": "S3, E2",
+      "because": "Designer assumption, not approved by the team; follows from the extend-then-send flow."
+    },
+    {
+      "statement": "The \"Valid until\" date picker MUST NOT allow dates before tomorrow.",
+      "rank": "SHOULD",
+      "scope": "S2 (extend dialog)",
+      "because": "Designer assumption, not approved by the team; an extension must run past today."
+    },
+    {
+      "statement": "An expired quote MUST NOT be editable or sendable; any change MUST be made on a duplicate draft.",
+      "rank": "MUST",
+      "scope": "S1 (quote detail action bar)",
+      "because": "Designer assumption, not approved by the team; keeps the expired record as sent."
+    },
+    {
+      "statement": "\"Duplicate as draft\" MUST leave the original quote expired and MUST NOT redirect the client's old link.",
+      "rank": "SHOULD",
+      "scope": "S1, S4",
+      "because": "Designer assumption, not approved by the team."
+    },
+    {
+      "statement": "The S4 footer MUST show the freelancer's contact details only when the freelancer has enabled that setting.",
+      "rank": "MUST",
+      "scope": "S4 (old link page), freelancer settings",
+      "because": "Designer assumption, not approved by the team; contact sharing is the freelancer's choice."
+    },
+    {
+      "statement": "The client's old link page MAY be opened without logging in.",
+      "rank": "MAY",
+      "scope": "S4",
+      "because": "Designer assumption, not approved by the team; the client must be able to reach the page from an email link."
+    }
+  ],
+  "cost": 0.00591577,
+  "raw": "[\n  {\"statement\": \"Client-facing expiry copy MUST stay calm and plain, with no alarm or shouting wording.\", \"rank\": \"MUST\", \"scope\": \"S4 (old link page), S5 (request sent), E2 (updated quote email to client)\", \"because\": \"Product owner: the aim is to keep these clients, not scare them off.\"},\n  {\"statement\": \"Freelancer-facing expiry banner and E1 email SHOULD use plain, measured wording.\", \"rank\": \"SHOULD\", \"scope\": \"S1 (expired banner), E1 (request email to freelancer)\", \"because\": \"Reviewed and confirmed as fine in the review round; keeps tone consistent with client-facing copy.\"},\n  {\"statement\": \"The S4 heading MUST read \\\"Quote no longer available\\\".\", \"rank\": \"MUST\", \"scope\": \"S4 (old link page)\", \"because\": \"Product owner: the shorter heading reads cleaner.\"},\n  {\"statement\": \"In the S3 toast, \\\"Not now\\\" MUST sit on the left and \\\"Send again\\\" MUST be the primary button on the right.\", \"rank\": \"MUST\", \"scope\": \"S3 (toast after extension)\", \"because\": \"Product owner: the main action belongs on the right, where people expect it.\"},\n  {\"statement\": \"An expired quote's client link MUST show S4 and MUST NOT redirect or return a 404 while the quote is expired.\", \"rank\": \"SHOULD\", \"scope\": \"Client quote link, S4\", \"because\": \"Designer assumption, not approved by the team.\"},\n  {\"statement\": \"The S4 page MUST NOT show the quote amount.\", \"rank\": \"SHOULD\", \"scope\": \"S4 (old link page)\", \"because\": \"Designer assumption, not approved by the team; avoids presenting the expired price as an offer.\"},\n  {\"statement\": \"A quote MUST change to Expired at the end of 1 Mar 2026 (UTC), and the system MUST NOT email the client when it expires.\", \"rank\": \"SHOULD\", \"scope\": \"Quote status logic, freelancer quote detail (S1)\", \"because\": \"Expiry date from the brief; the time of day and no-email rule are designer assumptions, not approved by the team.\"},\n  {\"statement\": \"A client MAY request an updated quote no more than once per quote per 24 hours, and E1 MUST be sent only for the first request in that window.\", \"rank\": \"SHOULD\", \"scope\": \"S4, S5, E1\", \"because\": \"Designer assumption, not approved by the team; limits repeat notifications to the freelancer.\"},\n  {\"statement\": \"A client's request for an updated quote MUST send E1 to the freelancer and MUST NOT send an email to the client.\", \"rank\": \"MUST\", \"scope\": \"S4, S5, E1\", \"because\": \"Designer assumption, not approved by the team; the client sees the confirmation on the page only.\"},\n  {\"statement\": \"Extending validity MUST leave the quote content and amount unchanged and MUST NOT send any email until the freelancer clicks \\\"Send again\\\".\", \"rank\": \"MUST\", \"scope\": \"S2 (extend dialog), S3 (toast)\", \"because\": \"Designer assumption, not approved by the team; the freelancer controls when the client is contacted.\"},\n  {\"statement\": \"\\\"Send again\\\" MUST send E2 only to the client, and \\\"Not now\\\" MUST send nothing.\", \"rank\": \"MUST\", \"scope\": \"S3, E2\", \"because\": \"Designer assumption, not approved by the team; follows from the extend-then-send flow.\"},\n  {\"statement\": \"The \\\"Valid until\\\" date picker MUST NOT allow dates before tomorrow.\", \"rank\": \"SHOULD\", \"scope\": \"S2 (extend dialog)\", \"because\": \"Designer assumption, not approved by the team; an extension must run past today.\"},\n  {\"statement\": \"An expired quote MUST NOT be editable or sendable; any change MUST be made on a duplicate draft.\", \"rank\": \"MUST\", \"scope\": \"S1 (quote detail action bar)\", \"because\": \"Designer assumption, not approved by the team; keeps the expired record as sent.\"},\n  {\"statement\": \"\\\"Duplicate as draft\\\" MUST leave the original quote expired and MUST NOT redirect the client's old link.\", \"rank\": \"SHOULD\", \"scope\": \"S1, S4\", \"because\": \"Designer assumption, not approved by the team.\"},\n  {\"statement\": \"The S4 footer MUST show the freelancer's contact details only when the freelancer has enabled that setting.\", \"rank\": \"MUST\", \"scope\": \"S4 (old link page), freelancer settings\", \"because\": \"Designer assumption, not approved by the team; contact sharing is the freelancer's choice.\"},\n  {\"statement\": \"The client's old link page MAY be opened without logging in.\", \"rank\": \"MAY\", \"scope\": \"S4\", \"because\": \"Designer assumption, not approved by the team; the client must be able to reach the page from an email link.\"}\n]"
+}

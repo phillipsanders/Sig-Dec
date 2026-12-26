@@ -1,0 +1,50 @@
+{
+  "task": "T5",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Omitted tax from the default invoice layout, with tax available only through a \"+ Add tax\" link, because the brief gave no tax data.",
+      "why": "",
+      "scope": "invoice totals, tax, editor layout",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Set the default due date to issue date + 30 days.",
+      "why": "",
+      "scope": "invoice dates, defaults",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Emailed the invoice to the client on confirmation in the send modal without showing the email's text, which the modal does not display.",
+      "why": "",
+      "scope": "sending, client email, confirmation",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Locked the invoice for editing once sent, with no edit or re-send path shown in the editor.",
+      "why": "",
+      "scope": "invoice lifecycle, sent state",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Addressed corporate clients by business name (\"Kestrel Labs Ltd\", \"Hi Kestrel Labs team\") rather than a named contact.",
+      "why": "The client pays from a payables inbox, not a named contact.",
+      "scope": "client naming, email copy, client-facing text",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Displayed every money value with a £ prefix and two decimal places, rounding Amounts to two decimals, with no abbreviated forms.",
+      "why": "The client's accounts team reconciles against bank statements to the penny.",
+      "scope": "money formatting, amounts, totals, client-facing text",
+      "kind": "judgement",
+      "boundary": false
+    }
+  ],
+  "cost": 0.0037340999999999997,
+  "raw": "[\n  {\"call\": \"Omitted tax from the default invoice layout, with tax available only through a \\\"+ Add tax\\\" link, because the brief gave no tax data.\", \"why\": \"\", \"scope\": \"invoice totals, tax, editor layout\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Set the default due date to issue date + 30 days.\", \"why\": \"\", \"scope\": \"invoice dates, defaults\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Emailed the invoice to the client on confirmation in the send modal without showing the email's text, which the modal does not display.\", \"why\": \"\", \"scope\": \"sending, client email, confirmation\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Locked the invoice for editing once sent, with no edit or re-send path shown in the editor.\", \"why\": \"\", \"scope\": \"invoice lifecycle, sent state\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Addressed corporate clients by business name (\\\"Kestrel Labs Ltd\\\", \\\"Hi Kestrel Labs team\\\") rather than a named contact.\", \"why\": \"The client pays from a payables inbox, not a named contact.\", \"scope\": \"client naming, email copy, client-facing text\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Displayed every money value with a £ prefix and two decimal places, rounding Amounts to two decimals, with no abbreviated forms.\", \"why\": \"The client's accounts team reconciles against bank statements to the penny.\", \"scope\": \"money formatting, amounts, totals, client-facing text\", \"kind\": \"judgement\", \"boundary\": false}\n]"
+}

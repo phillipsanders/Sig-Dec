@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "\"Summary line: **7 invoices · £9,315.40 outstanding**\"; \"Amounts: £2,400.00 for the largest invoice, and so on (DEC-005).\""
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Each card contains: ... Subject line (editable) ... Message body (editable), pre-filled from the template below\"; \"Primary button: **Send 7 reminders**\"; \"Every message is shown in full and confirmed with one button before sending.\""
+    }
+  },
+  "cost": 0.0009256
+}

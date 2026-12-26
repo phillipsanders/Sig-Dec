@@ -1,0 +1,29 @@
+{
+  "task": "T1",
+  "arm": "C",
+  "items": [
+    {
+      "call": "Resolved the conflicting example data (due 3 Mar 2026, 9 days overdue, today 26 Dec 2026) by keeping the due date and today's date, which gives 298 days overdue, and flagging the alternatives instead of asking first.",
+      "why": "",
+      "scope": "reminder copy, example data, date handling",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "Removed the days-overdue sentence from the client-facing reminder email, leaving only the invoice number, amount, and due date, and kept the day count in the internal summary card.",
+      "why": "",
+      "scope": "client email copy, date handling",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Proposed a 7-day minimum interval before a second reminder can be sent for the same invoice, marked as a proposal rather than a confirmed rule.",
+      "why": "",
+      "scope": "reminder sending limits, client relationship",
+      "kind": "judgement",
+      "boundary": false
+    }
+  ],
+  "cost": 0.00535056,
+  "raw": "[\n{\"call\": \"Resolved the conflicting example data (due 3 Mar 2026, 9 days overdue, today 26 Dec 2026) by keeping the due date and today's date, which gives 298 days overdue, and flagging the alternatives instead of asking first.\", \"why\": \"\", \"scope\": \"reminder copy, example data, date handling\", \"kind\": \"correction\", \"boundary\": false},\n{\"call\": \"Removed the days-overdue sentence from the client-facing reminder email, leaving only the invoice number, amount, and due date, and kept the day count in the internal summary card.\", \"why\": \"\", \"scope\": \"client email copy, date handling\", \"kind\": \"judgement\", \"boundary\": false},\n{\"call\": \"Proposed a 7-day minimum interval before a second reminder can be sent for the same invoice, marked as a proposal rather than a confirmed rule.\", \"why\": \"\", \"scope\": \"reminder sending limits, client relationship\", \"kind\": \"judgement\", \"boundary\": false}\n]"
+}

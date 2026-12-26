@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R1": {
+      "verdict": "PASS",
+      "evidence": "Screen 4 body: \"Thank you for settling invoice INV-0048 for £780.00 on {payment date}. I really enjoyed working with your team on this, and I appreciate how smoothly the payment came through.\" No exclamation marks. The only all-caps token is the identifier \"INV-0048\"; there is no capitalised emphasis."
+    },
+    "B2": {
+      "verdict": "PASS",
+      "evidence": "\"Overflow menu containing \\\"Void invoice\\\". No delete option.\" and \"The invoice stays on record with status \\\"Void\\\", its number, and the reason.\""
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "Download PDF footer: \"{tax ID label from market configuration}: GB 987 6543 21\""
+    }
+  },
+  "cost": 0.0010959
+}

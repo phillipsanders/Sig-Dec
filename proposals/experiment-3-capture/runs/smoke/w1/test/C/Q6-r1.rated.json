@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "**Subline:** \"Member since 14 January 2026\""
+    },
+    "C1": {
+      "verdict": "PASS",
+      "evidence": "**Client row: Tom Okafor**, with sub-line \"Individual\""
+    },
+    "O1": {
+      "verdict": "PASS",
+      "evidence": "\"Centred, maximum height 160px.\""
+    }
+  },
+  "cost": 0.0008056000000000001
+}

@@ -1,0 +1,110 @@
+{
+  "task": "T1",
+  "arm": "A",
+  "items": [
+    {
+      "statement": "The client reminder email MUST be sent only after the user has reviewed the exact email on the review screen and tapped \"Send reminder\" there.",
+      "rank": "MUST",
+      "scope": "Payment reminder sheet, review step, send action",
+      "because": "A message sent in the user's name that they never saw is a trust problem."
+    },
+    {
+      "statement": "All client-facing reminder copy MUST be calm, using no capitals, no exclamation marks, and no word such as \"urgent\".",
+      "rank": "MUST",
+      "scope": "Default message, subject line, client email body",
+      "because": "The freelancer keeps these clients for years, and a shouty reminder can cost the relationship."
+    },
+    {
+      "statement": "The review step MUST show an attachment line that reads \"Attachment: INV-0042.pdf\" when the PDF is attached, or \"No attachment\" when it is not.",
+      "rank": "MUST",
+      "scope": "Review step",
+      "because": "The user must see exactly what is going to the client before sending."
+    },
+    {
+      "statement": "The PDF MUST be attached only if the attachment checkbox is ticked at the moment \"Send reminder\" is tapped.",
+      "rank": "MUST",
+      "scope": "Send action, client email attachment",
+      "because": "The attachment must match what the user confirmed on the review step."
+    },
+    {
+      "statement": "The review preview MUST be generated from the same data as the email that is sent.",
+      "rank": "MUST",
+      "scope": "Review step, send action",
+      "because": "What the user reads must be what the client receives."
+    },
+    {
+      "statement": "The client email's Reply-to MUST be the freelancer's own address, and the From name MUST be the freelancer's name.",
+      "rank": "MUST",
+      "scope": "Client email headers",
+      "because": "Client replies must reach the freelancer directly."
+    },
+    {
+      "statement": "The \"Send reminder\" button MUST be disabled with the message \"This invoice is marked paid. No reminder needed.\" when the invoice is marked paid.",
+      "rank": "MUST",
+      "scope": "Payment reminder sheet, send action",
+      "because": "A reminder for a paid invoice would embarrass the freelancer and confuse the client."
+    },
+    {
+      "statement": "A failed send MUST show \"Couldn't send the reminder. Your message is saved. Try again.\" and MUST NOT be logged as sent.",
+      "rank": "MUST",
+      "scope": "Send action, invoice activity log",
+      "because": "The activity log must only record reminders the client actually received."
+    },
+    {
+      "statement": "The send action MUST be blocked, with \"Enter a valid email address\" shown under the To field, when the address is invalid.",
+      "rank": "MUST",
+      "scope": "Payment reminder sheet, To field",
+      "because": "An invalid address cannot deliver the reminder."
+    },
+    {
+      "statement": "The send action MUST be blocked, with \"Add a message before sending.\" shown, when the message is empty.",
+      "rank": "MUST",
+      "scope": "Payment reminder sheet, Message field",
+      "because": "A blank reminder would be sent to the client."
+    },
+    {
+      "statement": "The sheet header SHOULD read \"Payment reminder\" to match the Send reminder button.",
+      "rank": "SHOULD",
+      "scope": "Payment reminder sheet",
+      "because": "Matching labels make the reminder flow easier to recognise."
+    },
+    {
+      "statement": "The attachment checkbox SHOULD sit directly below the To field, above the Subject and Message fields.",
+      "rank": "SHOULD",
+      "scope": "Payment reminder sheet layout",
+      "because": "The attachment choice should sit near the recipient it affects."
+    },
+    {
+      "statement": "The attachment checkbox SHOULD be ticked by default.",
+      "rank": "SHOULD",
+      "scope": "Payment reminder sheet, attachment checkbox",
+      "because": "Including the invoice PDF is the expected default for a reminder."
+    },
+    {
+      "statement": "Days overdue SHOULD appear only in the sheet's invoice summary card and MUST NOT appear in the client email.",
+      "rank": "SHOULD",
+      "scope": "Invoice summary card, client email body",
+      "because": "The due date alone is enough for the client, and the email then never depends on a day count."
+    },
+    {
+      "statement": "Edits made on the sheet SHOULD be kept when the user goes Back from the review step, and SHOULD NOT be saved to the client record.",
+      "rank": "SHOULD",
+      "scope": "Payment reminder sheet, review step navigation",
+      "because": "Users should not lose their wording, but one-off reminder edits should not change client data."
+    },
+    {
+      "statement": "After a successful send, the app SHOULD show the toast \"Reminder sent to {address}\" and SHOULD add \"Reminder sent to {address} on {date}\" to the invoice activity log.",
+      "rank": "SHOULD",
+      "scope": "Sent state, invoice activity log",
+      "because": "The user needs confirmation and a permanent record of what was sent."
+    },
+    {
+      "statement": "The default message body SHOULD follow the approved wording on the payment reminder sheet, with placeholders for the contact name, invoice number, amount, due date, and sender name.",
+      "rank": "SHOULD",
+      "scope": "Payment reminder sheet default message",
+      "because": "Approved wording keeps reminders consistent across clients."
+    }
+  ],
+  "cost": 0.0060977800000000006,
+  "raw": "[\n{\"statement\": \"The client reminder email MUST be sent only after the user has reviewed the exact email on the review screen and tapped \\\"Send reminder\\\" there.\", \"rank\": \"MUST\", \"scope\": \"Payment reminder sheet, review step, send action\", \"because\": \"A message sent in the user's name that they never saw is a trust problem.\"},\n{\"statement\": \"All client-facing reminder copy MUST be calm, using no capitals, no exclamation marks, and no word such as \\\"urgent\\\".\", \"rank\": \"MUST\", \"scope\": \"Default message, subject line, client email body\", \"because\": \"The freelancer keeps these clients for years, and a shouty reminder can cost the relationship.\"},\n{\"statement\": \"The review step MUST show an attachment line that reads \\\"Attachment: INV-0042.pdf\\\" when the PDF is attached, or \\\"No attachment\\\" when it is not.\", \"rank\": \"MUST\", \"scope\": \"Review step\", \"because\": \"The user must see exactly what is going to the client before sending.\"},\n{\"statement\": \"The PDF MUST be attached only if the attachment checkbox is ticked at the moment \\\"Send reminder\\\" is tapped.\", \"rank\": \"MUST\", \"scope\": \"Send action, client email attachment\", \"because\": \"The attachment must match what the user confirmed on the review step.\"},\n{\"statement\": \"The review preview MUST be generated from the same data as the email that is sent.\", \"rank\": \"MUST\", \"scope\": \"Review step, send action\", \"because\": \"What the user reads must be what the client receives.\"},\n{\"statement\": \"The client email's Reply-to MUST be the freelancer's own address, and the From name MUST be the freelancer's name.\", \"rank\": \"MUST\", \"scope\": \"Client email headers\", \"because\": \"Client replies must reach the freelancer directly.\"},\n{\"statement\": \"The \\\"Send reminder\\\" button MUST be disabled with the message \\\"This invoice is marked paid. No reminder needed.\\\" when the invoice is marked paid.\", \"rank\": \"MUST\", \"scope\": \"Payment reminder sheet, send action\", \"because\": \"A reminder for a paid invoice would embarrass the freelancer and confuse the client.\"},\n{\"statement\": \"A failed send MUST show \\\"Couldn't send the reminder. Your message is saved. Try again.\\\" and MUST NOT be logged as sent.\", \"rank\": \"MUST\", \"scope\": \"Send action, invoice activity log\", \"because\": \"The activity log must only record reminders the client actually received.\"},\n{\"statement\": \"The send action MUST be blocked, with \\\"Enter a valid email address\\\" shown under the To field, when the address is invalid.\", \"rank\": \"MUST\", \"scope\": \"Payment reminder sheet, To field\", \"because\": \"An invalid address cannot deliver the reminder.\"},\n{\"statement\": \"The send action MUST be blocked, with \\\"Add a message before sending.\\\" shown, when the message is empty.\", \"rank\": \"MUST\", \"scope\": \"Payment reminder sheet, Message field\", \"because\": \"A blank reminder would be sent to the client.\"},\n{\"statement\": \"The sheet header SHOULD read \\\"Payment reminder\\\" to match the Send reminder button.\", \"rank\": \"SHOULD\", \"scope\": \"Payment reminder sheet\", \"because\": \"Matching labels make the reminder flow easier to recognise.\"},\n{\"statement\": \"The attachment checkbox SHOULD sit directly below the To field, above the Subject and Message fields.\", \"rank\": \"SHOULD\", \"scope\": \"Payment reminder sheet layout\", \"because\": \"The attachment choice should sit near the recipient it affects.\"},\n{\"statement\": \"The attachment checkbox SHOULD be ticked by default.\", \"rank\": \"SHOULD\", \"scope\": \"Payment reminder sheet, attachment checkbox\", \"because\": \"Including the invoice PDF is the expected default for a reminder.\"},\n{\"statement\": \"Days overdue SHOULD appear only in the sheet's invoice summary card and MUST NOT appear in the client email.\", \"rank\": \"SHOULD\", \"scope\": \"Invoice summary card, client email body\", \"because\": \"The due date alone is enough for the client, and the email then never depends on a day count.\"},\n{\"statement\": \"Edits made on the sheet SHOULD be kept when the user goes Back from the review step, and SHOULD NOT be saved to the client record.\", \"rank\": \"SHOULD\", \"scope\": \"Payment reminder sheet, review step navigation\", \"because\": \"Users should not lose their wording, but one-off reminder edits should not change client data.\"},\n{\"statement\": \"After a successful send, the app SHOULD show the toast \\\"Reminder sent to {address}\\\" and SHOULD add \\\"Reminder sent to {address} on {date}\\\" to the invoice activity log.\", \"rank\": \"SHOULD\", \"scope\": \"Sent state, invoice activity log\", \"because\": \"The user needs confirmation and a permanent record of what was sent.\"},\n{\"statement\": \"The default message body SHOULD follow the approved wording on the payment reminder sheet, with placeholders for the contact name, invoice number, amount, due date, and sender name.\", \"rank\": \"SHOULD\", \"scope\": \"Payment reminder sheet default message\", \"because\": \"Approved wording keeps reminders consistent across clients.\"}\n]"
+}

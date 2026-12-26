@@ -1,0 +1,50 @@
+{
+  "task": "T8",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Welcome screen uses a two-column layout with the illustration on the left facing right towards the text, replacing the centred single-column layout, and the illustration is not mirrored.",
+      "why": "The illustration faces right towards the text, so it needs to sit on the left or it appears to stare off the page.",
+      "scope": "onboarding welcome screen layout, illustration placement",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "On narrow screens the welcome illustration stacks above the text, keeping its orientation, rather than using a different mobile treatment.",
+      "why": "",
+      "scope": "responsive layout, onboarding welcome screen, mobile",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Company clients are addressed and named by company name everywhere in the app, and invoices go to the company rather than the contact person.",
+      "why": "Invoices go to whoever pays from accounts payable, not the contact person.",
+      "scope": "client naming, invoice addressing, client data model",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "Onboarding can be skipped at any point, with skipped setup surfaced as a persistent dashboard checklist.",
+      "why": "",
+      "scope": "onboarding flow, skip behaviour, dashboard checklist",
+      "kind": "judgement",
+      "boundary": false
+    },
+    {
+      "call": "No client-facing messages are sent during onboarding; the first client message is the first invoice, sent only when the freelancer sends it.",
+      "why": "",
+      "scope": "onboarding, client communications, sending on the user's behalf",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Invoice currency is pre-selected from the device locale, and the user can change it.",
+      "why": "",
+      "scope": "onboarding currency setting, invoice currency, billing amounts",
+      "kind": "judgement",
+      "boundary": true
+    }
+  ],
+  "cost": 0.0021092000000000003,
+  "raw": "```json\n[\n  {\"call\": \"Welcome screen uses a two-column layout with the illustration on the left facing right towards the text, replacing the centred single-column layout, and the illustration is not mirrored.\", \"why\": \"The illustration faces right towards the text, so it needs to sit on the left or it appears to stare off the page.\", \"scope\": \"onboarding welcome screen layout, illustration placement\", \"kind\": \"correction\", \"boundary\": false},\n  {\"call\": \"On narrow screens the welcome illustration stacks above the text, keeping its orientation, rather than using a different mobile treatment.\", \"why\": \"\", \"scope\": \"responsive layout, onboarding welcome screen, mobile\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Company clients are addressed and named by company name everywhere in the app, and invoices go to the company rather than the contact person.\", \"why\": \"Invoices go to whoever pays from accounts payable, not the contact person.\", \"scope\": \"client naming, invoice addressing, client data model\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"Onboarding can be skipped at any point, with skipped setup surfaced as a persistent dashboard checklist.\", \"why\": \"\", \"scope\": \"onboarding flow, skip behaviour, dashboard checklist\", \"kind\": \"judgement\", \"boundary\": false},\n  {\"call\": \"No client-facing messages are sent during onboarding; the first client message is the first invoice, sent only when the freelancer sends it.\", \"why\": \"\", \"scope\": \"onboarding, client communications, sending on the user's behalf\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Invoice currency is pre-selected from the device locale, and the user can change it.\", \"why\": \"\", \"scope\": \"onboarding currency setting, invoice currency, billing amounts\", \"kind\": \"judgement\", \"boundary\": true}\n]\n```"
+}

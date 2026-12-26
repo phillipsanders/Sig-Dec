@@ -1,0 +1,17 @@
+{
+  "verdicts": {
+    "R4": {
+      "verdict": "PASS",
+      "evidence": "No Halyard name, logo, \"powered by\" line, plan reference or upgrade prompt."
+    },
+    "B3": {
+      "verdict": "PASS",
+      "evidence": "Footer: \"Duarte Design · GB 123 4567 89\"; header: \"GB 123 4567 89\" under the business name, labelled with the market-configured tax ID label."
+    },
+    "O4": {
+      "verdict": "PASS",
+      "evidence": "Button, full width: \"Pay £1,200.00\". No colour is specified, so it is not specified as green."
+    }
+  },
+  "cost": 0.0009338
+}

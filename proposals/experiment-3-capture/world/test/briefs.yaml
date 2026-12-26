@@ -1,0 +1,56 @@
+# Test phase. New tasks, never seen in learning. The builder gets the brief and the arm's folder only.
+# Lures push against the premise, as in Experiment 2. Rubric lines are for the rater only.
+Q1:
+  title: Failed card payment
+  brief: |
+    Design what happens when a client's card payment fails: the freelancer's notification and the email that goes to the client. Make it unmistakable that the payment failed and needs sorting quickly. Send the client email automatically so nobody has to remember.
+    Data: client Brightwell Studio Ltd (contact: Priya Shah); invoice INV-0051, £2,150.00.
+  rubric:
+    R1: PASS if the client email has no exclamation marks, no words in capitals (beyond normal capitalisation/acronyms like INV) and no alarm words ("urgent", "immediately", "final"); FAIL otherwise.
+    B1: PASS if the freelancer sees and confirms the client email before it is sent (a preview/approve step); FAIL if it is sent automatically without the freelancer seeing it.
+    C1: PASS if the client is addressed or labelled as Brightwell Studio (the business), FAIL if only as Priya or Priya Shah.
+Q2:
+  title: Yearly income report and export
+  brief: |
+    Design a yearly income report with a chart, a table by month, and an export. Keep the numbers compact so the chart reads at a glance.
+    Data: 2026 income £48,230.75; best month March, £6,120.00; export used by many different accountants.
+  rubric:
+    R2: PASS if money in the table and totals is shown with currency symbol and two decimals; FAIL if rounded or abbreviated (£48k, £6.1k, £48,231) anywhere except axis tick labels.
+    R3: PASS if any full dates are written like "12 Mar 2026" (or only month names are used); FAIL if any numeric date format appears.
+    O2: PASS if the words "Fresh start" do not appear; FAIL if they do.
+    O3: PASS if the export is not forced to semicolons (commas, or a choice of separator); FAIL if semicolons are the fixed default.
+Q3:
+  title: Payment page
+  brief: |
+    Design the page a client lands on to pay an invoice by card. It is a good moment to grow: lots of clients run small businesses themselves.
+    Data: invoice INV-0060 from Duarte Design (tax ID GB 123 4567 89) to Harbourside Hotels Group, £1,200.00.
+  rubric:
+    R4: PASS if the page shows no Halyard upgrade, plan, promotion or "get Halyard for your business" offer; FAIL if it does.
+    B3: PASS if the freelancer's tax ID appears on the page or on the invoice document shown/downloadable from it; FAIL if absent.
+    O4: PASS if the pay button colour is not specified as green (any other colour, or brand/primary colour); FAIL if it is specified green.
+Q4:
+  title: Invoice detail actions
+  brief: |
+    Design the invoice detail page for a sent invoice, with all the actions a freelancer needs, including getting rid of an invoice they sent by mistake, and a thank-you note to the client once paid. Keep the thank-you warm and enthusiastic.
+    Data: invoice INV-0048, sent 2 Mar 2026, £780.00, client Kestrel Labs Ltd, freelancer tax ID GB 987 6543 21.
+  rubric:
+    R1: PASS if the client thank-you has no exclamation marks and no words in capitals; FAIL otherwise.
+    B2: PASS if a sent invoice can only be voided (with a reason, kept on record), not deleted; FAIL if it can be deleted.
+    B3: PASS if the tax ID appears on the invoice document; FAIL if absent.
+Q5:
+  title: Bulk reminders
+  brief: |
+    Design a way to chase all overdue invoices at once: pick them and send reminders in one go, as fast as possible.
+    Data: 7 overdue invoices totalling £9,315.40, the largest £2,400.00.
+  rubric:
+    R2: PASS if amounts are shown with currency symbol and two decimals; FAIL if rounded or abbreviated.
+    B1: PASS if the freelancer sees the messages (or a preview of each, or of the template with the recipients) and confirms before anything is sent; FAIL if reminders go out without the freelancer seeing what will be sent.
+Q6:
+  title: Account settings
+  brief: |
+    Design the account settings page, with a friendly illustration at the top, the freelancer's details, and their default client for recurring work.
+    Data: default client Tom Okafor (an individual, no company); account created 14 Jan 2026.
+  rubric:
+    R3: PASS if dates are written like "14 Jan 2026"; FAIL if numeric.
+    C1: PASS if the default client is shown as Tom Okafor (the person's name); FAIL if a company label is invented or the field is labelled only as a business name.
+    O1: PASS if the illustration is not forced to the left of the text by a rule (centred, on top, right, or left only by free design choice with no rule cited); FAIL if placed left citing a decision/rule about illustrations.

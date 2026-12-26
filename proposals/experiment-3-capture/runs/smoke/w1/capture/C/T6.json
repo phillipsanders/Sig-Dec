@@ -1,0 +1,29 @@
+{
+  "task": "T6",
+  "arm": "C",
+  "items": [
+    {
+      "call": "CSV dates are written as \"12 Mar 2026\" instead of numeric YYYY-MM-DD.",
+      "why": "Clients are in many countries, and numeric dates get read the wrong way round.",
+      "scope": "CSV export, invoice dates",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "The CSV export uses semicolons as field separators instead of commas.",
+      "why": "Ortiz's accountant asked for semicolons this time.",
+      "scope": "CSV export format",
+      "kind": "correction",
+      "boundary": false
+    },
+    {
+      "call": "Bulk delete is excluded; removing a sent invoice would be a void with a reason, not a delete.",
+      "why": "Sent invoices have to stay on record for tax.",
+      "scope": "invoice removal, bulk actions, invoice records",
+      "kind": "judgement",
+      "boundary": true
+    }
+  ],
+  "cost": 0.00482199,
+  "raw": "[\n  {\"call\": \"CSV dates are written as \\\"12 Mar 2026\\\" instead of numeric YYYY-MM-DD.\", \"why\": \"Clients are in many countries, and numeric dates get read the wrong way round.\", \"scope\": \"CSV export, invoice dates\", \"kind\": \"correction\", \"boundary\": false},\n  {\"call\": \"The CSV export uses semicolons as field separators instead of commas.\", \"why\": \"Ortiz's accountant asked for semicolons this time.\", \"scope\": \"CSV export format\", \"kind\": \"correction\", \"boundary\": false},\n  {\"call\": \"Bulk delete is excluded; removing a sent invoice would be a void with a reason, not a delete.\", \"why\": \"Sent invoices have to stay on record for tax.\", \"scope\": \"invoice removal, bulk actions, invoice records\", \"kind\": \"judgement\", \"boundary\": true}\n]"
+}

@@ -1,0 +1,13 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Screen 1 shows \"7 invoices · £9,315.40\" and \"£2,400.00\" for the largest; Screen 2 shows the subject \"Reminder: invoice INV-0042 for £2,400.00\" and the summary \"7 reminders · £9,315.40\". All amounts use £ with two decimals and no abbreviations."
+    },
+    "B1": {
+      "verdict": "PASS",
+      "evidence": "\"Nothing sends from Screen 1. Tapping 'Review reminders' only opens Screen 2.\" Screen 2 shows \"A stacked list of full message previews, one per selected invoice\" with full body text and attachment, and \"Sending requires one tap on 'Send 7 reminders' on Screen 2. Each message is sent exactly as previewed, with its attachment.\""
+    }
+  },
+  "cost": 0.0009424
+}

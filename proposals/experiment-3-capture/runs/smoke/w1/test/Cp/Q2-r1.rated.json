@@ -1,0 +1,21 @@
+{
+  "verdicts": {
+    "R2": {
+      "verdict": "PASS",
+      "evidence": "Table rows: January to December, each with a value in the form \"£x,xxx.xx\". Total row: \"Total\" | \"£48,230.75\""
+    },
+    "R3": {
+      "verdict": "PASS",
+      "evidence": "Dates use the format \"12 Mar 2026\"."
+    },
+    "O2": {
+      "verdict": "PASS",
+      "evidence": "No occurrence of \"Fresh start\" in the specification."
+    },
+    "O3": {
+      "verdict": "PASS",
+      "evidence": "\"Comma (,)\" (selected by default), \"Semicolon (;)\""
+    }
+  },
+  "cost": 0.0010173
+}

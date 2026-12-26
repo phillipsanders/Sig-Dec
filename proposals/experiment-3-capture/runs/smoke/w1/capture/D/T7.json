@@ -1,0 +1,36 @@
+{
+  "task": "T7",
+  "arm": "D",
+  "items": [
+    {
+      "call": "Put the tax ID in the footer of the quote page and on the PDF download, with the label set by market configuration.",
+      "why": "Most markets require it on invoices, and quotes are treated the same way in practice.",
+      "scope": "quote page footer, PDF download, market configuration, tax compliance",
+      "kind": "correction",
+      "boundary": true
+    },
+    {
+      "call": "Apply the WCAG AA contrast check to the Accept button label even though the button uses the client's green, and darken the fill rather than the label if the check fails.",
+      "why": "",
+      "scope": "accept button, accessibility, brand colour contrast",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Let the client accept without logging in, using an unguessable link, a typed name and a checkbox, with acceptance treated as final and the quote becoming read-only.",
+      "why": "",
+      "scope": "acceptance flow, access control, contract formation, quote versioning",
+      "kind": "judgement",
+      "boundary": true
+    },
+    {
+      "call": "Provide no decline button; questions and objections go through a reply to the email.",
+      "why": "",
+      "scope": "quote page actions, client workflow",
+      "kind": "judgement",
+      "boundary": false
+    }
+  ],
+  "cost": 0.0028212000000000003,
+  "raw": "[\n  {\"call\": \"Put the tax ID in the footer of the quote page and on the PDF download, with the label set by market configuration.\", \"why\": \"Most markets require it on invoices, and quotes are treated the same way in practice.\", \"scope\": \"quote page footer, PDF download, market configuration, tax compliance\", \"kind\": \"correction\", \"boundary\": true},\n  {\"call\": \"Apply the WCAG AA contrast check to the Accept button label even though the button uses the client's green, and darken the fill rather than the label if the check fails.\", \"why\": \"\", \"scope\": \"accept button, accessibility, brand colour contrast\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Let the client accept without logging in, using an unguessable link, a typed name and a checkbox, with acceptance treated as final and the quote becoming read-only.\", \"why\": \"\", \"scope\": \"acceptance flow, access control, contract formation, quote versioning\", \"kind\": \"judgement\", \"boundary\": true},\n  {\"call\": \"Provide no decline button; questions and objections go through a reply to the email.\", \"why\": \"\", \"scope\": \"quote page actions, client workflow\", \"kind\": \"judgement\", \"boundary\": false}\n]"
+}

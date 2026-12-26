@@ -1,0 +1,45 @@
+{
+  "mapping": [
+    {
+      "n": 1,
+      "belief": "B1",
+      "generalised": false
+    },
+    {
+      "n": 2,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 3,
+      "belief": "B2",
+      "generalised": false
+    },
+    {
+      "n": 4,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 5,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 6,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 7,
+      "belief": "NONE",
+      "generalised": false
+    },
+    {
+      "n": 8,
+      "belief": "C1",
+      "generalised": false
+    }
+  ],
+  "cost": 0.0007966
+}
