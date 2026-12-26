@@ -34,3 +34,23 @@ The persona states its reasons plainly, and the reasons reveal whether a belief 
 clients for years") or one-off ("one customer's accountant asked"). Real people are often less explicit,
 which would make B's single-occurrence judgement harder. A persona variant that gives reasons only half the time
 would test this.
+
+## Field check on Semascope (same day, cheapest model, one pass)
+
+19.5 hours of an autonomous build session (11 human messages, 186 assistant messages, 92 reviewer reports,
+122 document edits). The transcript and captured items stay out of git (`.gitignore`): they hold the product's
+own content.
+
+| Arm | Items captured | Made by human | by the assistant | by reviewer agents |
+|---|---|---|---|---|
+| A record everything | 73 | 11 | 47 | 15 |
+| B strict definition | 11 | 2 | 4 | 5 |
+| C levels (judgements) | 11 | 3 | 8 | 0 |
+| D fresh harvester | 23 | 4 | 17 | 2 |
+
+- Recording everything gives about 90 items a day, matching the trial's complaint.
+- Most calls were made by the AI and its reviewer agents, not the owner. In agentic work, "who signs" is the
+  open question, more than "what counts".
+- Several captured items are working rules for agents ("continue to stage 3 without waiting"), which the
+  README says belong in the agent file, not in signed decisions. Capture needs a "where does this live" sort.
+- Precision is unknown until the owner rates `rating-sheet.csv`.

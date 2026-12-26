@@ -39,14 +39,14 @@ ONEOFF = {k for k, v in BOOK.items() if v["type"] == "one-off"}
 
 # ---------------------------------------------------------------- model calls
 def claude(prompt, system, role, session_id=None, resume=None, fork=False):
-    cmd = ["claude", "-p", prompt, "--model", CFG["models"][role], "--output-format", "json",
+    cmd = ["claude", "-p", "--model", CFG["models"][role], "--output-format", "json",
            "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--system-prompt", system]
     if session_id: cmd += ["--session-id", session_id]
     if resume: cmd += ["--resume", resume]
     if fork: cmd += ["--fork-session"]
     for attempt in range(3):
         try:
-            out = subprocess.run(cmd, cwd=WORK, capture_output=True, text=True, timeout=CFG["timeout_s"])
+            out = subprocess.run(cmd, cwd=WORK, input=prompt, capture_output=True, text=True, timeout=CFG["timeout_s"])
             d = json.loads(out.stdout)
             if d.get("is_error"): raise RuntimeError(d.get("result"))
             return {"text": d["result"], "session_id": d["session_id"], "cost": d.get("total_cost_usd", 0.0),
@@ -288,16 +288,18 @@ def field(path):
         if not f.exists():
             prompt = "Transcript:\n\n" + text
             system = P["capture-D"] if arm == "D" else ("You are reading the transcript of a product task. " + sysp)
+            system += ('\nThe transcript is long and work is done mostly by an AI assistant and reviewer agents. '
+                       'Add to every item "made_by": "human" | "assistant" | "reviewer agent", for who actually made the call.')
             r = claude(prompt, system, "harvester")
             try: items = extract_json(r["text"])
             except ValueError: items = []
-            save(f, {"items": items, "cost": r["cost"]})
+            save(f, {"items": items, "cost": r["cost"], "raw": r["text"][-2000:]})
         res[arm] = load(f)["items"]
-    sheet = ["arm,n,text,rating (keep / judgement / choice / wrong)"]
+    sheet = ["arm,n,made_by,text,rating (keep / judgement / choice / wrong)"]
     for arm, items in res.items():
         for i, it in enumerate(items, 1):
             t = (it.get("statement") or it.get("call") or "").replace('"', "'")
-            sheet.append(f'{arm},{i},"{t}",')
+            sheet.append(f'{arm},{i},{it.get("made_by", "")},"{t}",')
     (out / "rating-sheet.csv").write_text("\n".join(sheet) + "\n")
     print({a: len(v) for a, v in res.items()}, "->", out / "rating-sheet.csv")
 
