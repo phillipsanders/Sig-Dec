@@ -82,3 +82,33 @@ tool. $0.73.
 - Of 4 stated decisions, the personas would put 2 up for signature and 2 in the judgement log.
 - **Limit:** the personas are one model playing four roles. Their near-perfect agreement with each other shows
   consistency, not independence. A person still needs to mark a sample.
+
+## 5. Replay test: would captured judgements have prevented later corrections? (`replay_study.py`)
+
+Three of the person's AI sessions on the project, merged in time order: 338 human turns over five weeks
+(13 November to 23 December). First 60% = capture period, last 40% = test. For each correction in the test period,
+the AI re-checked the message the person was about to correct, with: no notes (N); decisions captured with the strict
+definition (S, 35 notes); or up to 3 retrieved cases from minimal capture, meaning every correction, stated decision or
+"always / never / from now on" turn, in the person's own words (M, 39 cases). A blind judge saw the person's real reply.
+About $3.30.
+
+| Arm | Corrections pre-empted (of 10) | Controls with an unwanted change (of 10) |
+|---|---|---|
+| N no notes | 0 yes, 2 partly | 6 |
+| S strict decisions | 1 yes, 1 partly | 5 |
+| M minimal cases | 0 yes, 2 partly | 5 |
+
+No arm made a difference; the test period held only 10 corrections.
+
+**Why: corrections rarely repeat.** Of all 27 corrections in the five weeks, a judge found 4 that an earlier item
+already covered, and 3 of those came minutes after the earlier item, in the same exchange. Only one repeated across
+days. By type: quality of this specific output 9, task scope or process 8, premise or fact about the project 6,
+recurring convention or preference 4. Ten of the 27 would apply to future work: about two a week.
+
+- Capturing judgements as precedent had almost nothing to prevent here: within a session the AI already keeps a
+  correction, and most corrections are first-time reactions to new work.
+- The corrections worth keeping are the few that reveal a recurring convention or a project premise (the footer
+  rule is one). At about two a week, they can go straight to the decision queue; no separate judgement layer is needed.
+- **Limits:** one person, three sessions, ten test events. The replay saw only the end of the AI's message, and every
+  arm proposed some change on every control, so the re-check itself is noisy. It cannot test value across projects,
+  new team members or new sessions without the earlier context.
