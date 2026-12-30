@@ -7,6 +7,9 @@ tested where a quick test was possible, and revised. Not part of the tested fram
 | Path | What it holds |
 |---|---|
 | `REPORT.md` | The report: what changed, a plain-language part, then the technical evaluation |
+| `DECISION-VOLUME.md` | Choices, judgements and decisions: vocabulary, the AI's position, prior work, evidence and current position |
+| `experiment-3-capture/` | Capture experiment: protocol and scripts, smoke results, real-data studies (aggregates only) |
+| `explainer/` | Plain-language pages: the explainer and the choices, judgements and decisions guide |
 | `analysis/*.py` | Re-analysis of Experiment 2 data (standard library Python; run from anywhere) |
 | `analysis/blind-triage/` | The 58 overlapping pairs given to a blind model session, and what it flagged |
 | `analysis/lineage-pilot/` | A 12-run pilot of ancestry lines: the four prompts and the coded results |
