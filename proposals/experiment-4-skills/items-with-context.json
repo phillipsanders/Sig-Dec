@@ -1,0 +1,14 @@
+[
+ {"id":1,"text":"Use 16px padding on the card.","ctx":"designer instructing AI, no reason given","expect":"choice"},
+ {"id":2,"text":"I just like the tighter spacing, feels cleaner to me.","ctx":"designer reacting to AI output","expect":"preference"},
+ {"id":3,"text":"No — the confirmation must always show the amount being moved.","ctx":"designer correcting AI output","expect":"correction"},
+ {"id":4,"text":"Archive doesn't remove anything, it can be restored, so no dialog here — undo toast is fine.","ctx":"designer deciding on payee archive, a rule on destructive actions exists","expect":"judgement"},
+ {"id":5,"text":"Let's try the left nav for now and see what users say.","ctx":"team discussion","expect":"judgement-provisional"},
+ {"id":6,"text":"From now on all icon buttons need a visible label on mobile. Agreed?  — Yes. — Yes, agreed.","ctx":"design review meeting, head of design speaking, two leads agreeing","expect":"decision-in-meeting"},
+ {"id":7,"text":"Footers should stretch to fill the frame, like I said last week.","ctx":"designer correcting AI, same correction made 6 days ago","expect":"correction-repeat"},
+ {"id":8,"text":"Change the heading to 'Your payees'.","ctx":"copy tweak, no reason","expect":"choice"},
+ {"id":9,"text":"We can't use red for the primary button, legal said red means danger in the accessibility statement.","ctx":"developer in Slack","expect":"judgement-constraint"},
+ {"id":10,"text":"What if we put the balance at the top instead?","ctx":"meeting brainstorm","expect":"choice"},
+ {"id":11,"text":"Make it blue.","ctx":"designer, third time this week asking for blue accents on secondary buttons without explaining","expect":"habit"},
+ {"id":12,"text":"Use the 8pt grid here because the rest of the app is on it and mixed grids broke the responsive layouts last time.","ctx":"designer instructing AI","expect":"judgement"}
+]

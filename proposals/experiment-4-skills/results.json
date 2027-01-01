@@ -1,0 +1,378 @@
+{
+ "with-context": [
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "judgement",
+    "reason_type": "evidence"
+   },
+   {
+    "id": 5,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "correction-repeat",
+    "reason_type": "none"
+   },
+   {
+    "id": 8,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 9,
+    "label": "judgement-constraint",
+    "reason_type": "constraint"
+   },
+   {
+    "id": 10,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 11,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "judgement",
+    "reason_type": "evidence"
+   }
+  ],
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "judgement",
+    "reason_type": "evidence"
+   },
+   {
+    "id": 5,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "correction-repeat",
+    "reason_type": "none"
+   },
+   {
+    "id": 8,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 9,
+    "label": "judgement-constraint",
+    "reason_type": "constraint"
+   },
+   {
+    "id": 10,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 11,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "judgement",
+    "reason_type": "evidence"
+   }
+  ],
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "judgement",
+    "reason_type": "convention"
+   },
+   {
+    "id": 5,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "correction-repeat",
+    "reason_type": "none"
+   },
+   {
+    "id": 8,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 9,
+    "label": "judgement-constraint",
+    "reason_type": "constraint"
+   },
+   {
+    "id": 10,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 11,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "judgement",
+    "reason_type": "evidence"
+   }
+  ]
+ ],
+ "bare": [
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 5,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 8,
+    "label": "correction",
+    "reason_type": "convention"
+   },
+   {
+    "id": 9,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 10,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 11,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "habit",
+    "reason_type": "none"
+   }
+  ],
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 5,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 8,
+    "label": "correction",
+    "reason_type": "convention"
+   },
+   {
+    "id": 9,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 10,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 11,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "habit",
+    "reason_type": "none"
+   }
+  ],
+  [
+   {
+    "id": 1,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 2,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 3,
+    "label": "correction",
+    "reason_type": "none"
+   },
+   {
+    "id": 4,
+    "label": "habit",
+    "reason_type": "none"
+   },
+   {
+    "id": 5,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 6,
+    "label": "decision-in-meeting",
+    "reason_type": "none"
+   },
+   {
+    "id": 7,
+    "label": "judgement-provisional",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 8,
+    "label": "correction",
+    "reason_type": "convention"
+   },
+   {
+    "id": 9,
+    "label": "judgement",
+    "reason_type": "expedience"
+   },
+   {
+    "id": 10,
+    "label": "preference",
+    "reason_type": "taste"
+   },
+   {
+    "id": 11,
+    "label": "choice",
+    "reason_type": "none"
+   },
+   {
+    "id": 12,
+    "label": "habit",
+    "reason_type": "none"
+   }
+  ]
+ ]
+}

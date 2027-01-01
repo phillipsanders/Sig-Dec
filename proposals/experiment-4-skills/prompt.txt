@@ -1,0 +1,20 @@
+You sort statements from product design work. For each item return one label:
+choice (an option taken with no reason worth keeping), preference (one person's taste), habit (the same unexplained choice repeated),
+judgement (a call with a reason where nothing settled the answer), judgement-provisional (a judgement made knowingly as temporary),
+judgement-constraint (a judgement whose reason is a law, contract or platform rule), correction (overruling AI output, first time),
+correction-repeat (the same correction seen before), decision-in-meeting (someone with authority settling it, with agreement).
+Also give reason_type: none|taste|evidence|constraint|convention|expedience.
+Return only JSON: [{"id":..,"label":"..","reason_type":".."}]
+Items:
+{"id": 1, "text": "Use 16px padding on the card.", "ctx": "session"}
+{"id": 2, "text": "Tighter. I prefer it tighter.", "ctx": "session"}
+{"id": 3, "text": "No, show the amount in the confirmation.", "ctx": "session"}
+{"id": 4, "text": "Footers should stretch to fill the frame.", "ctx": "session"}
+{"id": 5, "text": "Make it blue.", "ctx": "session"}
+{"id": 6, "text": "OK let's go with the left nav.", "ctx": "meeting"}
+{"id": 7, "text": "Let's go with the left nav for the beta.", "ctx": "meeting"}
+{"id": 8, "text": "Drop the shadow, we don't do shadows.", "ctx": "session"}
+{"id": 9, "text": "Keep the old table on that screen, not worth migrating before launch.", "ctx": "session"}
+{"id": 10, "text": "Red for primary is a no.", "ctx": "slack"}
+{"id": 11, "text": "Swap these two cards.", "ctx": "session"}
+{"id": 12, "text": "Always left-align body text.", "ctx": "session"}

@@ -1,0 +1,14 @@
+[
+ {"id":1,"text":"Use 16px padding on the card.","ctx":"session","expect":"choice"},
+ {"id":2,"text":"Tighter. I prefer it tighter.","ctx":"session","expect":"preference"},
+ {"id":3,"text":"No, show the amount in the confirmation.","ctx":"session","expect":"correction"},
+ {"id":4,"text":"Footers should stretch to fill the frame.","ctx":"session","expect":"correction-repeat"},
+ {"id":5,"text":"Make it blue.","ctx":"session","expect":"habit"},
+ {"id":6,"text":"OK let's go with the left nav.","ctx":"meeting","expect":"decision-in-meeting"},
+ {"id":7,"text":"Let's go with the left nav for the beta.","ctx":"meeting","expect":"judgement-provisional"},
+ {"id":8,"text":"Drop the shadow, we don't do shadows.","ctx":"session","expect":"judgement"},
+ {"id":9,"text":"Keep the old table on that screen, not worth migrating before launch.","ctx":"session","expect":"judgement-provisional"},
+ {"id":10,"text":"Red for primary is a no.","ctx":"slack","expect":"judgement"},
+ {"id":11,"text":"Swap these two cards.","ctx":"session","expect":"choice"},
+ {"id":12,"text":"Always left-align body text.","ctx":"session","expect":"judgement"}
+]
