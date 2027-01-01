@@ -9,7 +9,7 @@ Status: **a plan, not yet built**, except where section 12 says "built".
 ## 0. How to use this document
 
 - Sections 1–2 give the background: what SigDec is, and how you work as a consultant.
-- Sections 3–4 give the architecture: four repos, the full folder trees and the record formats.
+- Sections 3–4 give the architecture: four repos, the full folder trees, the record formats and the decision lifecycle (§4.8).
 - Sections 5–8 explain how it runs: the human touchpoints, the skills, the automation and drift.
 - Sections 9–11 cover regulations, handover and testing.
 - Sections 12–16 give the build status, the scores, the risks, the choices already made, and a prompt for starting the next conversation.
@@ -319,7 +319,7 @@ Fields **proposed** in this plan, not yet in the tool:
 ```yaml
 ---
 id: DEC-0031
-status: accepted              # proposed | accepted | ended
+status: accepted              # proposed | accepted | overdue | lapsed | ended   (overdue, lapsed proposed; see §4.8)
 rank: MUST                    # MUST | SHOULD | MAY
 always: false                 # true → copied into the CLAUDE.md block for every session
 scope: [action:transfer, state:confirmation]
@@ -448,6 +448,63 @@ decisions-proposed: [proposals/spacing-scale.md]
 decisions-cited: [DEC-0004]
 actions: [...]
 ```
+
+### 4.8 Decision lifecycle: nothing is permanent
+
+Every kind of call expires. What differs is how long it lasts and who must renew it. A decision is the longest-lived stage, not the last one.
+
+```text
+choice ──► judgement ──► proposal ──► decision ──► review ──► renewed / reworded / ended
+(gone)     (days–weeks)  (until reviewed)  (months–years)
+```
+
+**Default lifetimes** (starting points; each record carries its own `review` date):
+
+| Kind | Default lifetime | When time is up |
+|---|---|---|
+| Temporary judgement (call) | Days to weeks, or until the work ships | Fades unless promoted |
+| Provisional decision (`provisional: true`) | Weeks to a few months | Back in the digest: keep, change, drop |
+| MAY | About 3–6 months | Review |
+| SHOULD | About 6–12 months | Review |
+| MUST | About 1–2 years | Review |
+| MUST that `relies-on` a REG or OBL | Tied to its source, with a long backstop date | Review when the source changes, or at the backstop |
+
+The tool already flags "review date reached" (`sigdec review`). Harbor's DEC-0004, a MUST, is dated 2026-09 with review 2027-09.
+
+**Two triggers bring a review forward:**
+
+1. **Calendar:** the `review` date arrives. Tie it to milestones where there are any.
+2. **Evidence,** found by the tidy skill, regardless of the date:
+   - often contradicted (by drift or overrides);
+   - never cited in six months;
+   - scope points at components that no longer exist;
+   - a `relies-on` source has changed;
+   - clashes repeatedly with another decision.
+
+**Outcomes of a review,** offered in the owner's digest with the evidence (times cited, times broken, what changed):
+
+- **Renew:** a new `review` date.
+- **Reword:** the old record ends (`end-reason`, `superseded-by`) and a new one replaces it.
+- **End:** it moves to `decisions/ended/` with an `end-reason`. The AI stops following it; the record remains for history.
+
+**If nobody answers** (the default escalation; configurable per team):
+
+| Step | When | Effect |
+|---|---|---|
+| `accepted` → due | Review date reached | Goes into the digest; **still applies** |
+| `overdue` | About a month with no answer | Still applies; the AI says it is overdue whenever it cites it; top of the digest |
+| `lapsed` | A longer grace period, still no answer | No longer a rule: treated like a temporary judgement (a hint, never a reason to stop work) |
+| Exception | A MUST that `relies-on` law or contract | **Never lapses through silence.** Stays in force and keeps escalating, because the obligation exists whether or not the rule is reviewed |
+
+Some teams will want lapsed MUSTs to keep applying, so the grace periods and the lapse behaviour are settings, not fixed rules.
+
+**Fields involved:** `review` (exists today); `status` values `overdue` and `lapsed`, a per-rank default review period in the config, `provisional`, `end-reason` and `superseded-by` (proposed).
+
+**Skills involved:**
+
+- **sig-dec-tidy** (the gardener: a new skill in the SigDec-only plan) moves records through due, overdue and lapsed, raises early reviews from evidence, and expires temporary judgements. Until it exists, `sig-dec-review` covers this.
+- **sig-dec-review** shows due decisions with their evidence and the three answers.
+- **sig-dec (core)** tells the AI when a decision is overdue or lapsed, so it weighs it accordingly.
 
 ---
 
@@ -680,7 +737,8 @@ The principle: **don't ask people to log changes. Make every change visible as a
 - scope points at components that no longer exist → flag;
 - a `relies-on` regulation has changed → review;
 - not cited in six months → possible dead weight;
-- calendar review dates are only the backstop, tied to timeline milestones.
+- calendar review dates are only the backstop, tied to timeline milestones;
+- the full lifecycle (review, overdue, lapsed, ended) is in §4.8.
 
 **Limits:**
 
@@ -753,6 +811,7 @@ Build the scaffolding with the skill-creator and plugin-eval tooling. Datasets g
 | sigdec.py `validate`, `compile`, `scope`, `review`; agent-file block; index | **Built** (Sig-Dec repo, `.claude/skills/sig-dec/`) |
 | sig-dec core skill, Harbor example | **Built** |
 | New DEC fields (provenance, relies-on, end) | To add |
+| Lifecycle: overdue/lapsed statuses, per-rank review defaults, evidence-based early review (§4.8) | Designed; `review` date flagging is built |
 | sig-dec-capture + Stop/PreCompact hooks | Designed, small |
 | sig-dec-review + digest + apply-answers | Designed, medium: **first priority** |
 | sig-dec-drift + exporters + classifier + notify + bot PRs | Designed, largest |
@@ -839,6 +898,7 @@ Build the scaffolding with the skill-creator and plugin-eval tooling. Datasets g
 - Full legal texts are not loaded. A curated, cited library is used, with applicability confirmed per engagement.
 - Publications stay outside client repos.
 - ADRs are replaced by SigDec; the old ADRs are archived with a mapping.
+- Nothing is permanent: every decision, MUSTs included, has a review date and can lapse; only MUSTs based on law or contract never lapse through silence (§4.8).
 
 ---
 
