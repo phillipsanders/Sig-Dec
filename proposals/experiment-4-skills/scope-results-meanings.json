@@ -1,0 +1,26 @@
+{
+ "multi, always-on ignored": {
+  "missed": 3,
+  "of": 144,
+  "pct": 2,
+  "extra_per_request": 0.73
+ },
+ "multi, always-on counted": {
+  "missed": 3,
+  "of": 144,
+  "pct": 2,
+  "extra_per_request": 1.93
+ },
+ "single, always-on ignored": {
+  "missed": 36,
+  "of": 144,
+  "pct": 25,
+  "extra_per_request": 0.1
+ },
+ "single, always-on counted": {
+  "missed": 9,
+  "of": 144,
+  "pct": 6,
+  "extra_per_request": 1.37
+ }
+}

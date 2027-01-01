@@ -1,14 +1,15 @@
 # The scope keys a decision may use. Component names match the Figma library and crd/.
-component:button
-component:icon-button
-component:dialog
-component:data-table
-component:banner
-flow:close-account
-flow:manage-payees
-action:delete
-action:transfer
-action:archive
-content:legal-notice
-content:colour
-state:destructive
+# Format: key  # meaning, with examples. Agents map a task to every key whose meaning fits.
+component:button        # any text button: primary, secondary, close, save, submit
+component:icon-button   # a button showing only an icon: more, close (X), copy, trash, settings
+component:dialog        # a modal or confirmation window
+component:data-table    # a table or list of rows: payees, transactions, bills, history
+component:banner        # an inline message strip: error, warning, info, success
+flow:close-account      # closing or deleting an account, including its final screens and terms
+flow:manage-payees      # adding, editing, archiving or removing payees
+action:delete           # anything that removes data: delete, remove, empty a bin, reset, revoke
+action:transfer         # anything that moves money: payments, transfers, top-ups, withdrawals, refunds, payouts, bills
+action:archive          # hiding something in a way that can be restored
+content:legal-notice    # legally required wording: terms, notices, disclosures the customer must see or accept
+content:colour          # any colour choice: fills, text, banners, danger and brand colours
+state:destructive       # an action or screen whose effect cannot easily be undone

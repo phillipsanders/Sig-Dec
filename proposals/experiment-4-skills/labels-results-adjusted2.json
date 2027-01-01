@@ -1,0 +1,79 @@
+{
+ "marker_pairwise_agreement_5way": [
+  0.97,
+  0.97,
+  0.97,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "model_vs_majority_5way": [
+  0.7,
+  0.7,
+  0.73
+ ],
+ "marker_pairwise_judgement_or_not": [
+  0.97,
+  0.97,
+  0.97,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "model_vs_majority_judgement_or_not": [
+  0.77,
+  0.77,
+  0.8
+ ],
+ "model_same_label_all_3_runs": 28,
+ "majority_counts": {
+  "correction": 1,
+  "none": 18,
+  "judgement": 10,
+  "preference": 1
+ },
+ "run1_counts": {
+  "judgement": 15,
+  "none": 13,
+  "preference": 1,
+  "correction": 1
+ },
+ "confusion_majority_to_model_run1": {
+  "correction->judgement": 1,
+  "none->judgement": 4,
+  "judgement->none": 1,
+  "preference->judgement": 1,
+  "none->preference": 1,
+  "none->correction": 1
+ },
+ "reason_unknown_run1": 7,
+ "judgement_present": {
+  "model_vs_majority": [
+   0.77,
+   0.77,
+   0.8
+  ],
+  "extra_flags": [
+   6,
+   6,
+   5
+  ],
+  "extra_flags_that_are_corrections_with_a_reason": [
+   4,
+   4,
+   3
+  ],
+  "misses": [
+   1,
+   1,
+   1
+  ],
+  "of_majority_judgements": 11,
+  "same_label_all_3_runs": 28,
+  "reason_unknown": [
+   7,
+   6,
+   7
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+A person is working with an AI on a design system. Below is one of their later messages (LATER) and some much earlier messages.
+Is LATER the person having to say the SAME correction, rule or requirement AGAIN, because it was forgotten or not followed?
+These do NOT count: follow-up work on the same feature, refining or extending an earlier request, referring back to earlier work, or a related but different point.
+Answer JSON only: {"said_again": <earlier number or null>}

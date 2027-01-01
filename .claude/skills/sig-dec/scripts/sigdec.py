@@ -71,7 +71,13 @@ def scope_vocabulary(root):
     f = root / "decisions" / "scopes.txt"
     if not f.exists():
         return None
-    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+    # One key per line, optionally followed by "  # meaning and examples".
+    keys = set()
+    for l in f.read_text(encoding="utf-8").splitlines():
+        key = l.split("#", 1)[0].strip()
+        if key:
+            keys.add(key)
+    return keys
 
 
 def validate(root):

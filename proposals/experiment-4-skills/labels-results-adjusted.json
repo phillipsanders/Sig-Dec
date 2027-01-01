@@ -1,0 +1,67 @@
+{
+ "marker_pairwise_agreement_5way": [
+  0.97,
+  0.97,
+  0.97,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "model_vs_majority_5way": [
+  0.67,
+  0.67,
+  0.63
+ ],
+ "marker_pairwise_judgement_or_not": [
+  0.97,
+  0.97,
+  0.97,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "model_vs_majority_judgement_or_not": [
+  0.7,
+  0.7,
+  0.67
+ ],
+ "model_same_label_all_3_runs": 27,
+ "majority_counts": {
+  "correction": 1,
+  "none": 18,
+  "judgement": 10,
+  "preference": 1
+ },
+ "run1_counts": {
+  "judgement": 11,
+  "none": 17,
+  "correction": 2
+ },
+ "confusion_majority_to_model_run1": {
+  "correction->judgement": 1,
+  "none->judgement": 3,
+  "judgement->none": 3,
+  "preference->none": 1,
+  "none->correction": 2
+ },
+ "reason_unknown_run1": 1,
+ "judgement_present": {
+  "model_vs_majority": [
+   0.73,
+   0.7,
+   0.7
+  ],
+  "extra_flags": [
+   4,
+   5,
+   4
+  ],
+  "misses": [
+   4,
+   4,
+   5
+  ],
+  "of_majority_judgements": 11,
+  "same_label_all_3_runs": 27
+ }
+}

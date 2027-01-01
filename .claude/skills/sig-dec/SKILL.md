@@ -35,7 +35,8 @@ python3 <skill>/scripts/sigdec.py --root <project> review
 ## 1. Look up decisions before building
 
 1. List what the task touches as scope keys from `decisions/scopes.txt`: `component:`, `flow:`, `action:`,
-   `content:`, `state:`.
+   `content:`, `state:`. Read each key's meaning (after `#`) and use every key whose meaning fits, not only
+   the one named in the request: a withdrawal is `action:transfer`, an error banner is `content:colour`.
 2. Run `scope` with those keys. Apply what comes back, strictest first, and cite each ID you applied in
    your report.
 3. If two returned decisions disagree: the stricter rank wins; at the same rank, the one that names the

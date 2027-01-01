@@ -247,3 +247,79 @@ Without this rule, the matcher would have proposed rules from ordinary back-and-
 3. **Keys** get one-line meanings. Rules are filed under several keys. The most serious MUSTs stay always on.
 4. **Calls** carry scope and expiry, and lookup returns them as hints (done).
 5. **The honest gap:** every answer key here was made by models or by me. The next step has to be **human marking** of real session text, about 50 turns by two people, before capture is trusted unattended.
+
+---
+
+## 9. Adjustments applied and tests rerun (2027-01-01)
+
+### 9.1 Keys with meanings
+
+- **Applied:**
+  - `scopes.txt` now allows `key  # meaning, with examples`, and the tool reads it;
+  - Harbor's 13 keys have meanings;
+  - the core skill tells the agent to use every key whose meaning fits.
+- **Rerun** (same 30 requests, 3 runs; `scope-results-meanings.json`):
+
+| Filing | Before meanings | With meanings |
+|---|---|---|
+| Several keys per rule, always-on ignored | 8% missed | **2% missed** |
+| Several keys per rule, always-on counted | 4% | **2%** |
+| One key per rule, always-on ignored | 31% | 25% |
+| Extra rules per request (several keys) | about 0.5 | about 0.7 |
+
+The one remaining miss is "add an error banner when a transfer fails" not being read as a colour decision; the request never mentions colour. **Confirmed.**
+
+### 9.2 Capture labels
+
+- **First attempt:** telling the model "a correction with a reason is a judgement" made things **worse** (70–73%): misses stayed at 4–5 and extras rose.
+- **Why:** reading the disagreements showed two causes.
+  1. The extras were corrections with a stated reason, for example an accessibility failure. The new rule is *meant* to keep those; the markers used the older definitions and marked them "none".
+  2. The misses were **general instructions with no reason** ("should not… only…", "for all the chips"). The markers counted them as judgements because they set a rule for many places. The labels had no way to say that.
+- **Second adjustment:** an instruction that sets a rule for many places is a judgement, with reason unknown. The final prompt is in `capture-labels-prompt.txt`.
+
+| Measure (30 turns, 3 runs) | Original labels | Final labels |
+|---|---|---|
+| Agreement with marker majority (old definitions) | 80% | 77–80% |
+| **Misses** (of 11 judgements) | 4–5 | **1** |
+| Extra flags | 1–2 | 5–6, of which 3–4 are corrections with a stated reason (wanted under the new rule) |
+| Same label in all 3 runs | 27/30 | 28/30 |
+| "Reason unknown" (becomes one question, in the digest) | 1 | 6–7 |
+
+**Reading:**
+- Judgements are now rarely lost: 1 of 11 missed.
+- The headline agreement doesn't move, because the markers' definitions and the new rule disagree on corrections that give a reason.
+- About a quarter of turns now end with "reason unknown". Those questions must go to the **weekly digest, not mid-session**, or they'll nag.
+- **Confirmed,** with one caveat: the answer key should be remade by people using the new definitions.
+
+### 9.3 Threads and recurrences
+
+**Applied:** two pools and two questions (both prompts are in this folder).
+- **Thread:** same session and less than 24 hours apart. "Same need, including a clarification or a reference back?"
+- **Recurrence:** another session, or 24 hours or more apart. "Is the person saying the same correction, rule or requirement **again** because it was forgotten or not followed? Follow-up work, refinements and references don't count."
+
+**Rerun on the 27 Edenred corrections, 3 runs each:**
+
+| Version | Threads | Recurrences claimed |
+|---|---|---|
+| One loose question for both pools | 18 | 4, all wrong on reading: two refinements of a feature asked for 2 days earlier, one unrelated, one reference |
+| **Separate strict recurrence question** | 19 | **0** |
+
+The known pairs: 3 are classed as threads (correct: 0–154 minutes apart, same session). The reference two days later is correctly not counted as a recurrence.
+
+**Control with planted cases** (synthetic, written for the test; `repeats-controls.json`): **4 of 4** genuine recurrences found in every run, and **0 of 4** look-alike decoys flagged (follow-ups, refinements, references). The planted cases are cleaner than real speech, so this shows the question *can* say yes, not how often it will on messy text.
+
+**Confirmed:** threads are merged and recurrences are detected strictly. This greenfield week had none, which matches the earlier replay test.
+
+### 9.4 What now stands
+
+| Adjustment | Status |
+|---|---|
+| Logged calls returned as hints in lookup, with scope and expiry | Built and checked |
+| Keys with meanings | Built; missed rules 8% → 2% |
+| Capture: correction with a reason = judgement; a rule for many places = judgement with reason unknown | Prompt written; misses 4–5 → 1 of 11 |
+| Threads and recurrences separated, with a strict recurrence question | Prompts written; false recurrences 4 → 0; planted recurrences 4/4 |
+
+**Still open:**
+1. People marking about 50 real turns with the new definitions.
+2. Real (not planted) recurrences, which need a longer-running project than a greenfield week.
+3. Whether the "reason unknown" questions stay tolerable in the weekly digest.

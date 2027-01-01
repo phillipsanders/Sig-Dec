@@ -1,0 +1,11 @@
+{
+ "corrections": 27,
+ "threads_found": 19,
+ "recurrences_claimed": 0,
+ "known_repeats_classified": {
+  "3->2": "thread",
+  "88->85": "thread",
+  "291->261": "not found",
+  "313->312": "thread"
+ }
+}
