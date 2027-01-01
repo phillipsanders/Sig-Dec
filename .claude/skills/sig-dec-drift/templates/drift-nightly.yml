@@ -1,0 +1,30 @@
+# Copy to .github/workflows/. Nightly: compare the token file (and a Figma export, if one is fetched) with the
+# last snapshot and open a pull request with any drift items. Reads Figma only; needs FIGMA_TOKEN to fetch.
+name: SigDec drift
+on:
+  schedule: [{cron: "43 2 * * *"}]
+  push: {paths: ["tokens/**"]}
+  workflow_dispatch:
+permissions: {contents: write, pull-requests: write}
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Code side
+        run: |
+          T=.claude/skills/sig-dec/scripts/sigdec.py
+          python3 $T drift normalise tokens/*.tokens.json sync/code/new.json
+          python3 $T drift run --side code --before sync/code/tokens.json --after sync/code/new.json \
+            --other sync/figma/previous.json --who "${{ github.actor }}"
+          mv sync/code/new.json sync/code/tokens.json
+      # Figma side: add a step that writes the variables export to sync/figma/new.json, then run
+      # drift run --side figma ... and move new.json to previous.json, as in the sig-dec-drift skill.
+      - name: Pull request if anything was found
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
+          git checkout -b sigdec/drift-$(date +%F)
+          git add decisions/drift sync && git commit -m "Drift $(date +%F)" || exit 0
+          git push -u origin HEAD
+          gh pr create --title "Drift $(date +%F)" --body "Changes that touch or break a decision. Questions go in the weekly digest."

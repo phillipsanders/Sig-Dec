@@ -12,7 +12,37 @@
         "$type": "color",
         "$value": "#C8102E",
         "$description": "Danger red. Destructive actions and errors only.",
-        "$extensions": { "org.sigdec.decisions": ["DEC-0043"] }
+        "$extensions": {
+          "org.sigdec.decisions": [
+            "DEC-0043"
+          ]
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.brand.primary}",
+        "$description": "Primary buttons."
+      },
+      "destructive": {
+        "$type": "color",
+        "$value": "{color.feedback.danger}",
+        "$description": "Destructive actions only.",
+        "$extensions": {
+          "org.sigdec.decisions": [
+            "DEC-0004",
+            "DEC-0043"
+          ]
+        }
+      }
+    }
+  },
+  "spacing": {
+    "card": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "16px"
       }
     }
   }

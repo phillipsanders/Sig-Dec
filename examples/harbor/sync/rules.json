@@ -1,0 +1,4 @@
+[
+  {"decision": "DEC-0043", "paths": ["color.action.primary*", "color.brand.*"], "must_not_alias": ["color.feedback.danger*"]},
+  {"decision": "DEC-0043", "paths": ["color.action.destructive*"], "must_not_alias": ["color.brand.*"]}
+]

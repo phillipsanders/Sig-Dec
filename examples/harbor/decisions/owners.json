@@ -1,0 +1,14 @@
+{
+  "roles": {
+    "product":        {"level": "product",       "areas": ["flow:*", "action:*"]},
+    "legal":          {"level": "organisation",  "areas": ["content:legal-notice", "action:transfer"]},
+    "design-system":  {"level": "design system", "areas": ["component:*", "content:colour", "state:*"]},
+    "brand":          {"level": "organisation",  "areas": ["content:colour"]},
+    "accessibility":  {"level": "organisation",  "areas": ["component:icon-button"]}
+  },
+  "people": {
+    "head-of-design": {"roles": ["design-system", "brand"], "may_decide_in_meetings": true},
+    "pm-payments":    {"roles": ["product"], "may_decide_in_meetings": true},
+    "designer-a":     {"roles": []}
+  }
+}

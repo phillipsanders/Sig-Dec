@@ -323,3 +323,65 @@ The known pairs: 3 are classed as threads (correct: 0–154 minutes apart, same 
 1. People marking about 50 real turns with the new definitions.
 2. Real (not planted) recurrences, which need a longer-running project than a greenfield week.
 3. Whether the "reason unknown" questions stay tolerable in the weekly digest.
+
+## 10. The build (January 2027)
+
+All five skills are built, sharing one tool (`.claude/skills/sig-dec/scripts/sigdec.py`, standard library
+only).
+
+| Skill | Job | Tool commands it uses |
+| --- | --- | --- |
+| `sig-dec` | look up and apply before building or generating; propose one decision by hand; compile | `scope`, `propose`, `compile`, `validate` |
+| `sig-dec-check` | check a PRD, CRD, design or pull request; decisions give flags by rank, calls give soft questions | `scope` |
+| `sig-dec-capture` | label a session, meeting or chat thread; log what matters, drop choices; import mode | `log`, `propose` |
+| `sig-dec-review` | weekly: confirm repeats, draft proposals, build the digest; then apply the ticked answers | `repeats`, `link`, `propose`, `tidy`, `digest`, `apply`, `review` |
+| `sig-dec-drift` | compare Figma and code snapshots; one question per breaking change; sync list for the rest | `drift normalise`, `drift run`, `drift answer` |
+
+**What the tool now covers:**
+
+- **Review states** (current, due, overdue, lapsed) are computed from the review date and the grace
+  periods in `decisions/config.json`; nothing is written. Overdue decisions still apply, with a flag.
+  Lapsed decisions come back only as hints. MUSTs that rely on a law or contract (`relies-on: [REG-…]` or
+  `[OBL-…]`) never lapse.
+- **Routing** uses `decisions/owners.json`: roles, their areas as scope keys, and who may decide in
+  meetings.
+- **`apply`** is the only writer of accepted decisions. It refuses a digest it has already applied. An
+  optional tamper guard (`require_accepted_in`) makes `validate` refuse an accepted decision that no digest
+  accepted.
+- **Drift** uses `sync/rules.json` (which token paths a decision governs and what breaks it) and
+  `sync/truth.json` (which side wins). Changes are sorted into untouched, touches and contradicts.
+- **`seed`** packages the live decisions and a ratification checklist of the MUSTs for a new owner.
+
+**Automation templates** (not active until copied): a weekly digest workflow, an apply-answers workflow
+triggered when the digest issue is closed, a nightly drift workflow, and hooks (session start shows what is
+waiting; the Stop hook asks for one capture per session).
+
+### Tests
+
+`tests/test_sigdec.py` has 15 tests on a copy of Harbor, covering: lookup, calls, review states,
+law-based MUSTs, the log, the thread and recurrence pools, proposals, the digest and apply round trip,
+questions, lines said as settled, drift, tidy, seed, the tamper guard and promoted decisions. All pass.
+
+### Live runs (headless Claude with the skills, on a copy of Harbor and an invented session)
+
+| Skill | Result | What it found that we fixed |
+| --- | --- | --- |
+| capture | 6 lines: 1 choice dropped. The other 5 labelled as intended: a correction with a reason became a judgement, a rule for every table got reason unknown, a preference stayed personal, and a designer's "from now on" was logged but not proposed (the owners file says designers don't decide). | — |
+| review | Told a same-session clarification (thread) apart from a repeat on another day (recurrence). Drafted one proposal from the recurrence after checking existing decisions. Built a 5-item digest. | A "from now on" line from someone not listed as deciding reached nobody. **Fixed:** a new digest section, "said as settled", sent to the owners of that area. |
+| drift | 1 untouched, 1 touches, 1 contradicts. One question asked; nothing copied; snapshot moved on. | Untouched changes that needed copying were reported but not stored, so they were lost once the snapshot moved. **Fixed:** they go to `sync/to-sync.md`. |
+| check | On the Harbor PRD: 2 pinned, 2 stops, 2 questions, 1 gap, the open call as a hint, design checks marked not run. | Lookup skipped a decision promoted into a token. **Fixed:** promoted decisions come back, marked "follow the token". |
+
+Bugs found and fixed while building:
+
+- colour values starting with `#` were cut off, because `#` starts a comment in front matter;
+- drift file paths were not resolved from the project root;
+- tidy expired calls that were waiting to become a rule;
+- repeat detection ignored archived logs, where slow recurrences live;
+- a `Stop` hook that only prints text never reaches the agent.
+
+**Still not tested:**
+
+- the GitHub workflows running on a real repository;
+- a real Figma variables export;
+- recurrences over weeks of real work;
+- how often people answer the "why?" questions.

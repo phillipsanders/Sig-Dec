@@ -1,0 +1,25 @@
+# Copy to .github/workflows/. When a digest issue is closed, apply its ticked boxes through a pull request.
+# The pull request (reviewed by CODEOWNERS) is the signature; the tool is the only writer of accepted decisions.
+name: SigDec apply answers
+on:
+  issues: {types: [closed]}
+permissions: {contents: write, pull-requests: write}
+jobs:
+  apply:
+    if: contains(github.event.issue.labels.*.name, 'sigdec-digest')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply
+        env: {GH_TOKEN: "${{ github.token }}", BODY: "${{ github.event.issue.body }}"}
+        run: |
+          d="decisions/digests/answered-${{ github.event.issue.number }}.md"
+          [ -e "$d" ] && { echo "already applied"; exit 0; }
+          printf '%s\n' "$BODY" > "$d"
+          python3 .claude/skills/sig-dec/scripts/sigdec.py apply "$d"
+          git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
+          git checkout -b sigdec/answers-${{ github.event.issue.number }}
+          git add -A decisions AGENTS.md CLAUDE.md 2>/dev/null; git commit -m "Apply digest #${{ github.event.issue.number }}" || exit 0
+          git push -u origin HEAD
+          gh pr create --title "Apply decisions digest #${{ github.event.issue.number }}" \
+            --body "Answers from #${{ github.event.issue.number }}, applied by sigdec.py apply."

@@ -1,0 +1,3 @@
+A person is working with an AI on a design system. Below is one of their later messages (LATER) and some earlier messages.
+Does LATER raise the same underlying need, request or correction as one of the earlier messages (even if worded differently)?
+A message that only clarifies, continues or refers back to an earlier one counts as the same. Answer JSON only: {"same_as": <earlier number or null>}

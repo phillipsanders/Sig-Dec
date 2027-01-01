@@ -1,0 +1,9 @@
+{
+  "//": "Merge into .claude/settings.json. SessionStart output is shown to the agent; the Stop hook asks for one capture per session.",
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command",
+      "command": "python3 .claude/skills/sig-dec/scripts/sigdec.py review 2>/dev/null | head -5 | sed 's/^/SigDec waiting: /' || true"}]}],
+    "Stop": [{"hooks": [{"type": "command",
+      "command": "python3 .claude/skills/sig-dec-capture/scripts/stop-hook.py"}]}]
+  }
+}

@@ -1,0 +1,32 @@
+# Copy to .github/workflows/ in the project. Needs the ANTHROPIC_API_KEY secret.
+# Monday morning: confirm repeats, draft proposals, build the digest, open it as an issue.
+name: SigDec weekly digest
+on:
+  schedule: [{cron: "17 7 * * 1"}]
+  workflow_dispatch:
+permissions: {contents: write, issues: write, pull-requests: write}
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Build the digest (drafts only; nothing is accepted here)
+        env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
+        run: |
+          claude -p "Use the sig-dec-review skill, part A, steps 1 to 3. Do not open an issue." \
+            --allowedTools "Read,Bash(python3 .claude/skills/sig-dec/scripts/sigdec.py:*)" \
+            --output-format text
+      - name: Open the digest issue
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          f=$(ls -t decisions/digests/*.md | head -1)
+          gh issue create --title "Decisions digest $(date +%F)" --body-file "$f" --label sigdec-digest
+      - name: Commit drafts through a pull request
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
+          git checkout -b sigdec/digest-$(date +%F)
+          git add decisions && git commit -m "Weekly digest and drafted proposals" || exit 0
+          git push -u origin HEAD
+          gh pr create --title "Decisions digest $(date +%F): drafts" --body "Drafts only. Answer in the digest issue."

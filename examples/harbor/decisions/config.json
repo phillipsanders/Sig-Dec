@@ -1,0 +1,15 @@
+{
+  "review_months": {
+    "MUST": 24,
+    "SHOULD": 12,
+    "MAY": 6,
+    "provisional": 2
+  },
+  "overdue_after_months": 1,
+  "lapse_after_months": 6,
+  "call_months": 6,
+  "recurrence_gap_hours": 24,
+  "log_keep_days": 90,
+  "question_days": 14,
+  "require_accepted_in": false
+}

@@ -1,0 +1,32 @@
+{
+ "color.action.destructive": {
+  "alias": "color.feedback.danger",
+  "decisions": [
+   "DEC-0004",
+   "DEC-0043"
+  ],
+  "value": null
+ },
+ "color.action.primary": {
+  "alias": "color.feedback.danger",
+  "decisions": [],
+  "value": null
+ },
+ "color.brand.primary": {
+  "alias": null,
+  "decisions": [],
+  "value": "#D4262E"
+ },
+ "color.feedback.danger": {
+  "alias": null,
+  "decisions": [
+   "DEC-0043"
+  ],
+  "value": "#B00020"
+ },
+ "spacing.card.padding": {
+  "alias": null,
+  "decisions": [],
+  "value": "12px"
+ }
+}

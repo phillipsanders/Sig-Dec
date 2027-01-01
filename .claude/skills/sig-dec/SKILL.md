@@ -1,6 +1,6 @@
 ---
 name: sig-dec
-description: Work with a Signed Decisions folder (decisions/DEC-*.md). Use when asked to look up which decisions apply to a component, flow or action; check a product brief or PRD against the decisions; check a CRD (CRD) against them; test a linked Figma file against the decisions' checks; audit an agent file (AGENTS.md, CLAUDE.md) for unsigned design rules; propose, reword or retire a decision; log a designer's call when a decision is unclear; show the review queue; or compile the index and the agent file block. Also use before building or changing any component in a project that has a decisions/ folder.
+description: Look up and apply Signed Decisions (decisions/DEC-*.md) before building, designing or generating anything in a project that has a decisions/ folder. Use when asked which decisions apply to a component, flow or action; before creating or changing a component, screen or flow, in code or in Figma; when generating a design; to propose, reword or retire a single decision by hand; to log a call when a decision is unclear; to audit an agent file for unsigned rules; or to compile the index. For checking a brief, PRD, design or pull request use sig-dec-check; for noting judgements use sig-dec-capture; for the weekly digest use sig-dec-review; for changes made outside the AI use sig-dec-drift.
 ---
 
 # Signed Decisions
@@ -45,6 +45,11 @@ python3 <skill>/scripts/sigdec.py --root <project> review
 5. `scope` may also list recent calls: judgements logged on similar work. Treat them as hints, weaker than
    any decision. Follow one only if it fits, say that you did, and never stop work because of one.
 6. Use every key that applies, and say which keys you used, so a missed rule can be traced.
+7. A decision marked overdue still applies; say it is overdue when you cite it. A lapsed decision is listed
+   as a hint only.
+8. When you generate a design or code, give the generator the returned rules first, strictest first. After
+   generating, check the result against the same list before showing it, and label what you followed, what
+   hint you used and any SHOULD you bent, with the reason. Say what you could not check.
 
 ## 2. When a decision is unclear in use
 
@@ -80,56 +85,11 @@ Why: <their one line>
 Applied to this work only, until the signers confirm, reword or overrule it.
 ```
 
-## 3. Check a brief or PRD
+## 3. Checking briefs, CRDs, designs and pull requests
 
-Use when a product brief is written or changed, before design starts.
+Use the **sig-dec-check** skill. It holds the brief, CRD, Figma and pull request checks.
 
-1. Read the brief. Split it into requirements.
-2. For each requirement, work out its scope keys and run `scope`.
-3. Sort every requirement into one of five results:
-
-| Result | Meaning | What you write |
-| --- | --- | --- |
-| **Pinned** | A decision applies and the brief agrees | The ID, to carry into design |
-| **Question** | The brief contradicts a SHOULD or MAY | One question for the author, naming the ID |
-| **Stop** | The brief contradicts a MUST, or two records disagree | Who must decide, by function |
-| **Gap** | Nothing covers it and it looks like law, money, safety or accessibility | Which function to ask |
-| **CRD** | A single-component rule | The CRD statement to cite |
-
-4. Report as a table, one row per requirement, then a one-line count. Do not rewrite the brief.
-
-Try it on `examples/harbor/briefs/close-savings-account.md`.
-
-## 4. Check a CRD
-
-Use when a CRD is written or changed.
-
-1. Read the record. For each numbered statement, find the decisions in its scope.
-2. Mark each statement: **cite** (it restates a decision: keep it and add the ID), **close** (an `[open]`
-   statement a decision already settles), **contradiction**, or **consistent**.
-3. Check the record's `decisions:` list matches the IDs cited in its statements.
-4. Report the contradictions first. A contradiction is corrected in the record, or raised with the
-   decision's signers. Never change the decision to fit the record.
-
-## 5. Test a Figma file against the decisions
-
-Use when the design file is published, or when asked whether a file follows the decisions.
-
-1. Ask for the Figma file or frame if none is linked. Confirm you will read only.
-2. Run `validate`, then list every accepted or promoted decision that has a `verify:` field.
-3. For each one:
-   - `verify: <name>` → open `checks/<name>.md` and follow its steps against the file;
-   - `verify: axe:<rule>` or `lint:<rule>` → this is a code check. Report it as "runs in code, not run
-     here" unless you can run that tool.
-4. Limit the test to the frames or components the user named. Say what you left out.
-5. Report one row per decision: ID, rank, pass / fail / not run, the evidence (frame and layer names,
-   counts), and the functions to send a failure to.
-6. A failure is a finding, not a fix. Do not change the file. Offer to draft the message to the signers.
-
-A check file states what to read and what counts as a pass. If a decision has no check, propose one in
-`checks/` in the same shape as the existing ones.
-
-## 6. Audit an agent file
+## 4. Audit an agent file
 
 Use to start a project, and every month or two after.
 
@@ -141,7 +101,7 @@ Use to start a project, and every month or two after.
    (a proposal nobody signed).
 4. Report the split and the contradictions found. Change the agent file only if asked.
 
-## 7. Propose, reword or retire a decision
+## 5. Propose, reword or retire a decision
 
 1. Check it belongs here: it binds more than one component or flow; someone could plausibly propose the
    opposite; it contains no value. If not, say where it belongs (token, CRD, history, agent file).
@@ -149,25 +109,24 @@ Use to start a project, and every month or two after.
 3. Ask one question to set the rank: "If this ships wrong, is it unlawful, unsafe or inaccessible, or does
    the product only become inconsistent?" The first is MUST, the second SHOULD. A temporary working
    arrangement is MAY.
-4. Write `decisions/DEC-<next number>.md` with `status: proposed`. First line: one sentence containing the
-   rank word in capitals. Then `Because`, and where useful `Not:` and `Do:`.
+4. Write it with the tool, which picks the next number, the review date and the owners:
+   `echo '{"rank":"SHOULD","say":"… SHOULD …","because":"…","scope":["…"]}' | sigdec.py propose`.
+   First line: one sentence containing the rank word in capitals. Then `Because`, and where useful `Not:`
+   and `Do:`. It lands in the next weekly digest; only the digest's `apply` step accepts it.
 5. Link the justification in `history/`, or set `justification: pending`. Write a new history entry as a
    Y-statement: "In the context of …, facing …, we decided …, and neglected …, to achieve …, accepting …".
 6. Name a check in `verify:` if one can be written.
 7. Run `validate`. Tell the user which functions must approve. Retiring or promoting sets `status:` and,
    for a promotion, `promoted-to:`.
 
-## 8. Review queue and promotion
+## 6. Review queue and promotion
 
-Run `review`. It lists decisions that were never signed, are past their review date, owe a justification,
-or have a logged call. For each, propose one outcome with the evidence: **renew**, **reword**, **retire**
-or **promote**.
+`review` prints the short queue. The weekly digest, with answers applied in one step, is the
+**sig-dec-review** skill. A decision is ready to promote when its check has passed at every publish for a
+quarter and no call or exception has been logged against it. Promotion moves the rule into a token
+description, a cited statement in each affected CRD, or a lint rule, and sets `status: promoted`.
 
-A decision is ready to promote when its check has passed at every publish for a quarter and no call or
-exception has been logged against it. Promotion moves the rule into a token description, a cited statement
-in each affected CRD, or a lint rule, and sets `status: promoted`.
-
-## 9. Compile
+## 7. Compile
 
 Run `compile` after any accepted change. It validates every record, writes `decisions/index.json` and
 refreshes the generated block in the agent file. If validation fails, fix the record; do not edit the
