@@ -385,3 +385,32 @@ Bugs found and fixed while building:
 - a real Figma variables export;
 - recurrences over weeks of real work;
 - how often people answer the "why?" questions.
+
+## 11. The workflows on a real GitHub repository
+
+I tested the three workflow templates in a private test repository holding the Harbor example and the
+skills. The Claude step of the weekly workflow was switched off (no API key). Everything else ran for
+real: schedules started by hand, issues ticked and closed, and token changes pushed.
+
+| Test | Result |
+| --- | --- |
+| Weekly digest, started by hand | First run **failed**: `git add … CLAUDE.md` adds nothing when that file is missing. **Fixed.** Second run: digest built (3 items), weekly branch pushed, label created, issue opened. |
+| Boxes ticked in the issue, issue closed | Apply ran on the weekly branch: DEC-0045 got its reword request, DEC-0044 was renewed to 2027-07, and the call became a confirmed one-off. Each change records which digest made it. |
+| Opening the pull request | **Refused**: new repositories don't let Actions open pull requests. The fallback worked: a comment on the issue with a one-click link. |
+| Issue closed a second time | Nothing applied twice. The run was first marked failed (the pull request step still ran). **Fixed:** the run now succeeds and does nothing. |
+| A token change breaking DEC-0043, pushed to main | Drift started on the push. It caught the breaking change, wrote the question, listed the harmless spacing change in `sync/to-sync.md` and pushed a branch. |
+| Drift when no pull request can be opened | At first only a warning in the run log, which nobody reads. **Fixed:** drift now opens an issue with the question and a link. |
+| Node.js 20 warning | Moved to `actions/checkout@v5`; the warning is gone. |
+
+**Design change made while testing:**
+
+- **Before:** drafted proposals sat in a separate pull request, and the apply step ran on main, where they
+  didn't exist yet.
+- **Now:** the weekly workflow names its branch in the issue, and apply works on that same branch, so a
+  week's drafts and answers arrive together in one pull request.
+
+**Still untested:**
+
+- the Claude step in CI (it needs an API key);
+- a real Figma export step;
+- branch protection with required reviews (CODEOWNERS teams don't exist in the test repository).

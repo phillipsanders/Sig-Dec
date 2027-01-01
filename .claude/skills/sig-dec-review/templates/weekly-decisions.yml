@@ -1,32 +1,43 @@
-# Copy to .github/workflows/ in the project. Needs the ANTHROPIC_API_KEY secret.
-# Monday morning: confirm repeats, draft proposals, build the digest, open it as an issue.
+# Copy to .github/workflows/ in the project. Optional secret: ANTHROPIC_API_KEY (without it the Claude step is
+# skipped: no repeats are confirmed and no proposals drafted, but the digest is still built and sent).
+# Monday morning: draft, build the digest on a weekly branch, open it as an issue. Nothing is accepted here.
 name: SigDec weekly digest
 on:
   schedule: [{cron: "17 7 * * 1"}]
   workflow_dispatch:
-permissions: {contents: write, issues: write, pull-requests: write}
+permissions: {contents: write, issues: write}
 jobs:
   digest:
     runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      BRANCH: sigdec/digest-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
-      - run: npm install -g @anthropic-ai/claude-code
-      - name: Build the digest (drafts only; nothing is accepted here)
+      - uses: actions/checkout@v5
+      - name: Confirm repeats and draft proposals (Claude)
+        if: env.HAS_KEY == 'true'
         env: {ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}"}
         run: |
-          claude -p "Use the sig-dec-review skill, part A, steps 1 to 3. Do not open an issue." \
-            --allowedTools "Read,Bash(python3 .claude/skills/sig-dec/scripts/sigdec.py:*)" \
+          npm install -g @anthropic-ai/claude-code
+          claude -p "Use the sig-dec-review skill, part A, steps 1 and 2 only." \
+            --allowedTools "Read,Skill,Bash(python3 .claude/skills/sig-dec/scripts/sigdec.py:*)" \
             --output-format text
+      - name: Tidy and build the digest
+        run: |
+          T=.claude/skills/sig-dec/scripts/sigdec.py
+          python3 $T tidy
+          python3 $T digest
+      - name: Push the weekly branch
+        run: |
+          git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A decisions; for a in AGENTS.md CLAUDE.md; do [ -e "$a" ] && git add "$a"; done
+          git commit -m "Weekly digest $(date +%F)"
+          git push -u origin "$BRANCH"
       - name: Open the digest issue
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           f=$(ls -t decisions/digests/*.md | head -1)
-          gh issue create --title "Decisions digest $(date +%F)" --body-file "$f" --label sigdec-digest
-      - name: Commit drafts through a pull request
-        env: {GH_TOKEN: "${{ github.token }}"}
-        run: |
-          git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
-          git checkout -b sigdec/digest-$(date +%F)
-          git add decisions && git commit -m "Weekly digest and drafted proposals" || exit 0
-          git push -u origin HEAD
-          gh pr create --title "Decisions digest $(date +%F): drafts" --body "Drafts only. Answer in the digest issue."
+          { cat "$f"; echo; echo "<!-- sigdec-branch: $BRANCH -->"; } > /tmp/body.md
+          gh label create sigdec-digest --color 5319e7 --description "SigDec weekly digest" --force
+          gh issue create --title "Decisions digest $(date +%F)" --body-file /tmp/body.md --label sigdec-digest

@@ -1,25 +1,42 @@
-# Copy to .github/workflows/. When a digest issue is closed, apply its ticked boxes through a pull request.
-# The pull request (reviewed by CODEOWNERS) is the signature; the tool is the only writer of accepted decisions.
+# Copy to .github/workflows/. When a digest issue is closed, apply its ticked boxes on that week's branch and
+# open one pull request. The pull request (reviewed by CODEOWNERS) is the signature; the tool is the only
+# writer of accepted decisions. Needs "Allow GitHub Actions to create and approve pull requests" in
+# Settings → Actions → General; without it the branch is pushed and the run prints a link to open the PR by hand.
 name: SigDec apply answers
 on:
   issues: {types: [closed]}
-permissions: {contents: write, pull-requests: write}
+permissions: {contents: write, pull-requests: write, issues: write}
 jobs:
   apply:
     if: contains(github.event.issue.labels.*.name, 'sigdec-digest')
     runs-on: ubuntu-latest
+    env:
+      N: ${{ github.event.issue.number }}
+      BODY: ${{ github.event.issue.body }}
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Apply
-        env: {GH_TOKEN: "${{ github.token }}", BODY: "${{ github.event.issue.body }}"}
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - name: Apply on the week's branch
         run: |
-          d="decisions/digests/answered-${{ github.event.issue.number }}.md"
-          [ -e "$d" ] && { echo "already applied"; exit 0; }
-          printf '%s\n' "$BODY" > "$d"
-          python3 .claude/skills/sig-dec/scripts/sigdec.py apply "$d"
+          B=$(printf '%s' "$BODY" | sed -n 's/.*<!-- sigdec-branch: \([^ ]*\) -->.*/\1/p' | head -1)
+          if [ -n "$B" ] && git fetch origin "$B"; then git checkout -B "$B" FETCH_HEAD; else B="sigdec/answers-$N"; git checkout -b "$B"; fi
+          d="decisions/digests/answered-$N.md"
+          [ -e "$d" ] && { echo "digest #$N was already applied"; exit 0; }
+          printf '%s\n' "$BODY" | tr -d '\r' > "$d"
+          python3 .claude/skills/sig-dec/scripts/sigdec.py apply "$d" | tee /tmp/applied.txt
           git config user.name "sigdec-bot"; git config user.email "sigdec-bot@users.noreply.github.com"
-          git checkout -b sigdec/answers-${{ github.event.issue.number }}
-          git add -A decisions AGENTS.md CLAUDE.md 2>/dev/null; git commit -m "Apply digest #${{ github.event.issue.number }}" || exit 0
-          git push -u origin HEAD
-          gh pr create --title "Apply decisions digest #${{ github.event.issue.number }}" \
-            --body "Answers from #${{ github.event.issue.number }}, applied by sigdec.py apply."
+          git add -A decisions; for a in AGENTS.md CLAUDE.md; do [ -e "$a" ] && git add "$a"; done
+          git commit -m "Apply decisions digest #$N"
+          git push -u origin "$B"
+          echo "B=$B" >> "$GITHUB_ENV"
+          echo "APPLIED=true" >> "$GITHUB_ENV"
+      - name: Open the pull request
+        if: env.APPLIED == 'true'
+        run: |
+          { echo "Answers from #$N, applied by sigdec.py apply."; echo; echo '```'; cat /tmp/applied.txt; echo '```'; } > /tmp/pr.md
+          if ! gh pr create --base "${{ github.event.repository.default_branch }}" --head "$B" \
+               --title "Apply decisions digest #$N" --body-file /tmp/pr.md; then
+            url="${{ github.server_url }}/${{ github.repository }}/compare/$B?expand=1"
+            gh issue comment "$N" --body "Answers applied on \`$B\`. Actions may not open pull requests in this repository; open it here: $url"
+          fi
