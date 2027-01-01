@@ -166,3 +166,84 @@ any document/design ──► sig-dec-check
 2. **The repeat matcher** on the Edenred correction threads (27 corrections, 4 true repeats): does it find the 4 without inventing others?
 3. **Scope recall**: 30 requests × the Harbor keys; measure missed rules with and without filing under several keys.
 4. **Calls in lookup**: add scope keys to the Harbor call and confirm `scope action:archive` returns it.
+
+---
+
+## 8. Results of the four tests (run 2027-01-01)
+
+Client content stays outside the repo; only totals are recorded here. Files: `labels-results.json`, `scope-requests.json`, `scope-keys-run*.json`, `scope-results.json`.
+
+### 8.1 Simpler labels on real session turns
+
+- **Data:** the 30 Edenred turns from the earlier persona marking. The **markers were four model personas, not people,** so their near-perfect agreement with each other (97–100%) is inflated, and human marking is still needed.
+- **Labels:** none, preference, judgement, correction, sounds-decided, plus provisional and reason type.
+
+| Measure | Result |
+|---|---|
+| "Is there a judgement here?" against the marker majority | **80%** in all 3 runs (the earlier study on the same sample: 80%) |
+| Same label in all 3 runs | 27 of 30 turns |
+| Extra flags (model says judgement, majority doesn't) | 1–2 |
+| Misses (majority says judgement, model doesn't) | 4–5 of 11 |
+| If a correction **that carries a reason** also counts as a judgement | 77–80%; misses fall to 2–3, extras rise to 4 |
+
+**Reading:**
+- Accuracy is unchanged, but the errors **changed direction**: the earlier version over-flagged, while the simpler labels under-flag.
+- The misses are mostly corrections that carry a reason, labelled "correction" and so losing the judgement inside them.
+- **Change adopted:** a correction with a reason type other than none also counts as a judgement. It's better to keep a little too much in the log (cheap) than to lose judgements (unrecoverable).
+
+### 8.2 The repeat matcher on the Edenred corrections
+
+- **Data:** 27 corrections across 338 turns.
+- **Known repeats:** 4, labelled earlier by a model judge, not by people.
+- **Method:** a script picks candidates (the 3 previous turns plus the 5 most similar earlier turns by word overlap); the model confirms one or none; 3 runs.
+
+| Measure | Result |
+|---|---|
+| Known repeat among the candidates | 3 of 4 |
+| Found (majority of runs) | 3 of 4 |
+| Runs fully agreeing | 26 of 27 |
+| Pairs claimed beyond the known 4 | 4 |
+
+Reading the pairs shows the real lesson. **Almost every match is a clarification of the message just before**, between 0 and 31 minutes later in the same session: "the issue is the profile button, not the avatar specifically", following the message that raised it. The one cross-day match (2 days apart) is a reference ("the article about the testing"), not the same need coming back. **In this greenfield week, no correction came back on a later day.** That agrees with the earlier replay test, which found no effect.
+
+**Change adopted:** separate a **thread** (the same point refined within one session) from a **recurrence** (the same need coming back in a different session or after a gap, for example a day or more).
+- Threads are merged into one log item.
+- **Only recurrences count toward promotion.**
+
+Without this rule, the matcher would have proposed rules from ordinary back-and-forth.
+
+### 8.3 How often lookup misses a rule
+
+- **Data:** 30 Harbor requests, with the rules that should apply written by me (so the answer key may be biased).
+- **Method:** the model mapped each request to scope keys (3 runs); the tool's matching found the rules.
+
+| Filing | Rules missed (always-on MUSTs ignored) | With the always-on MUSTs counted | Extra rules returned per request |
+|---|---|---|---|
+| **Several keys per rule** (as Harbor does) | **8%** | **4%** | about 0.5 |
+| One key per rule | 31% | 8% | about 0.1 |
+
+**Reading:**
+- Filing each rule under several keys cuts missed rules by about three quarters, at the cost of about one extra (harmless) rule every two requests.
+- Keeping the most serious MUSTs always on halves what's left.
+- The remaining misses come from keys whose meaning wasn't obvious. "Show the amount on the cash withdrawal screen" wasn't read as `action:transfer`; "error banner" wasn't read as `content:colour`.
+
+**Change adopted:** give every key in `scopes.txt` a one-line meaning with examples (for example, `action:transfer`: anything that moves money: payments, top-ups, withdrawals, refunds).
+
+### 8.4 Logged judgements in lookup (built)
+
+- **Tool change:** `sigdec scope` now also lists **calls** whose own `scope` overlaps the request, as hints after the decisions. It hides calls past their `expires` date and calls marked ended or expired.
+- **Skill change:** calls gain `scope` and `expires`. The core skill treats returned calls as hints, weaker than any decision, and never as a reason to stop work.
+- **Check:**
+  - "Add archive to each payee row" now returns the archive-payee call under DEC-0012 and DEC-0044.
+  - "Delete a payee" doesn't return it.
+  - With a date after expiry, it disappears.
+  - `validate` still passes.
+- **Watch:** a call filed under a broad key (a whole flow) will surface on most work in that flow. Keep call scopes narrow (action-level).
+
+### 8.5 What this changes in the simplified design
+
+1. **Capture** labels only what's visible. A correction with a reason counts as a judgement.
+2. **The repeat tool** merges threads within a session and counts only recurrences across sessions.
+3. **Keys** get one-line meanings. Rules are filed under several keys. The most serious MUSTs stay always on.
+4. **Calls** carry scope and expiry, and lookup returns them as hints (done).
+5. **The honest gap:** every answer key here was made by models or by me. The next step has to be **human marking** of real session text, about 50 turns by two people, before capture is trusted unattended.

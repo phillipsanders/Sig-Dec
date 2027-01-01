@@ -181,6 +181,7 @@ def scope(root, keys):
     if errors:
         return errors
     hits = [r for r in live(records) if any(matches(d, q) for d in r["meta"]["scope"] for q in keys)]
+    call_hits = matching_calls(root, keys)
     hit_ids = {r["meta"]["id"] for r in hits}
     overridden = {}
     for r in hits:
@@ -190,6 +191,7 @@ def scope(root, keys):
                 overridden[target] = r["meta"]["id"]
     if not hits:
         print("No live decision applies to: " + ", ".join(keys))
+        print_calls(call_hits)
         return []
     for r in order(hits):
         m, s = r["meta"], statement(r["body"])
@@ -204,7 +206,40 @@ def scope(root, keys):
         print("names the other in `overrides`, then the narrower scope, then ask the author.")
         if ranks == {"MUST"} and len(hits) - len(overridden) > 1:
             print("Two MUSTs that conflict are never resolved by an agent: stop and name both signers.")
+    print_calls(call_hits)
     return []
+
+
+def matching_calls(root, keys, today=None):
+    """Calls (logged judgements) whose own scope overlaps the query. Hints, weaker than any decision."""
+    today = today or datetime.date.today().isoformat()
+    found = []
+    calls = root / "decisions" / "calls"
+    if not calls.exists():
+        return found
+    for f in sorted(calls.glob("*.md")):
+        try:
+            m, body = parse_record(f)
+        except ValueError:
+            continue
+        sc = m.get("scope", [])
+        sc = [sc] if isinstance(sc, str) else sc
+        if str(m.get("expires", "9999-12-31")) < today or m.get("status") in ("ended", "expired"):
+            continue
+        if any(matches(d, q) for d in sc for q in keys):
+            line = next((ln.strip() for ln in body.splitlines() if ln.startswith("Call")), "")
+            found.append((f.name, m.get("decision", "-"), m.get("status", "?"), line))
+    return found
+
+
+def print_calls(found):
+    if not found:
+        return
+    print("\nRecent calls (judgements, not rules: use as hints, never as a reason to stop work):")
+    for name, dec, status, line in found:
+        print(f"  {name} · on {dec} · {status}")
+        if line:
+            print(f"    {line}")
 
 
 def review(root, today):

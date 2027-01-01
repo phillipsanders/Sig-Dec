@@ -41,6 +41,9 @@ python3 <skill>/scripts/sigdec.py --root <project> review
 3. If two returned decisions disagree: the stricter rank wins; at the same rank, the one that names the
    other in `overrides`; then the narrower scope; then ask the person who wrote the brief.
 4. If no decision applies, say so. Do not invent one.
+5. `scope` may also list recent calls: judgements logged on similar work. Treat them as hints, weaker than
+   any decision. Follow one only if it fits, say that you did, and never stop work because of one.
+6. Use every key that applies, and say which keys you used, so a missed rule can be traced.
 
 ## 2. When a decision is unclear in use
 
@@ -55,7 +58,8 @@ python3 <skill>/scripts/sigdec.py --root <project> review
    - tell the user who the log is flagged to (the decision's `decision-makers`), and offer to draft the
      comment or message that tags them.
 5. Say plainly that the call applies to this piece of work only, until the signers confirm, reword or
-   overrule it.
+   overrule it. Its `scope` lets later lookups show it as a hint (below every decision) on similar work;
+   keep the scope narrow, so it does not surface on unrelated work.
 
 ```markdown
 ---
@@ -63,6 +67,8 @@ decision: DEC-0004
 date: 2026-11-15
 work: <what was built, and where>
 flagged-to: [product, legal]
+scope: [<the narrowest keys from scopes.txt that describe this work, e.g. action:archive>]
+expires: <date, about six months on, unless the signers settle it sooner>
 status: awaiting review
 ---
 Conflict: <what the decision says, and what it does not settle>

@@ -3,6 +3,8 @@ decision: DEC-0004
 date: 2026-11-15
 work: Manage payees, archive action (Figma frame "Payees / list")
 flagged-to: [product, legal]
+scope: [action:archive, flow:manage-payees]
+expires: 2027-05-15
 status: awaiting review
 ---
 Conflict: DEC-0004 says any action that removes data confirms first. It does not say whether archiving a
